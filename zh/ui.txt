@@ -152,6 +152,7 @@ by-frequency = 按频率
 by-frequency-help = 按频率排列的词（最常用的在前）；搜索可缩小范围
 my-list = 我的词表
 my-list-help = 从词卡加入的词（★）：难记的，以便回顾
+compare-help = 并排：多种语言的词，每个意思一行
 add-to-list = 加入我的词表
 remove-from-list = 从我的词表移除
 list-empty = 词表为空：在词卡上点击 ★。

@@ -106,6 +106,12 @@ members (the nouns in `mammal` itself, not under it: the lists stay short). A ca
 the ★ on a word's card puts the word aside (localStorage `dictionary:list`, `lang|id` entries, kept across languages),
 the list shows them with a ✕ each -- what was hard, to come back to.
 
+**Side by side.** ⇄ beside the search shows any list -- a category's words, a search's results, by frequency -- as a
+table: a row a concept (its Slovak name and POS first), a column each language chosen in the chips under the search
+(the language learned always, first; the choice kept in localStorage `dictionary:compare`), a cell the concept's words
+in that language (up to three, a regional one in italics), each a link to its entry. Since every language's words point
+at the same concepts, the table is the concept's `byConcept` entries of each dictionary, loaded when first shown.
+
 ## The world, in concepts
 
 Every world file names concepts, never a language's words: categories (`N banán : fruit`), verb frames, settings,

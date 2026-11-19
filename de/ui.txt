@@ -153,6 +153,7 @@ by-frequency = nach Häufigkeit
 by-frequency-help = die Wörter nach Häufigkeit (die häufigsten zuerst); die Suche grenzt sie ein
 my-list = meine Liste
 my-list-help = die Wörter, die du auf einer Wortkarte markiert hast (★): die schweren, zum Wiederkommen
+compare-help = nebeneinander: die Wörter in mehreren Sprachen, eine Zeile je Bedeutung
 add-to-list = in meine Liste
 remove-from-list = aus meiner Liste entfernen
 list-empty = Die Liste ist leer: klicke ★ auf einer Wortkarte.

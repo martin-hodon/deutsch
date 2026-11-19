@@ -155,6 +155,7 @@ by-frequency = podľa častosti
 by-frequency-help = slová v poradí podľa častosti (najčastejšie prvé); hľadanie ich zužuje
 my-list = môj zoznam
 my-list-help = slová, ktoré si odložil(a) z karty slova (★): ťažké, k návratu
+compare-help = vedľa seba: slová v niekoľkých jazykoch, riadok na každý význam
 add-to-list = pridať do môjho zoznamu
 remove-from-list = odobrať z môjho zoznamu
 list-empty = Zoznam je prázdny: na karte slova klikni ★.

@@ -161,6 +161,7 @@ by-frequency = według częstości
 by-frequency-help = słowa według częstości (najczęstsze pierwsze); wyszukiwanie je zawęża
 my-list = moja lista
 my-list-help = słowa odłożone z karty słowa (★): trudne, do których chcesz wrócić
+compare-help = obok siebie: słowa w kilku językach, wiersz na znaczenie
 add-to-list = dodaj do mojej listy
 remove-from-list = usuń z mojej listy
 list-empty = Lista jest pusta: kliknij ★ na karcie słowa.

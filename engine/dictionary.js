@@ -13,7 +13,9 @@
 // contexts (Abfahrt: Abflug (lietanie)). Two more views of the list: BY FREQUENCY (the words in the order of
 // <lang>/order.tsv, a hundred at a time, the search narrowing them) and MY LIST -- the words the learner put aside from
 // their cards (★ on the card; kept in localStorage "dictionary:list" as lang|id, across languages): what was hard, to
-// come back to.
+// come back to. SIDE BY SIDE (⇄ beside the search): any of those lists -- a category's words, a search's results, by
+// frequency -- as a table, a row a concept, a column each language chosen (the chips under the search; kept in
+// localStorage "dictionary:compare"): las, les, le... of one meaning together, each a link to its entry.
 // CHINESE: an entry lists its CHARACTERS, each with its components and stroke count (engine/hanzi.js, zh/composition.txt);
 // a component opens a COMPONENT VIEW (hash `#zh/comp/木`): what it is made of, every character it is written in, the
 // words with it; `#zh/comp/` is the index of all components by stroke count (the 部件 toggle beside the search).
@@ -305,11 +307,65 @@ const PAGE = 100;
 let sentinel = null;
 function paged(list, all, row) {
   sentinel?.disconnect(); sentinel = null; printable = all;
+  if (compare) return compared(list, all);
   let n = 0;
   const more = el("div", "more mute"); list.append(more);
   const next = () => {
     for (const e of all.slice(n, n + PAGE)) more.before(row(e));
     n = Math.min(all.length, n + PAGE); more.textContent = `… ${all.length - n}`; more.hidden = n >= all.length;
+    if (more.hidden) sentinel?.disconnect();
+  };
+  next();
+  if (!more.hidden) { sentinel = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) next(); }, { rootMargin: "400px" }); sentinel.observe(more); }
+}
+
+// ---- SIDE BY SIDE: a list's concepts (its entries, a concept once: the first, the commonest) as rows, the languages
+//      chosen as columns -- the language learned first, then the others in the header's order; a cell: the concept's
+//      words in that language (its synonyms after a comma, a regional one marked), each opening its entry there
+let compare = false, compareLangs = new Set(["de", "en", "es", "fr", "it"]);
+const COMPARE_KEY = "dictionary:compare";
+const dictLangs = () => Object.keys(LANGS).filter((l) => LANGS[l].dict);
+function showCompareLangs() {
+  const box = $("compare-langs"); box.hidden = !compare; box.replaceChildren();
+  for (const l of dictLangs()) {
+    const on = l === lang || compareLangs.has(l), chip = el("label", "chip" + (on ? " chosen" : ""));
+    const input = el("input"); input.type = "checkbox"; input.checked = on; input.disabled = l === lang;   // (the language learned: always)
+    input.onchange = () => {
+      if (input.checked) compareLangs.add(l); else compareLangs.delete(l);
+      try { localStorage.setItem(COMPARE_KEY, JSON.stringify([...compareLangs])); } catch { /* (storage blocked) */ }
+      showCompareLangs(); showResults();
+    };
+    chip.append(input, `${LANGS[l].flag ?? ""} ${LANGS[l].name}`); box.append(chip);
+  }
+}
+function compared(list, all) {
+  const langs = [lang, ...dictLangs().filter((l) => l !== lang && compareLangs.has(l))];
+  const missing = langs.filter((l) => !dicts[l]);
+  if (missing.length) {   // (the other languages' dictionaries loaded first: then the list again)
+    list.append(el("div", "mute", t("making")));
+    Promise.all(missing.map(loadLang)).then(() => { if (compare) showResults(); });
+    return;
+  }
+  const seen = new Set(), rows = all.filter((e) => { const k = `${e.pos}|${e.concept}`; return !seen.has(k) && seen.add(k); });
+  const tbl = el("table", "compare-table"), head = el("tr", "", el("th", "compare-sk", native === "sk" ? "sk" : ""));
+  for (const l of langs) head.append(el("th", "", `${LANGS[l].flag ?? ""} ${LANGS[l].name}`));
+  tbl.append(head); list.append(el("div", "compare-wrap", tbl));
+  const cell = (l, e) => {
+    const td = el("td"), es = (dicts[l].byConcept.get(`${e.pos}|${e.concept}`) ?? []).slice(0, 3);
+    es.forEach((x, i) => {
+      const a = el("a", "word-link" + (x.region ? " regional" : ""), shown(x)); a.href = `#${l}/${encodeURIComponent(x.id)}`;
+      a.title = [soundText(x), x.region ? regionText(x) : ""].filter(Boolean).join(" · ");
+      a.onclick = (ev) => { ev.preventDefault(); useLang(l).then(() => openEntry(x)); };
+      td.append(i ? ", " : "", a);
+    });
+    if (!es.length) td.append(el("span", "mute", "—"));
+    return td;
+  };
+  let n = 0;
+  const more = el("div", "more mute"); list.append(more);
+  const next = () => {
+    for (const e of rows.slice(n, n + PAGE)) { const tr = el("tr", "", el("td", "compare-sk", el("span", "result-pos", e.pos), " " + e.sk.slice(0, 2).join(", "))); for (const l of langs) tr.append(cell(l, e)); tbl.append(tr); }
+    n = Math.min(rows.length, n + PAGE); more.textContent = `… ${rows.length - n}`; more.hidden = n >= rows.length;
     if (more.hidden) sentinel?.disconnect();
   };
   next();
@@ -818,6 +874,7 @@ async function useLang(l) {
   $("stats").hidden = l !== "de"; $("parts").hidden = l !== "zh";
   showHanziPick();
   showTopics();
+  if (compare) showCompareLangs();
   showResults();
 }
 function fromHash() {
@@ -849,6 +906,8 @@ export async function start() {
   const views = () => { $("byrank").classList.toggle("chosen", byRank); $("mylist").classList.toggle("chosen", listView); if (open) { history.pushState(null, "", "#" + lang); showList(); } else showResults(); };
   $("byrank").onclick = () => { byRank = !byRank; listView = false; views(); };
   $("mylist").onclick = () => { listView = !listView; byRank = false; views(); };
+  try { const c = JSON.parse(localStorage.getItem(COMPARE_KEY) ?? "null"); if (Array.isArray(c)) compareLangs = new Set(c); } catch { /* (none kept) */ }
+  $("compare").onclick = () => { compare = !compare; $("compare").classList.toggle("chosen", compare); showCompareLangs(); views(); };
   showListCount();
   $("parts").onclick = () => showComponent("");   // (the index of components by strokes)
   $("print").onclick = () => { closePops(); printList(); };   // (in the ☰ menu)
