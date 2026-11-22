@@ -65,6 +65,7 @@
 3 N die Be|zahlung [bəˈtsaːlʊŋ], - = platba, plat
 3 V schuften [ˈʃʊftən], hat = drieť
 - 3 N die Schufterei [ʃʊftəˈʁaɪ], - = drina
+3 N die Fron [fʁoːn], - = drina, nevoľnícka robota
 3 V bummeln [ˈbʊməln], hat = flákať sa
 3 V gammeln [ˈɡaməln], hat = flákať sa
 3 V blau_machen [ˈblaʊmaxən], hat = uliať sa

@@ -197,7 +197,7 @@ N zrelosť
 V utrpieť
 V prekážať
 N sedadlo
-N trať
+N trať (trasa)
 SETTING home
 N rodičia : family
 N otec : family
@@ -635,7 +635,7 @@ N šprint
 N šprintér
 N útočník (v športe)
 V vtrhnúť
-N trať
+N trať (trasa)
 V ohnúť
 V vystrieť
 V vystrieť
@@ -690,7 +690,7 @@ N zotavenie
 N liečebný pobyt
 SETTING traffic
 V uhnúť
-N trať
+N trať (trasa)
 N sedadlo
 V vliecť
 V mávať (rukou)

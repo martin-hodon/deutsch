@@ -111,6 +111,25 @@ table: a row a concept (its Slovak name and POS first), a column each language c
 (the language learned always, first; the choice kept in localStorage `dictionary:compare`), a cell the concept's words
 in that language (up to three, a regional one in italics), each a link to its entry. Since every language's words point
 at the same concepts, the table is the concept's `byConcept` entries of each dictionary, loaded when first shown.
+Its first column is the PICTURES: the rows of one SCENE (pictures.js `sceneKey`: a board's parts -- the orchard's
+fruit --, a scene told apart by its last argument -- `dim size big`/`small` --, else the very same spec) are gathered
+under the first of them, one picture beside them all (rowspan, sticky while they scroll by); pointing at a row draws
+that word's picture there, its thing lit. The scene's name under it, or the scene list beside the chips (scenes of two
+or more words, ◀ ▶ to step through them), narrows the table to that scene's words alone -- to explore by pictures.
+**Scenes.** 🖼 beside the search is the same exploration without the table: every scene as a card (its whole board in
+colour, or its first word's picture; its words under it), the typed word or the category narrowing them to the scenes
+that hold them; a card, or the scene list with ◀ ▶, opens one scene -- its picture big beside its words, the word
+pointed at lit in it (localStorage `dictionary:scenes`).
+A CATEGORY's list (a category chosen, nothing typed) is pictured the same way, in any one language: its words of one
+scene gathered under the first, one picture beside them (sticky, the word pointed at lit), words of no picture together
+in a block of their own (dictionary.js pagedScenes).
+
+**Startup.** Each language's dictionary is fetched and parsed ONCE (data.js `loadLanguage` keeps the promise; main.js
+starts it before the page's texts), the trainer, the dictionary and the reading page sharing it. The forms index
+(wordforms.js: every paradigm form -> its entry, ~2 s of German paradigms) is built in 30 ms slices, so the lookup
+answers from the first moment and `dem` finds `der` a little later. The picture code (pictscenes, the boards: ~0.7 MB)
+and its data (beasts.json 1.5 MB) are imported by loadPictures only, after the words; pictureFor gives null until then.
+Measured (local server, headless Chromium): a typed word answered at 3.6 s before, 0.7 s after.
 
 ## The world, in concepts
 
@@ -293,6 +312,143 @@ when it is a word of the dictionary), the translations in the other seven langua
 sentences (spoken on click), and a 🎤 that recognises a word said (Listening). The address hash holds language and
 entry. German has a der · die · das mode (the toggle beside the search): the pattern's nouns counted and shared by
 article, then listed by article (*ung. -> die 99 %).
+
+**Pictures (engine/pictures.js, pictscenes.js, pictkit.js; concepts/pictures.txt).** A word that can be shown shows a
+small 3-D scene under its meanings -- keyed by CONCEPT (`POS|ID`), so every language's word for it has the same one;
+which concept has which scene is a line of concepts/pictures.txt (`AV nikdy = tl never`, `NUM sedem = count 7`). A few
+reusable things (pictkit.js), flat-shaded on a canvas from one fixed camera (no library, no turning): a BOX and a red
+BALL for where (auf: on it, unter: under a table, neben, hinter, in / außerhalb a glass box; um, durch, aus, zu, von
+moving), a HAND (palm, four fingers, thumb, on a sleeve) with a case or a ball (heben, tragen, ziehen, werfen ...), a
+FIGURE of limbs (stehen, gehen, sitzen, liegen), a TIME LINE with now as a pin, a CALENDAR of numbered days, 1 to 28,
+in week rows with the weekend tinted, twelve small months for a year, a CLOCK, a HOUSE under the sky. For the abstract
+words, FAMILIES of scenes take arguments (pictscenes.js): numbers (count 7 -- balls, tens as rods, hundreds as slabs --,
+nth 3, share 3 10, piles 3 9 b, sum 2 + 3, frac 1 4, times 2, percent 25, fill 0.5), comparing (dim tall big, scale
+heavy, bars up), shapes and parts (shape spiral, piece corner), states (state broken, state steep), motions of balls and
+boxes (move swap, move follow, move domino: cause and effect), people (alone, crowd, queue, race; the podium), the time
+line's words (tl never: crossed out, tl often: crowded with dots, tl until: a span to a flag ...), weekdays, months,
+the sky's hours, logic (logic no, with, without, or, only, except) and colours. The concrete and the felt
+(pictworld.js): a big FACE showing a feeling (face sad, face afraid) or one of its parts, what people say and think in a speech or thought BUBBLE (talk ask: a "?", talk idea: a
+light bulb, talk agree: two ticks), the WEATHER over a house (rain, snow, storm, fog; fire, melt), the desert, a WHEEL (`thing wheel`, Rad: the game's spoked
+wooden cart wheel -- iron tyre, felloe, 12 spokes, hub, assets/items/components/cart-wheel.json; `thing tyre`: its modern
+tyred wheel -- tread, sidewall, rim, five spokes, hub nuts, modern/components/wheel.json; pictworld cartWheel, tyreWheel),
+the FAMILY (child beside a grey grown-up,
+old with a stick), BUYING and GIVING between two figures (the one the word is about in colour) and being SICK. THE PEOPLE (2026-11-22): a WOMAN wears
+a blouse and an A-line SKIRT (pictworld skirt / skirted, after the game's assets/clothes/a-line-skirt.json: fitted at the
+waist, curving out over the hips, flaring to a knee-length hem whose six pleats grow into soft waves -- a lathed shell
+hung from the torso's lower end, the thighs it hides left out; the grandmother's longer, the bride's to the floor), her
+hair long behind her head; the boards' women likewise in flat (pictflat.js frock: a bodice, a narrow waist, a waved hem
+with its folds). A BABY is its own figure, not a small grown-up (pictworld baby): the head a quarter of its length, no
+neck, a round belly, short chubby limbs (the beasts' ellipsoids and tapered pills), a onesie with footies -- sitting on a
+blanket with a dummy (`kin baby`), or newborn, swaddled on its back in a bonnet, asleep (`kin newborn`: Neugeborene,
+geboren werden). The big FACE never takes the page's ink (white in a dark theme: white brows, all-white eyes): its hair
+and eyes vary with the face (`seed`, from the mood's name), the brows are the hair a shade darker, an eye is a white, a
+coloured iris, a pupil and a glint, lashes near black; the MOUTH is one shape -- a line, or open: a laugh a wide D with
+teeth and a tongue, surprise an O (never a line over an open mouth). The full-body figures (man, woman, the old, the
+children made from them) have a HEAD of their own too (pictworld withHead): hair -- short, long down the back (sorted
+behind the body), white for the old, on the head itself wherever it stoops -- and a small face on the side it looks to:
+eyes with a coloured iris, brows the hair's shade darker, a smile; the groom's suit black, his face his own. The
+SWIMMER (a front crawl) slants into the water: head and shoulders out of it, turned to breathe (a red cap, an eye, an
+open mouth), one arm swinging bent over the water as the other pulls under it, the legs kicking; what is under the
+surface drawn darker and duller but whole (a limb cut where it goes in); only a faint wake behind, no ring. The newborn
+lies feet first toward the onlooker, its face up and tipped toward them, so it reads upright. The
+canines of `eyemouth` are human ones: an incisor's width, a little longer, one blunt rounded cusp. Everyday life
+(pictdaily.js): RELATIVES in a row, the one meant in colour (rel mother, rel siblings; a hug, a wedding), what
+people DO (eat, read, cook, swim, kneel), ANIMALS of balls and limbs (turtle, rabbit) and how things FEEL (strong, dirty,
+wet, dark, soft). THINGS are 2-D BOARDS (pictflat.js, pictboards.js and pictboard*.js): one flat drawing for a field of
+words, each word one of its parts -- `table knife` lays the table (napkin, plate, fork -- a real one: a handle rounded at
+its end, a slim neck flaring into the head, four tapered tines with round tips and round-bottomed slots, the neck and the
+tines' root shaded where it bends up, pictboards.js forkOutline --, knife, spoon, cup) and lifts and
+glows the knife in its own colours while the rest fades to grey; `country lake` is the lake in one landscape that also
+has the river, the sea, the mountains and the bridge (parts that are scenery glow without moving); groups light several
+(`table cutlery`, `country water`), marks add a sign (`body knee pain`: red jags round the knee), `all` the whole
+board. The boards: table, kitchen, fruit, veg, meal; room, bedroom, office, papers, tools; clothes, gear, street,
+travel; country, meadow, space; body, party, music, play, classroom, castle, town -- 24 sheets of 340 x 200, drawn
+with smooth closed outlines (no steps: a carrot, a banana), open containers (a bucket, a basket), every vehicle with
+both its wheels -- drawn by pictflat's `d.wheel` (a car's: black tyre, silver rim, five spokes; `{ wood: true }` an old
+cart's: iron tyre, wooden felloe, spokes). WATER is never one flat colour (2026-11-22): a board's sea, lake, river, pond,
+fountain or bath is filled `{ water: true }` (pictflat waterFill: a gradient lighter far off, rows of small ripples --
+light crest over a darker trough, smaller toward the top -- and a few long light streaks; a stream's stroke a broken
+lighter line and a sparkle), and in the 3-D scenes every face coloured `water` (the swimmer's pool, the duck's pond, the
+flood, a puddle, a pot) is painted by pictkit waterFace (a gradient, ripples laid on the water's own plane so the camera
+foreshortens them, streaks; seeded, so a moving scene's water holds still); under water (a fish's, the whale's: a `bg`
+made by pictkit deep()) the picture gets shafts of light and the waving surface (underwater()). The plane SHAPES are a board too (`shapes star`, `shapes plane`, `shapes lines`: 32 figures,
+patterns and lines drawn flat, not lying on a 3-D floor); only the solids (cube, sphere, cone) stay 3-D. The COUNTRIES (pictflags.js): a flag waving on a
+pole (`flag DE`), its man or woman holding it up (`nation SK f`) -- the MAP's flags (../map: flags.js, data/flags.txt), copied
+by tools/syncflags.py (engine/flaglib.js, concepts/flags.txt: only the flags used and the parts they name), drawn once onto a
+canvas and laid on the cloth's strips as a texture (pictkit's face `tex`). The ANIMALS (pictbeasts.js, `beast tiger`):
+the GAME's own species (../multiverse: assets/creatures, sculpted bodies), baked by tools/syncbeasts.mjs (its creatures.js
++ bodyspec.js sculptOf, run in node) to ellipsoids, tapered pills and flat faces in the rest pose, concepts/beasts.json
+(only the species used); their COATS (stripes, bands, giraffe patches, rosettes, tabby) are the game's shader patterns
+ported to JS (engine/coatpat.js) and painted per pixel, once, into the shapes they cover (pictkit coat()); sea animals
+float in open water (a shape the game carves from below -- a turtle's shell over its plastron -- is baked as the dome
+left above the cut). Where the game has no good one (snake, mouse, insects) the hand-built `animal X` stays. A species' named VARIANT is baked
+as VARIANT-SPECIES (`beast polar-bear`: assets/creatures/mammals/bear.json's `polar`, creatures.js dressed --
+syncbeasts variantOf); the polar bear was a hand-built `animal polarbear` until 2026-11-22. A body's procedural
+`sculpt.coat` -- a porcupine's banded quills, a hedgehog's or an echidna's spines, an emu's and a cassowary's shaggy
+plumage, a marmot's and a dormouse's bushy tail -- is not shapes but quills the game sows on its meshed surface
+(bodymesh.js sowCoat); syncbeasts coatOf builds the body's shape with the game's own buildShape (node, ~1 s a
+species) and reads every quill back from that mesh as tapered pills, one a colour band (the near coat up to 1200
+quills, else the far one); the spines are tagged `quills` (`beast porcupine quills`). Until 2026-11-22 no coat was
+baked: the porcupine showed only its neck crest, the hedgehog and the echidna were bare. A PAINT wider than the tube
+it colours (a dormouse's pale tail tip, a marmot's, an otter's: the game shows it only where it meets the tail) is
+baked as a colour band on that tube (syncbeasts tipBands) -- drawn whole it was a ball on the tail's end. The SOLID
+coats -- the markings the game lays in the rest pose's space: 38 anteater, 39 skunk, 41 orca, 44 badger, 45 weasel,
+60/61 seal, 62 walrus, 63 lynx, 64/65 panda -- are ported in engine/coatpat.js for their markings (the fur's fine
+strands left out); until 2026-11-22 they were dropped and the orca was all black. pictkit coat() lays a coat over its
+shape grown by 0.9 px, so the seams of the sixty short pills of an orca's white belly do not show; a shape too big
+for 250 000 cells is painted coarser instead of left bare. THE WATER'S EDGE: the water animals not drawn in it
+(pictbeasts WET -- duck, swan, pelican afloat; flamingo, heron wading; otter, beaver, hippo, crocodile, frog on a
+bank; penguin on ice) stand on rippled water under a pale blue (SHORE), not on the card; the water board (pond, sea
+floor) is `bgLit`: its water never greyed whichever animal is meant. The
+bake also TAGS each shape with its body part (the game's bone and the shape's id: tail, wing, beak, horn, antler, tusk,
+teeth, trunk, mane, quills, udder, teat, hump, hoof, claw, paw, snout, fin, ear, head), so `beast fox tail` lights the
+tail and greys the rest (`coat`: all but the hard parts -- fur, plumage, scales; `feathers`: wings and tail). An animal's
+SOUND (`cry dog loud`) is the animal with a speech bubble from its mouth -- the animal says which sound, the bubble only how
+(! loud, ♪ song, ~ soft, sss, zzz, grr, …), so it holds for every language. The FEMALE and the MALE (`beast lion f`,
+`beast horse m`): the animal with ♀ / ♂ in a badge in the picture's corner (pictures.js sexSign, drawn as strokes), a
+lioness without the mane, a hind without antlers. The FAMILY (`young dog`, `young cow+ox`: mother and father of other
+names): ONE scene per species -- the mother ♀ and the father ♂ side by side, the young one small in front -- and every
+word of it lights its own member in its colours on a lit patch of floor, the other two grey with grey signs (`young
+cow+ox` Kalb, `young cow+ox f` Kuh, `young cow+ox m` Stier; Fohlen/Stute/Hengst, Lamm/Schaf/Widder, Küken/Henne/Hahn,
+Ferkel/Sau/Eber, Kitz/Bock, Hündin, Kater -- the scene table gathers them: sceneKey drops the last argument). The young one -- the mother's kind without
+what only grown ones carry (antlers, horns, tusks, a mane), a chick in yellow down (DOWN) -- for šteňa, mačiatko, žriebä,
+teľa, prasiatko, jahňa, kuriatko. A small lit PART (whiskers, teeth, a claw, an udder: its bounds under a fifth of the
+animal) brings the camera nearer it, the rest cut by the frame; lit whiskers drawn thicker. SNAKES (the game lays them
+straight) are bent into an S on the ground, thicker, seen from higher up (coil). BIRDS stand: the fliers the game first
+modelled only aloft (eagle, falcon, buzzard, owl, parrot, hornbill and their kin) are baked folded and perched as the game
+perches them (syncbeasts.mjs perched: PERCHERS' fold, squeeze, pitch) and set down on their feet (body(): `up`). A FISH's
+trunk (trunk0..19, ellipsoids the game blends smooth) is baked as one tapering tube (smoothTrunk) -- not a ribbed body;
+whiskers and mane locks as root, middle and tip (thin). The 128 species added 2026-11-21 (cheetah to tree frog: every
+animal word of life/animals) were first the game's KIN (a near species re-coloured and resized) and were then each REBUILT
+as its own model (multiverse tools/creaturegen/rework: a jerboa is a jerboa, not a small kangaroo). INSECTS are 3-D too
+(2026-11-21): 63 game species (rework/insects, rework/winged: `kind: parts` bodies) replaced the `bugs`, `crawlers` and
+`fliers` boards' animals -- `beast ladybird`, `beast stag-beetle`, `cry cricket song`, `beast longhorn-beetle antenna`,
+`beast ladybird elytra` (syncbeasts PARTS `antenna`, `elytra`); the boards keep the things (cobweb, anthill, honeycomb,
+termite mound, snail shell, pests, tapeworm). For those `parts` bodies the bake FITS PAINTS (fitPaints): a paint
+ellipsoid larger than the body it colours (a wasp's band, a ladybird's spot) would stand out as a disc, so each is made
+the patch of its host's surface inside it (an ellipsoid's or a sweep's surface in cells, cut 2 x 2 at the paint's edge)
+-- and a patch whose cells all face one way (a spot) one flat ellipse lying on the skin, a ring round the body cells;
+a sweep's `bands` (a caterpillar's rings) cut its chain into coloured pieces; fins built as `membrane`s are drawn (their
+triangles; wing skins not). A `bug` is seen from higher up (pitch 0.55), framed by its width and depth (spread wings),
+its shadow smaller and lighter -- and `ground()` scales shade()'s fixed 4 cm offset down for animals that small. (Not
+for the mammals: their paints lie on field-blended hidden ellipsoids -- fitted, the pronghorn's white flank vanished. The badger's, skunk's and orca's whites are coat patterns the picture port lacks: still dark.)
+`animalthings` (cage, leash,
+bowl, kennel, pen, shelter, fish bone, eggshell, clutch, roe, the three kinds of feather). Pictures are shown 470 wide (were
+340; drawn at 1.4x the screen's pixels so they stay sharp -- pictures.js dpr). A GROUP (`herd wolf 5`: a pack, a herd, a
+flock, fish a shoal, dragonflies in the air; `herd lion+wolf+bear+fox`: one of each kind for a class -- beasts of prey,
+rodents, reptiles -- side by side, their sizes softened so a frog is still seen beside a horse). The RANKS (`taxa genus`,
+flat): Regnum Animalia down to Species Panthera leo, a ladder narrowing downwards, in Latin, the word's rank lit; one
+scene, like the solids (`solids cone`: all ten bodies on one floor, the meant one coloured and rising) and the boards. The rule in every scene: what is meant
+is red (a ball) or teal, the rest grey. A scene that moves plays its recorded motion in a loop while on the screen
+(still for reduced motion; a click starts it again). OPPOSITES side by side: a word whose opposite (the `opposite`
+column, concepts/opposites.txt) has a picture of its own shows both, left and right -- always in the same order, whichever
+word is looked up (the specs sorted: `fill 0` left of `fill 1`) -- its own side framed in the accent colour, the other
+grey and faded (pictures.js oppositeOf: one of the same scene family first; not for `dim` and `scale`, whose scene
+already holds both sides with the meant one lit). The TRAINER shows the word's picture too (app.js askWord, ui.js
+showPicture): under the question of every word drill -- both directions of the vocabulary, the articles, the plural --
+since a picture is the meaning, never the answer's spelling. tools/pictures.html shows every scene used, with its concepts
+(`?t=0.5` the moment, `?only=tl never,count 7` any specs, `&big=1`, `?pairs=N` the opposite pairs; a hovered scene plays); tools/checkpictures.mjs checks the mapping (every
+spec draws, every concept exists) and counts it.
 
 **Chinese characters (engine/hanzi.js, zh/composition.txt).** The composition file gives each character its components
 in the order they are written (`的:白|勺`; `|` left to right, `/` top to bottom, `+` one over or inside the other), down

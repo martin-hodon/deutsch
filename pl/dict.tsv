@@ -7162,6 +7162,8 @@ humans/art-entertainment	boks	0	2	N	boks		m	-	bɔks	boks							box					humans/ar
 humans/art-entertainment	bokser	0	2	N	bokser		m	bokserzy	ˈbɔksɛr	bokser							boxer					humans/art-entertainment/sports-and-fitness	
 humans/art-entertainment	gimnastyka	0	2	N	gimnastyka		ż	-	ɡimnaˈstɨka	gimnastyka							gymnastika					humans/art-entertainment/sports-and-fitness	
 humans/art-entertainment	narciarz	0	2	N	narciarz		m	narciarze	ˈnartɕaʂ	narciarz							lyžiar					humans/art-entertainment/sports-and-fitness	
+humans/art-entertainment	tor	0	2	N	tor		m	tory	tɔr	tor							trať (športová)					humans/art-entertainment/sports-and-fitness	
+humans/art-entertainment	trasa zjazdowa	0	3	N	trasa zjazdowa		ż	trasy zjazdowe	ˈtrasa zjazˈdɔva	trasa zjazdowa							trať (športová)					humans/art-entertainment/sports-and-fitness	
 humans/art-entertainment	jeździć na łyżwach	0	2	V	jeździć na łyżwach				ˈjɛʑdʑitɕ na ˈwɨʐvax	jeździć na łyżwach							korčuľovať sa					humans/art-entertainment/sports-and-fitness	
 humans/art-entertainment	łyżwa	0	2	N	łyżwa		ż	łyżwy	ˈwɨʐva	łyżwa							korčuľa					humans/art-entertainment/sports-and-fitness	
 humans/art-entertainment	pływalnia	0	2	N	pływalnia		ż	pływalnie	pwɨˈvalɲa	pływalnia							plaváreň					humans/art-entertainment/sports-and-fitness	
@@ -14404,7 +14406,7 @@ life/body-actions	oparcie	0	2	N	oparcie		n	oparcia	ɔˈpartɕɛ	oparcie							op
 life/body-actions	kulić się	0	2	V	kulić się				ˈkulitɕ ɕɛ	kulić się	skulić się						skrčiť sa					life/body-actions/posture	
 life/body-actions	kucać	0	2	V	kucać				ˈkutsatɕ	kucać	kucnąć						čupieť					life/body-actions/posture	
 life/body-actions	wyciągać	0	2	V	wyciągać				vɨˈtɕɔŋɡatɕ	wyciągać	wyciągnąć					B	vystrieť			V ohnúť		life/body-actions/posture	
-life/body-actions	trasa	0	2	N	trasa		ż	trasy	ˈtrasa	trasa							trať					life/body-actions/posture	
+life/body-actions	trasa	0	2	N	trasa		ż	trasy	ˈtrasa	trasa							trať (trasa)					life/body-actions/posture	
 life/body-actions	rozciągać się	0	2	V	rozciągać się				rɔsˈtɕɔŋɡatɕ ɕɛ	rozciągać się	rozciągnąć się						rozprestierať sa					life/body-actions/posture	
 life/body-actions	balansować	0	2	V	balansować				balanˈsɔvatɕ	balansować							balansovať					life/body-actions/posture	
 life/body-actions	prostować	0	2	V	prostować				prɔˈstɔvatɕ	prostować	wyprostować					B	vzpriamiť					life/body-actions/posture	
@@ -16249,6 +16251,7 @@ natural-world/weather-climate	odwilż	0	2	N	odwilż		ż	odwilże	ˈɔdvʲilʂ	od
 natural-world/weather-climate	lodowy	0	2	AN	lodowy				lɔˈdɔvɨ	lodowy							ľadový			AN horúci | AN teplý		natural-world/weather-climate/temperature	
 natural-world/weather-climate	lodowaty	0	2	AN	lodowaty				lɔdɔˈvatɨ	lodowaty							ľadový			AN horúci | AN teplý		natural-world/weather-climate/temperature	
 natural-world/weather-climate	duchota	0	2	N	duchota		ż	duchoty	duˈxɔta	duchota							dusno					natural-world/weather-climate/temperature	
+natural-world/weather-climate	zaduch	0	3	N	zaduch		m	-	ˈzadux	zaduch							dusno					natural-world/weather-climate/temperature	
 natural-world/weather-climate	palić	0	2	V	palić				ˈpalitɕ	palić	spalić					B	páliť					natural-world/weather-climate/temperature	
 natural-world/weather-climate	przypalać	0	2	V	przypalać				pʂɨˈpalatɕ	przy|palać	przypalić					B	páliť					natural-world/weather-climate/temperature	
 natural-world/weather-climate	palący	0	2	AN	palący				paˈlɔntsɨ	palący							pálivý					natural-world/weather-climate/temperature	

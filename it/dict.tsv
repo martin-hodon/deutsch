@@ -7864,6 +7864,7 @@ humans/art-entertainment	palestra	0	2	N	palestra	la	f	palestre	paˈlɛstra	pales
 humans/art-entertainment	sciare	0	2	V	sciare				ʃiˈaːre	sciare							lyžovať					humans/art-entertainment/sports-and-fitness	
 humans/art-entertainment	sci	0	2	N	sci	lo	m	sci	ˈʃi	sci							lyža					humans/art-entertainment/sports-and-fitness	
 humans/art-entertainment	sciatore	0	2	N	sciatore	lo	m	sciatori	ʃiaˈtoːre	sciatore							lyžiar					humans/art-entertainment/sports-and-fitness	
+humans/art-entertainment	pista	0	2	N	pista	la	f	piste	ˈpista	pista							trať (športová)					humans/art-entertainment/sports-and-fitness	
 humans/art-entertainment	pattinare	0	2	V	pattinare				patːiˈnaːre	pattinare							korčuľovať sa					humans/art-entertainment/sports-and-fitness	
 humans/art-entertainment	pattino	0	2	N	pattino	il	m	pattini	ˈpatːino	pattino							korčuľa					humans/art-entertainment/sports-and-fitness	
 humans/art-entertainment	palestra	0	2	N	palestra	la	f	palestre	paˈlɛstra	palestra							fitnescentrum					humans/art-entertainment/sports-and-fitness	
@@ -9115,7 +9116,6 @@ humans/food-cooking	tostapane	0	2	N	tostapane	il	m	tostapane	tostaˈpaːne	tosta
 humans/food-cooking	gnocco	0	2	N	gnocco	lo	m	gnocchi	ˈɲɔkːo	gnocco							knedľa					humans/food-cooking/bread-and-pasta	
 humans/food-cooking	crosta	0	2	N	crosta	la	f	croste	ˈkrɔsta	crosta							kôrka					humans/food-cooking/bread-and-pasta	
 humans/food-cooking	briciola	0	2	N	briciola	la	f	briciole	ˈbriːtʃola	briciola							omrvinka					humans/food-cooking/bread-and-pasta	
-humans/food-cooking	cornetto	0	2	N	cornetto	il	m	cornetti	korˈnetːo	cornetto							rožok					humans/food-cooking/bread-and-pasta	
 humans/food-cooking	canederlo	0	3	N	canederlo	il	m	canederli	kaneˈdɛrlo	canederlo							knedľa					humans/food-cooking/bread-and-pasta	
 humans/food-cooking	grano saraceno	0	3	N	grano saraceno	il	m	-	ˈɡraːno saraˈtʃeːno	grano saraceno							pohánka					humans/food-cooking/bread-and-pasta	
 humans/food-cooking	pagnotta	0	3	N	pagnotta	la	f	pagnotte	paˈɲːɔtːa	pagnotta							bochník					humans/food-cooking/bread-and-pasta	
@@ -15350,7 +15350,7 @@ life/body-actions	inchinarsi	0	2	V	inchinarsi				iŋkiˈnarsi	inchinarsi							u
 life/body-actions	accovacciarsi	0	2	V	accovacciarsi				akːovatˈtʃarsi	accovacciarsi							skrčiť sa					life/body-actions/posture	
 life/body-actions	stare accovacciato	0	2	V	stare accovacciato				ˈstaːre akːovatˈtʃaːto	stare accovacciato	stato			irr	essere		čupieť					life/body-actions/posture	
 life/body-actions	allungare	0	2	V	allungare				alːuŋˈɡaːre	allungare							vystrieť			V ohnúť		life/body-actions/posture	
-life/body-actions	percorso	0	2	N	percorso	il	m	percorsi	perˈkorso	percorso							trať					life/body-actions/posture	
+life/body-actions	percorso	0	2	N	percorso	il	m	percorsi	perˈkorso	percorso							trať (trasa)					life/body-actions/posture	
 life/body-actions	estendersi	0	2	V	estendersi				esˈtɛndersi	estendersi	esteso			irr			rozprestierať sa					life/body-actions/posture	
 life/body-actions	bilanciare	0	2	V	bilanciare				bilanˈtʃaːre	bilanciare							balansovať					life/body-actions/posture	
 life/body-actions	mantenere l'equilibrio	0	2	V	mantenere l'equilibrio				manteˈneːre lekwiˈliːbrjo	mantenere l'equilibrio	mantenuto			irr			balansovať					life/body-actions/posture	
@@ -16254,7 +16254,7 @@ life/life-processes	inzuppare di sudore	0	3	V	inzuppare di sudore				indzuˈpːa
 life/life-processes	enzima	0	3	N	enzima	l'	m	enzimi	enˈdziːma	enzima							enzým					life/life-processes/body-reactions	
 life/life-processes	mangiare	0	1	V	mangiare				manˈdʒaːre	mangiare							jesť			V hladovať		life/life-processes/nourishment	
 life/life-processes	bere	0	1	V	bere				ˈbeːre	bere				irr			piť					life/life-processes/nourishment	
-life/life-processes	bere	0	1	V	bere				ˈbeːre	bere				irr			vypiť					life/life-processes/nourishment	
+life/life-processes	finire di bere	0	1	V	finire di bere				fiˈniːre di ˈbeːre	finire di bere							vypiť					life/life-processes/nourishment	
 life/life-processes	fame	0	1	N	fame	la	f	-	ˈfaːme	fame							hlad			N sýtosť		life/life-processes/nourishment	
 life/life-processes	sete	0	1	N	sete	la	f	-	ˈseːte	sete							smäd					life/life-processes/nourishment	
 life/life-processes	buon appetito	0	1	PHR	buon appetito				bwɔn apːeˈtiːto	buon appetito							dobrú chuť					life/life-processes/nourishment	
@@ -17476,6 +17476,7 @@ natural-world/weather-climate	gelido	0	2	AN	gelido				ˈdʒɛːlido	gelido			gel
 natural-world/weather-climate	gelido	1	2	AV	gelidamente				ˈdʒɛːlidaˈmente	gelida|mente							ľadovo			AV horúco | AV teplo		natural-world/weather-climate/temperature	
 natural-world/weather-climate	ghiacciato	0	2	AN	ghiacciato				ɡjaˈttʃaːto	ghiacciato			ghiacciata				ľadový			AN horúci | AN teplý		natural-world/weather-climate/temperature	
 natural-world/weather-climate	afa	0	2	N	afa	l'	f	-	ˈaːfa	afa							dusno					natural-world/weather-climate/temperature	
+natural-world/weather-climate	aria viziata	0	3	N	aria viziata	l'	f	-	ˈaːrja vitˈtsjaːta	aria viziata							dusno					natural-world/weather-climate/temperature	
 natural-world/weather-climate	scottare	0	2	V	scottare				skoˈtːaːre	scottare							páliť					natural-world/weather-climate/temperature	
 natural-world/weather-climate	cocente	0	2	AN	cocente				koˈtʃɛnte	cocente							pálivý					natural-world/weather-climate/temperature	
 natural-world/weather-climate	afoso	0	2	AN	afoso				aˈfoːzo	afoso			afosa				dusný			AN vzdušný		natural-world/weather-climate/temperature	

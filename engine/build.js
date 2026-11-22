@@ -19,7 +19,6 @@
 import { parseTests, splitTop } from "./realize.js";
 import { structuresOf } from "./structures.js";
 import { createSimple } from "./simple.js";
-import { ROLES } from "./lexicon.js";
 
 const DET = /^(def|indef|none|no|poss\.[\w.]+)$/;
 const PRON = /^(1sg|2sg|3sg\.[mfn]|1pl|2pl|3pl|formal)$/;

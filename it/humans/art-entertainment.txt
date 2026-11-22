@@ -258,6 +258,7 @@
 2 V sciare [ʃiˈaːre] = lyžovať
 2 N lo sci [ˈʃi], sci = lyža
 2 N lo sciatore [ʃiaˈtoːre], sciatori = lyžiar
+2 N la pista [ˈpista], piste = trať (športová)
 2 V pattinare [patːiˈnaːre] = korčuľovať sa
 2 N il pattino [ˈpatːino], pattini = korčuľa
 2 N la palestra [paˈlɛstra], palestre = fitnescentrum

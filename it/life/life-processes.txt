@@ -224,7 +224,7 @@
 # nourishment
 1 V mangiare [manˈdʒaːre] = jesť
 1 V bere [ˈbeːre], irr = piť
-1 V bere [ˈbeːre], irr = vypiť
+1 V finire di bere [fiˈniːre di ˈbeːre] = vypiť
 1 N la fame [ˈfaːme], - = hlad
 1 N la sete [ˈseːte], - = smäd
 1 PHR buon appetito [bwɔn apːeˈtiːto] = dobrú chuť

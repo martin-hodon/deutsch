@@ -19,16 +19,17 @@
 // CHINESE: an entry lists its CHARACTERS, each with its components and stroke count (engine/hanzi.js, zh/composition.txt);
 // a component opens a COMPONENT VIEW (hash `#zh/comp/木`): what it is made of, every character it is written in, the
 // words with it; `#zh/comp/` is the index of all components by stroke count (the 部件 toggle beside the search).
-import { loadDictionary, shown, spoken } from "./data.js";
+import { loadLanguage, shown, spoken } from "./data.js";
 import { LANGS } from "./langs.js";
 import { keptPair, keepLearn } from "./storage.js";
-import { onLearn, chooseLearn, learning, closePops } from "./header.js";
+import { onLearn, chooseLearn, learning, closePops, el } from "./header.js";
 import { loadParadigms } from "./paradigm.js";
-import { formsIndex } from "./wordforms.js";
+import { formsIndex, fold } from "./wordforms.js";
 import { LAYOUTS } from "./layouts.js";
 import { loadDerivations, derivationText } from "./derive.js";
 import { createVoice, loadProsody } from "./speak.js";
-import { t, tn, has, applyText } from "./text.js";
+import { t, tn, has } from "./text.js";
+import { pictureFor, loadPictures, sceneKey, scenes, sceneSpec } from "./pictures.js";
 import { createPractice } from "./practice.js";
 import * as DE from "../de/morph.js";
 import { adaptVoice, loadNet, loadProfiles, lexicon, recognizeAll, record, voiceSample } from "./listen.js";
@@ -36,8 +37,14 @@ import { loadCharMeanings, loadComposition, layoutItems } from "./hanzi.js";
 import { loadMeaning } from "./meaning.js";
 
 const $ = (id) => document.getElementById(id);
-const fold = (s) => s.toLocaleLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
-const el = (tag, cls, ...kids) => { const x = document.createElement(tag); if (cls) x.className = cls; for (const k of kids) if (k != null) x.append(k); return x; };
+// INDEXES of a dictionary's entries, each made at its first ask and kept on it (the entries were scanned whole for each
+// lookup, some inside a sort's comparison): by the word folded (case, accents), by the word as spelled (`frequent`: the
+// most frequent first), by id (the first entry of an id)
+function groupBy(list, key) { const m = new Map(); for (const x of list) { const k = key(x); if (!m.has(k)) m.set(k, []); m.get(k).push(x); } return m; }
+const byFolded = (w, d = dict) => (d.byWord ??= groupBy(d.entries, (x) => fold(x.word))).get(fold(w)) ?? [];
+const spelled = (w) => (dict.bySpelling ??= groupBy(dict.entries, (x) => x.word)).get(w) ?? [];
+const frequent = (w) => [...spelled(w)].sort((x, y) => x.freq - y.freq || x.rank - y.rank);
+const byId = (id) => (dict.byId ??= new Map(dict.entries.map((x) => [x.id, x]).reverse())).get(id);
 
 // a block's table from the forms: rows and columns in the layout's order, unknown keys after them
 function table(block, forms, e) {
@@ -75,8 +82,7 @@ function germanNoun(e) {
 const dicts = {}, paradigms = {}, voice = createVoice();
 const loadLang = async (l) => {
   if (dicts[l]) return dicts[l];
-  const d = await loadDictionary(LANGS[l].dict, LANGS[l].order, l);
-  if (LANGS[l].morph) d.morph = await (await import("../" + LANGS[l].morph)).loadMorphology(LANGS[l].irregular);
+  const d = await loadLanguage(l);
   if (l === "de") await DE.loadMorphology("de/rules/morphology.txt");   // (the German tables: de/morph.js reads them first)
   // the components of every word's parts (ver|laufen: ver, laufen) that are words themselves -> the words sharing them
   // Chinese: the pinyin as typed -- its letters without tone marks (nihao) and its tones as digits (3 3), so that nihao,
@@ -134,7 +140,7 @@ function lookup(q, { all = false } = {}) {   // (all: a pattern of nothing but *
   if (plain && dict.index && dict.derive && !dict.index.has(body)) for (const x of dict.derive(q.trim(), dict).slice(0, 3)) if (!formHits.has(x.e)) formHits.set(x.e, derivationText(x));
   formOf.clear(); for (const [e, cell] of formHits) formOf.set(e, cell);
   const score = (e) => {
-    const w = fold(e.word), sk = fold(e.sk.join(" | "));
+    const w = (e.fw ??= fold(e.word)), sk = (e.fsk ??= fold(e.sk.join(" | ")));   // (folded once per entry, not per key)
     if (pq && e.py) {
       const tonesOK = !pq.tones || e.py.tones.startsWith(pq.tones);
       if (e.py.letters === pq.letters && tonesOK) return 0;
@@ -167,14 +173,14 @@ const ROOTS_KEY = "dictionary:stats-roots";
 const LINKING = ["es", "en", "er", "s", "n", "e"];
 function compositionOf(e, d = dict) {
   if (e.composition !== undefined) return e.composition;
-  const parts = (e.parts ?? "").split(/[|·]/).map((x) => x.trim()), byWord = (d.byWord ??= d.entries.reduce((m, x) => m.set(fold(x.word), [...(m.get(fold(x.word)) ?? []), x]), new Map()));
+  const parts = (e.parts ?? "").split(/[|·]/).map((x) => x.trim());
   e.composition = null;
   if (parts.length < 2 || e.word.includes(" ")) return null;
   for (let i = 1; i < parts.length; i++) {
-    const head = (byWord.get(fold(parts.slice(i).join(""))) ?? []).find((h) => h !== e && h.pos === e.pos && (h.article ?? "") === (e.article ?? ""));
+    const head = byFolded(parts.slice(i).join(""), d).find((h) => h !== e && h.pos === e.pos && (h.article ?? "") === (e.article ?? ""));
     if (!head) continue;
     const front = parts.slice(0, i).join(""), f = fold(front);
-    const words = [f, ...LINKING.filter((x) => f.endsWith(x)).map((x) => f.slice(0, -x.length)), f + "e", f + "en", f + "n"].flatMap((k) => byWord.get(k) ?? []).filter((x) => x !== e && x !== head);
+    const words = [f, ...LINKING.filter((x) => f.endsWith(x)).map((x) => f.slice(0, -x.length)), f + "e", f + "en", f + "n"].flatMap((k) => byFolded(k, d)).filter((x) => x !== e && x !== head);
     const word = words.find((x) => x.pos === "N") ?? words.find((x) => x.pos === "A") ?? words.find((x) => x.pos === "V") ?? words[0] ?? null;
     return (e.composition = { head, front: word ?? front });
   }
@@ -227,9 +233,11 @@ function resultRow(e, ...extra) {
 }
 function showResults() {
   printable = [];
+  showSceneBar();
   if (stats && lang === "de") return showStats();
   if (byRank) return showByRank();
   if (listView) return showMyList();
+  if (scenesView && !compare) return showScenes();
   const list = $("results"); list.replaceChildren();
   if (!query.trim() && topic) return showTopic();
   const found = lookup(query), q = query.trim();
@@ -298,16 +306,17 @@ function showTopic() {
   const list = $("results"); $("no-results").hidden = true;
   const all = dict.entries.filter(kept).sort((a, b) => a.freq - b.freq || a.rank - b.rank || a.order - b.order);
   list.append(el("div", "mute topic-count", `${nameOf(topic)} · ${all.length}`));
-  paged(list, all, (e) => resultRow(e, rowStar(e)));
+  paged(list, all, (e) => resultRow(e, rowStar(e)), { pictured: true });
 }
 
 // ---- A LONG LIST a hundred rows at a time: the next hundred come by themselves as the list is scrolled to its end (a
 //      sentinel row watched by an IntersectionObserver) -- the search's results, a category's words, by frequency
 const PAGE = 100;
 let sentinel = null;
-function paged(list, all, row) {
+function paged(list, all, row, { pictured = false } = {}) {
   sentinel?.disconnect(); sentinel = null; printable = all;
   if (compare) return compared(list, all);
+  if (pictured && scenes().size) return pagedScenes(list, all, row);
   let n = 0;
   const more = el("div", "more mute"); list.append(more);
   const next = () => {
@@ -317,6 +326,50 @@ function paged(list, all, row) {
   };
   next();
   if (!more.hidden) { sentinel = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) next(); }, { rootMargin: "400px" }); sentinel.observe(more); }
+}
+
+// ---- A CATEGORY'S WORDS WITH THEIR PICTURES: the words of one scene (pictures.js sceneKey: the fruit of the fruit
+//      board ...) gathered under the first of them, one picture beside them -- the word pointed at lit in it, the scene's
+//      name under it opening the scene alone (🖼); a word of no picture: its row, the picture's place empty
+function pagedScenes(list, all, row) {
+  const groups = [], at = new Map();
+  for (const e of all) {   // (words of no picture one after another: one block, no picture beside it)
+    const k = sceneKey(e.pos, e.concept), last = groups.at(-1);
+    if (k && at.has(k)) groups[at.get(k)].push(e);
+    else if (!k && last && !sceneKey(last[0].pos, last[0].concept)) last.push(e);
+    else { if (k) at.set(k, groups.length); groups.push([e]); }
+  }
+  printable = groups.flat();
+  const box = el("div", "pic-groups"); list.append(box);
+  const group = (grp) => {
+    const k = sceneKey(grp[0].pos, grp[0].concept), pic = el("div", "pic-group-pic"), rows = el("div", "pic-group-rows");
+    const g = el("div", "pic-group" + (k ? "" : " bare"), pic, rows);
+    let lit = null;
+    const show = (e, r) => {
+      if (lit === e) return; lit = e;
+      pic.replaceChildren(pictureFor(e, { pair: false }) ?? "");
+      if (grp.length > 1) { const a = el("a", "scene-name", k); a.href = "#"; a.title = t("scene-help"); a.onclick = (ev) => { ev.preventDefault(); openScene(k); }; pic.append(a); }
+      for (const x of rows.children) x.classList.toggle("lit", x === r);
+    };
+    for (const e of grp) { const r = row(e); if (k) { r.onmouseenter = () => show(e, r); r.addEventListener("focus", () => show(e, r)); } rows.append(r); }
+    if (k) show(grp[0], rows.firstChild);
+    return g;
+  };
+  let n = 0;
+  const more = el("div", "more mute"); list.append(more);
+  const next = () => {
+    let added = 0;
+    while (n < groups.length && added < PAGE) { box.append(group(groups[n])); added += groups[n++].length; }
+    more.textContent = `… ${groups.slice(n).reduce((s, g) => s + g.length, 0)}`; more.hidden = n >= groups.length;
+    if (more.hidden) sentinel?.disconnect();
+  };
+  next();
+  if (!more.hidden) { sentinel = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) next(); }, { rootMargin: "400px" }); sentinel.observe(more); }
+}
+// (a scene's name clicked in a list: the scenes view (🖼) on that scene)
+function openScene(k) {
+  if (!compare && !scenesView) { scenesView = true; $("scenes").classList.add("chosen"); byRank = false; listView = false; try { localStorage.setItem(SCENES_KEY, "1"); } catch { /* (storage blocked) */ } }
+  chooseScene(k);
 }
 
 // ---- SIDE BY SIDE: a list's concepts (its entries, a concept once: the first, the commonest) as rows, the languages
@@ -338,6 +391,68 @@ function showCompareLangs() {
     chip.append(input, `${LANGS[l].flag ?? ""} ${LANGS[l].name}`); box.append(chip);
   }
 }
+// THE SCENES, one after another: a picture shared by several words (a board's things, a scene's states --
+// pictures.js scenes()), chosen in a list or stepped through with ◀ ▶ -- the side-by-side table, or the scenes view
+// (🖼, an alternative to the list of words), then holds that scene's words only, whatever is typed; the list's first
+// line: every word again (the scenes view: every scene, as pictures)
+let scene = "", scenesView = false;
+const SCENES_KEY = "dictionary:scenes";
+const sceneList = () => [...scenes()].map(([k, ks]) => [k, ks.filter((c) => dict.byConcept.has(c)).length]).filter(([, n]) => n >= 2).sort((a, b) => a[0].localeCompare(b[0]));
+function chooseScene(k) {
+  scene = k; window.scrollTo(0, 0);
+  if (open) { history.pushState(null, "", "#" + lang); showList(); } else showResults();
+}
+function showSceneBar() {
+  const box = $("scene-bar"); box.hidden = !(compare || scenesView) || byRank || listView || (stats && lang === "de"); box.replaceChildren();
+  if (box.hidden) return;
+  const all = sceneList(), at = all.findIndex(([k]) => k === scene);
+  const pick = el("select", "scene-pick"); pick.title = t("scene-help");
+  pick.append(new Option(`${t("scene-all")} (${all.length})`, ""), ...all.map(([k, n]) => new Option(`${k} · ${n}`, k)));
+  pick.value = at < 0 ? "" : scene; pick.onchange = () => chooseScene(pick.value);
+  const step = (d, sign) => { const b = el("button", "tab scene-step", sign); b.disabled = !all.length; b.onclick = () => chooseScene(all[(at + d + all.length + (at < 0 && d < 0 ? 1 : 0)) % all.length][0]); return b; };
+  box.append(step(-1, "◀"), pick, step(1, "▶"));
+}
+// (a scene's words, the commonest first: its concepts' first entries in this language)
+const sceneWords = (k) => (scenes().get(k) ?? []).map((c) => dict.byConcept.get(c)?.[0]).filter(Boolean);
+// THE SCENES VIEW: no scene chosen -- every scene as a picture with its words under it (the ones typed or of the
+// category chosen: the scenes that hold them), a hundred at a time; one chosen -- its picture, big, beside its words,
+// the word pointed at lit in it
+function showScenes() {
+  const list = $("results"); list.replaceChildren(); $("no-results").hidden = true;
+  if (!MAP_READY()) { list.append(el("div", "mute", t("making"))); return; }
+  if (scene && scenes().has(scene)) return showScene(list, scene);
+  const q = query.trim(), want = q ? new Set(lookup(query).map((e) => `${e.pos}|${e.concept}`)) : null;
+  const all = sceneList().filter(([k]) => { const ks = scenes().get(k); return (!want || ks.some((c) => want.has(c))) && (!topic || ks.some((c) => dict.byConcept.get(c)?.some(kept))); });
+  $("no-results").hidden = all.length > 0;
+  sentinel?.disconnect(); sentinel = null; printable = all.flatMap(([k]) => sceneWords(k));
+  const grid = el("div", "scene-grid"); list.append(grid);
+  const card = ([k, n]) => {
+    const words = sceneWords(k), first = (want && words.find((e) => want.has(`${e.pos}|${e.concept}`))) ?? words[0];
+    const b = el("button", "scene-card"); b.onclick = () => chooseScene(k);
+    b.append(pictureFor(first, { at: 0.5, pair: false, spec: want ? null : sceneSpec(k) }) ?? "", el("span", "scene-card-name", `${k} · ${n}`), el("span", "scene-card-words", words.slice(0, 6).map(shown).join(", ") + (words.length > 6 ? " …" : "")));
+    return b;
+  };
+  let n = 0;
+  const more = el("div", "more mute"); list.append(more);
+  const next = () => { for (const x of all.slice(n, n + 60)) grid.append(card(x)); n = Math.min(all.length, n + 60); more.textContent = `… ${all.length - n}`; more.hidden = n >= all.length; if (more.hidden) sentinel?.disconnect(); };
+  next();
+  if (!more.hidden) { sentinel = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) next(); }, { rootMargin: "600px" }); sentinel.observe(more); }
+}
+function showScene(list, k) {
+  const words = sceneWords(k); printable = words;
+  const pic = el("div", "scene-big"), rows = el("div", "scene-rows");
+  list.append(el("div", "mute topic-count", `${k} · ${words.length}`), el("div", "scene-view", pic, rows));
+  let lit = null;
+  const show = (e, row) => {
+    if (lit === e) return; lit = e;
+    pic.replaceChildren(pictureFor(e, { pair: false }) ?? "");
+    for (const r of rows.children) r.classList.toggle("lit", r === row);
+  };
+  for (const e of words) { const row = resultRow(e); row.onmouseenter = () => show(e, row); row.onfocus = () => show(e, row); rows.append(row); }
+  if (words.length) show(words[0], rows.firstChild);
+}
+const MAP_READY = () => scenes().size > 0;
+
 function compared(list, all) {
   const langs = [lang, ...dictLangs().filter((l) => l !== lang && compareLangs.has(l))];
   const missing = langs.filter((l) => !dicts[l]);
@@ -346,10 +461,19 @@ function compared(list, all) {
     Promise.all(missing.map(loadLang)).then(() => { if (compare) showResults(); });
     return;
   }
-  const seen = new Set(), rows = all.filter((e) => { const k = `${e.pos}|${e.concept}`; return !seen.has(k) && seen.add(k); });
-  const tbl = el("table", "compare-table"), head = el("tr", "", el("th", "compare-sk", native === "sk" ? "sk" : ""));
+  const seen = new Set(), rows = (scene && scenes().has(scene) ? scenes().get(scene).map((c) => dict.byConcept.get(c)?.[0]).filter(Boolean) : all)
+    .filter((e) => { const k = `${e.pos}|${e.concept}`; return !seen.has(k) && seen.add(k); });
+  // (the rows of one scene together, under its first: one picture beside them all -- the rows after the first of each)
+  const groups = [], at = new Map();
+  for (const e of rows) {
+    const k = sceneKey(e.pos, e.concept);
+    if (k && at.has(k)) groups[at.get(k)].push(e); else { if (k) at.set(k, groups.length); groups.push([e]); }
+  }
+  const tbl = el("table", "compare-table"), head = el("tr", "", el("th", "compare-pic"), el("th", "compare-sk", native === "sk" ? "sk" : ""));
   for (const l of langs) head.append(el("th", "", `${LANGS[l].flag ?? ""} ${LANGS[l].name}`));
-  tbl.append(head); list.append(el("div", "compare-wrap", tbl));
+  tbl.append(head);
+  if (scene) list.append(el("div", "mute topic-count", `${scene} · ${rows.length}`));
+  list.append(el("div", "compare-wrap", tbl));
   const cell = (l, e) => {
     const td = el("td"), es = (dicts[l].byConcept.get(`${e.pos}|${e.concept}`) ?? []).slice(0, 3);
     es.forEach((x, i) => {
@@ -361,11 +485,39 @@ function compared(list, all) {
     if (!es.length) td.append(el("span", "mute", "—"));
     return td;
   };
+  // (a group's picture: its first word's, lit; a row pointed at: that word's -- the same scene, its thing lit; its name
+  //  under it opens the scene alone)
+  const pictured = (grp) => {
+    const td = el("td", "compare-pic"), k = sceneKey(grp[0].pos, grp[0].concept); td.rowSpan = grp.length;
+    if (!k) return { td };
+    const box = el("div", "compare-pic-box"); td.append(box);
+    let lit = null, trs = [];
+    const show = (e, tr) => {
+      if (lit === e) return; lit = e;
+      box.replaceChildren(pictureFor(e, { pair: false }) ?? "");
+      if (grp.length > 1 || k !== scene) { const a = el("a", "scene-name", k); a.href = "#"; a.title = t("scene-help"); a.onclick = (ev) => { ev.preventDefault(); chooseScene(k); }; box.append(a); }
+      for (const x of trs) x.classList.toggle("lit", x === tr);
+    };
+    return { td, show, rows: trs };
+  };
   let n = 0;
   const more = el("div", "more mute"); list.append(more);
   const next = () => {
-    for (const e of rows.slice(n, n + PAGE)) { const tr = el("tr", "", el("td", "compare-sk", el("span", "result-pos", e.pos), " " + e.sk.slice(0, 2).join(", "))); for (const l of langs) tr.append(cell(l, e)); tbl.append(tr); }
-    n = Math.min(rows.length, n + PAGE); more.textContent = `… ${rows.length - n}`; more.hidden = n >= rows.length;
+    let added = 0;
+    while (n < groups.length && added < PAGE) {
+      const grp = groups[n++], pic = pictured(grp);
+      grp.forEach((e, i) => {
+        const tr = el("tr", grp.length > 1 ? "in-scene" + (i === 0 ? " scene-first" : "") : "");
+        if (i === 0) tr.append(pic.td);
+        tr.append(el("td", "compare-sk", el("span", "result-pos", e.pos), " " + e.sk.slice(0, 2).join(", ")));
+        for (const l of langs) tr.append(cell(l, e));
+        tbl.append(tr); added++;
+        if (pic.show) { pic.rows.push(tr); tr.onmouseenter = () => pic.show(e, tr); }
+      });
+      pic.show?.(grp[0], pic.rows[0]);
+    }
+    const left = groups.slice(n).reduce((s, g) => s + g.length, 0);
+    more.textContent = `… ${left}`; more.hidden = n >= groups.length;
     if (more.hidden) sentinel?.disconnect();
   };
   next();
@@ -400,7 +552,7 @@ const showListCount = () => { const n = myList().filter((k) => k.startsWith(lang
 function showMyList() {
   const list = $("results"); list.replaceChildren(); $("no-results").hidden = true;
   const keys = myList().filter((k) => k.startsWith(lang + "|")).map((k) => k.slice(lang.length + 1)), q = fold(query.trim());
-  const items = keys.map((id) => dict.entries.find((e) => e.id === id)).filter((e) => e && kept(e) && (!q || fold(e.word).includes(q) || fold(e.sk.join(" ")).includes(q)));
+  const items = keys.map(byId).filter((e) => e && kept(e) && (!q || fold(e.word).includes(q) || fold(e.sk.join(" ")).includes(q)));
   printable = items;
   for (const e of items) {
     const rm = el("span", "result-remove", "✕"); rm.title = t("remove-from-list");
@@ -544,7 +696,7 @@ const charGloss = (c, n = 2) => (dict.charMeanings?.get(c) ?? []).map((r) => [r.
 // with its meaning as a character (charGloss); the gloss is the link's tooltip too
 const compLink = (c, { gloss = true } = {}) => {
   const a = el("a", "word-link comp-link", c); a.href = "#" + compHash(c); a.onclick = (ev) => { ev.preventDefault(); showComponent(c); };
-  const e = dict.entries.filter((x) => x.word === c).sort((x, y) => x.freq - y.freq || x.rank - y.rank)[0];
+  const e = frequent(c)[0];
   const text = e ? `${e.pinyin ?? ""} · ${e.sk[0]}` : charGloss(c);
   if (text) a.title = text;
   if (!gloss) return a;
@@ -587,7 +739,7 @@ function showComponent(c, { push = true } = {}) {
   const back = el("button", "back", "← " + t("back")); back.onclick = () => { history.pushState(null, "", "#" + lang); showList(); }; view.append(back);
   window.scrollTo(0, 0);
   if (!c) return componentIndex(view);
-  const H = dict.hanzi, own = dict.entries.filter((x) => x.word === c).sort((x, y) => x.freq - y.freq || x.rank - y.rank);
+  const H = dict.hanzi, own = frequent(c);
   view.append(el("div", "entry-head", el("h2", "glyph", c)));
   view.append(el("div", "entry-meta", [t("component"), strokesText(c)].filter(Boolean).join(" · ")));
   if (own.length) { const row = el("div", "entry-same", el("span", "mute", t("dictionary-entry") + ": ")); own.forEach((x, i) => { const a = link(x); a.textContent = `${x.pos} · ${x.pinyin ?? ""} · ${x.sk.slice(0, 2).join(", ")}`; row.append(i ? " · " : "", a); }); view.append(row); }
@@ -603,8 +755,8 @@ function showComponent(c, { push = true } = {}) {
   const direct = new Set(H.direct(c)), all = H.containing(c);
   if (all.length) {
     const s = el("section", "entry-section", el("h3", "", `${tn("in-characters", all.length)}`)); view.append(s);
-    const known = (x) => dict.entries.some((e) => e.word === x);
-    const rank = (x) => Math.min(...dict.entries.filter((e) => e.word === x).map((e) => e.rank), Infinity);
+    const known = (x) => spelled(x).length > 0;
+    const rank = (x) => Math.min(...spelled(x).map((e) => e.rank), Infinity);
     const sorted = [...all].sort((a, b) => (direct.has(b) ? 1 : 0) - (direct.has(a) ? 1 : 0) || (known(b) ? 1 : 0) - (known(a) ? 1 : 0) || rank(a) - rank(b));
     const ul = el("div", "word-list chars"); for (const x of sorted.slice(0, 300)) { const it = compLink(x); if (!direct.has(x)) it.classList.add("via"); ul.append(it); } s.append(ul);
     if (all.length > 300) s.append(el("div", "mute", "…"));
@@ -695,13 +847,14 @@ async function openEntry(e, { push = true } = {}) {
   view.append(el("div", "entry-head", el("h2", "", shown(e)), soundText(e) ? el("span", "entry-ipa", soundText(e)) : null, say, star));   // (the star in the corner: style.css)
   view.append(el("div", "entry-meta", `${e.pos} · FREQ ${e.freq} · ${e.category}` + (e.parts && e.parts.includes("|") ? ` · ${e.parts}` : "")));
   view.append(el("div", "entry-sk", e.sk.join(", ")));
+  const pic = pictureFor(e); if (pic) view.append(pic);   // (a word of place, of hands and bodies, of time, of number, shape, order: its picture -- pictures.js)
   if (e.region) {   // (a regional word: where it is said, and the concept's general words -- Jänner: Januar)
     const general = (dict.byConcept.get(`${e.pos}|${e.concept}`) ?? []).filter((x) => !x.region), row = el("div", "entry-region", regionText(e));
     if (general.length) { row.append(el("span", "mute", ` · ${t("region-general")}: `)); general.slice(0, 3).forEach((x, i) => { row.append(i ? ", " : "", link(x)); }); }
     view.append(row);
   }
   const detRow = el("div", "entry-details"); view.append(detRow);   // (filled once the forms are known: below)
-  const same = dict.entries.filter((x) => x !== e && fold(x.word) === fold(e.word)).sort((a, b) => (a.pos === e.pos ? 1 : 0) - (b.pos === e.pos ? 1 : 0) || a.freq - b.freq);
+  const same = byFolded(e.word).filter((x) => x !== e).sort((a, b) => (a.pos === e.pos ? 1 : 0) - (b.pos === e.pos ? 1 : 0) || a.freq - b.freq);
   if (same.length) { const row = el("div", "entry-same", el("span", "mute", t("same-word") + ": ")); same.forEach((x, i) => { const a = link(x); a.textContent = `${x.pos} · ${x.sk.slice(0, 2).join(", ")}`; row.append(i ? " · " : "", a); }); view.append(row); }
   if (lang === "zh" && dict.hanzi) charactersSection(e, view);
   // the morphology table
@@ -725,7 +878,7 @@ async function openEntry(e, { push = true } = {}) {
   const comps = components(e, lang), mates = new Set();
   for (const c of comps) for (const x of dict.byPart.get(c) ?? []) if (x !== e) mates.add(x);
   for (const x of dict.byPart.get(e.word) ?? []) if (x !== e) mates.add(x);
-  for (const c of comps) for (const x of dict.entries.filter((x) => x.word === c && x !== e)) mates.add(x);
+  for (const c of comps) for (const x of spelled(c)) if (x !== e) mates.add(x);
   const st = stem(e, lang); if (st) for (const x of dict.byStem.get(st) ?? []) if (x !== e) mates.add(x);
   const sameRoot = [...mates].filter((x) => !syn.includes(x) && !family.includes(x) && !heads.includes(x) && x !== comp?.head && x !== comp?.front).sort((a, b) => a.rank - b.rank);
   const opp = (e.opposite ? e.opposite.split(" | ") : []).flatMap((k) => dict.byConcept.get(k.replace(" ", "|")) ?? []).sort((a, b) => a.freq - b.freq || a.rank - b.rank);   // (the opposite concepts' words, `POS id`: concepts/opposites.txt)
@@ -856,7 +1009,7 @@ function showHanziPick() {
   for (const r of chars) {
     if (seen.has(r.c)) continue; seen.add(r.c);
     if (seen.size > 48) break;
-    const e = dict.entries.find((x) => x.word === r.c);
+    const e = spelled(r.c)[0];
     box.append(chip(r.c, e ? `${e.pinyin ?? ""} · ${e.sk.slice(0, 2).join(", ")}` : charGloss(r.c), () => put(r.c, rest)));
   }
   box.hidden = !box.childElementCount;
@@ -886,6 +1039,8 @@ function fromHash() {
 export async function start() {
   const pair = keptPair();
   native = pair.other; await loadLabels();
+  // (the pictures come in their own time -- the words are looked up without them; then the list and an entry open again)
+  loadPictures().then(() => { if (!dict) return; if (open) openEntry(open, { push: false }); else showResults(); });
   // the header's flag: this language's words -- an entry open closes to the list (the address #de only when the dictionary is the view shown)
   onLearn((code) => { if (code === lang) return; useLang(code).then(() => { if (open || !$("entry").hidden) { if (document.body.dataset.view === "dictionary") history.pushState(null, "", "#" + code); showList(); } }); });
   try { topic = localStorage.getItem(TOPIC_KEY) ?? ""; } catch { topic = ""; }
@@ -904,10 +1059,18 @@ export async function start() {
   try { rootsOnly = localStorage.getItem(ROOTS_KEY) !== "0"; } catch { rootsOnly = true; }
   $("stats").onclick = () => { stats = !stats; $("stats").classList.toggle("chosen", stats); showResults(); };
   const views = () => { $("byrank").classList.toggle("chosen", byRank); $("mylist").classList.toggle("chosen", listView); if (open) { history.pushState(null, "", "#" + lang); showList(); } else showResults(); };
-  $("byrank").onclick = () => { byRank = !byRank; listView = false; views(); };
-  $("mylist").onclick = () => { listView = !listView; byRank = false; views(); };
+  const noScenes = () => { scenesView = false; $("scenes").classList.remove("chosen"); };
+  $("byrank").onclick = () => { byRank = !byRank; listView = false; noScenes(); views(); };
+  $("mylist").onclick = () => { listView = !listView; byRank = false; noScenes(); views(); };
   try { const c = JSON.parse(localStorage.getItem(COMPARE_KEY) ?? "null"); if (Array.isArray(c)) compareLangs = new Set(c); } catch { /* (none kept) */ }
   $("compare").onclick = () => { compare = !compare; $("compare").classList.toggle("chosen", compare); showCompareLangs(); views(); };
+  try { scenesView = localStorage.getItem(SCENES_KEY) === "1"; } catch { scenesView = false; }
+  $("scenes").classList.toggle("chosen", scenesView);
+  $("scenes").onclick = () => {
+    scenesView = !scenesView; $("scenes").classList.toggle("chosen", scenesView); byRank = false; listView = false;
+    try { localStorage.setItem(SCENES_KEY, scenesView ? "1" : "0"); } catch { /* (storage blocked) */ }
+    views();
+  };
   showListCount();
   $("parts").onclick = () => showComponent("");   // (the index of components by strokes)
   $("print").onclick = () => { closePops(); printList(); };   // (in the ☰ menu)
@@ -918,7 +1081,7 @@ export async function start() {
       if (cm) { if (dict.hanzi) showComponent(cm[1], { push: false }); return; }
       const cat = hh.id.match(/^cat\/(.*)$/);
       if (cat) { showCategory(cat[1], { push: false }); return; }
-      const e = dict.entries.find((x) => x.id === hh.id); if (e) openEntry(e, { push: false });
+      const e = byId(hh.id); if (e) openEntry(e, { push: false });
     });
   };
   window.addEventListener("hashchange", openHash);

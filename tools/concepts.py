@@ -57,7 +57,7 @@ def read():
             for f in sorted(fs):
                 if not f.endswith(".txt"): continue
                 p = os.path.join(dp, f); rel = os.path.relpath(p, INDEX); section = ""
-                if p in (OPPOSITES, LABELS): continue   # (the relation file, the names: not concepts)
+                if p in (OPPOSITES, LABELS) or rel in ("pictures.txt", "flags.txt"): continue   # (the relation file, the names, the pictures and flags: not concepts)
                 for n, s in enumerate(open(p, encoding="utf-8"), 1):
                     s = s.rstrip("\n")
                     if not s.strip(): continue

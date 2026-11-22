@@ -7176,6 +7176,7 @@ humans/art-entertainment	hockey sobre hielo	0	3	N	hockey sobre hielo	el	m	-	ˈxo
 humans/art-entertainment	boxear	0	3	V	boxear				bokseˈaɾ	boxear							boxovať					humans/art-entertainment/sports-and-fitness	
 humans/art-entertainment	boxeador	0	3	N	boxeador	el	m	boxeadores	bokseaˈðoɾ	boxeador							boxer					humans/art-entertainment/sports-and-fitness	
 humans/art-entertainment	esquiador	0	3	N	esquiador	el	m	esquiadores	eskjaˈðoɾ	esquiador							lyžiar					humans/art-entertainment/sports-and-fitness	
+humans/art-entertainment	pista	0	2	N	pista	la	f	pistas	ˈpista	pista							trať (športová)					humans/art-entertainment/sports-and-fitness	
 humans/art-entertainment	béisbol	0	3	N	béisbol	el	m	-	ˈbeisβol	béisbol							bejzbal					humans/art-entertainment/sports-and-fitness	
 humans/art-entertainment	maratón	0	3	N	maratón	el	m	maratones	maɾaˈton	maratón							maratón					humans/art-entertainment/sports-and-fitness	
 humans/art-entertainment	lucha libre	0	3	N	lucha libre	la	f	-	ˈlutʃa ˈliβɾe	lucha libre							zápasenie					humans/art-entertainment/sports-and-fitness	
@@ -8339,7 +8340,6 @@ humans/food-cooking	tostar	0	2	V	tostar				tosˈtaɾ	tostar				o>ue			hriankova�
 humans/food-cooking	tostadora	0	2	N	tostadora	la	f	tostadoras	tostaˈðoɾa	tostadora							hriankovač					humans/food-cooking/bread-and-pasta	
 humans/food-cooking	corteza	0	2	N	corteza	la	f	cortezas	koɾˈteθa	corteza							kôrka					humans/food-cooking/bread-and-pasta	
 humans/food-cooking	miga	0	2	N	miga	la	f	migas	ˈmiɣa	miga							omrvinka					humans/food-cooking/bread-and-pasta	
-humans/food-cooking	cruasán	0	2	N	cruasán	el	m	cruasanes	kɾwaˈsan	cruasán							rožok					humans/food-cooking/bread-and-pasta	
 humans/food-cooking	fideos	0	2	N	fideos	los	m	PL	fiˈðeos	fideos							rezance					humans/food-cooking/bread-and-pasta	
 humans/food-cooking	pan con mantequilla	0	3	N	pan con mantequilla	el	m	-	pan kom manteˈkiʎa	pan con mantequilla							chlieb s maslom					humans/food-cooking/bread-and-pasta	
 humans/food-cooking	masa madre	0	3	N	masa madre	la	f	masas madre	ˈmasa ˈmaðɾe	masa madre							kvások					humans/food-cooking/bread-and-pasta	
@@ -14219,7 +14219,7 @@ life/body-actions	inclinarse	0	2	V	inclinarse				iŋkliˈnaɾse	inclinarse						
 life/body-actions	agacharse	0	2	V	agacharse				aɣaˈtʃaɾse	agacharse							skrčiť sa					life/body-actions/posture	
 life/body-actions	estar en cuclillas	0	2	V	estar en cuclillas				esˈtaɾ eŋ kuˈkliʎas	estar en cuclillas							čupieť					life/body-actions/posture	
 life/body-actions	estirar	0	2	V	estirar				estiˈɾaɾ	estirar							vystrieť			V ohnúť		life/body-actions/posture	
-life/body-actions	trayecto	0	2	N	trayecto	el	m	trayectos	tɾaˈʝekto	trayecto							trať					life/body-actions/posture	
+life/body-actions	trayecto	0	2	N	trayecto	el	m	trayectos	tɾaˈʝekto	trayecto							trať (trasa)					life/body-actions/posture	
 life/body-actions	extenderse	0	2	V	extenderse				eksteŋˈdeɾse	extenderse				e>ie			rozprestierať sa					life/body-actions/posture	
 life/body-actions	mantener el equilibrio	0	2	V	mantener el equilibrio				manteˈneɾ el ekiˈliβɾjo	mantener el equilibrio							balansovať					life/body-actions/posture	
 life/body-actions	equilibrio	0	2	N	equilibrio	el	m	equilibrios	ekiˈliβɾjo	equilibrio							rovnováha					life/body-actions/posture	
@@ -15028,7 +15028,6 @@ life/life-processes	comer	0	1	V	comer				koˈmeɾ	comer							jesť			V hladova�
 life/life-processes	beber	0	1	V	beber				beˈβeɾ	beber							piť					life/life-processes/nourishment	
 life/life-processes	ahogarse	0	1	V	ahogarse				aoˈɣaɾse	ahogarse							utopiť sa					life/life-processes/nourishment	
 life/life-processes	acabar de beber	0	1	V	acabar de beber				akaˈβaɾ de beˈβeɾ	acabar de beber							vypiť					life/life-processes/nourishment	
-life/life-processes	terminarse	0	1	V	terminarse				teɾmiˈnaɾse	terminarse							vypiť					life/life-processes/nourishment	
 life/life-processes	hambre	0	1	N	hambre	el	f	hambres	ˈambɾe	hambre							hlad			N sýtosť		life/life-processes/nourishment	
 life/life-processes	hambriento	0	1	AN	hambriento				amˈbɾjento	hambriento			hambrienta				hladný			AN sýty		life/life-processes/nourishment	
 life/life-processes	sed	0	1	N	sed	la	f	sedes	seð	sed							smäd					life/life-processes/nourishment	
@@ -16073,6 +16072,7 @@ natural-world/weather-climate	punto de congelación	0	3	N	punto de congelación	
 natural-world/weather-climate	deshelarse	0	3	V	deshelarse				deseˈlaɾse	deshelarse				e>ie			tajať					natural-world/weather-climate/temperature	
 natural-world/weather-climate	deshielo	0	3	N	deshielo	el	m	deshielos	desˈjelo	deshielo							obleva			N mráz		natural-world/weather-climate/temperature	
 natural-world/weather-climate	bochorno	0	3	N	bochorno	el	m	bochornos	boˈtʃoɾno	bochorno							dusno					natural-world/weather-climate/temperature	
+natural-world/weather-climate	aire viciado	0	3	N	aire viciado	el	m	-	ˈajɾe βiˈθjaðo	aire viciado							dusno					natural-world/weather-climate/temperature	
 natural-world/weather-climate	abrasar	0	3	V	abrasar				aβɾaˈsaɾ	abrasar							páliť					natural-world/weather-climate/temperature	
 natural-world/weather-climate	abrasador	0	3	AN	abrasador				aβɾasaˈðoɾ	abrasador			abrasadora				pálivý					natural-world/weather-climate/temperature	
 natural-world/weather-climate	bochornoso	0	3	AN	bochornoso				botʃoɾˈnoso	bochornoso			bochornosa				dusný			AN vzdušný		natural-world/weather-climate/temperature	

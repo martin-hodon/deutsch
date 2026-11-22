@@ -10,7 +10,7 @@
 //   vary: a random source -- then a link's word is chosen by weight (because / as); without it, the first
 
 import { splitTop, call } from "../engine/realize.js";
-import { syllables, doubles, regular, verbForm, plural, compare as compareOf } from "./morph.js";
+import { verbForm, plural, compare as compareOf } from "./morph.js";
 import { loadLexicon, ROLES, PERSONS, DIRECTED } from "../engine/lexicon.js";
 import { planTense } from "../engine/tense.js";
 

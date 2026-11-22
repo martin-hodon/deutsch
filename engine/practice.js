@@ -87,6 +87,8 @@ export function createPractice({ loadLang }) {
   });
   // (can a simple sentence show a word: its concept, or another sense of its word, one the world tells of; a function
   //  word is said by the grammar -- then the examples are offered)
+  // (a verb's dictionary entry by its word, for the forms questions -- null if the dictionary has no such verb)
+  const verbOf = (d) => (w) => d.entries.find((e) => e.word === w && e.pos === "V") ?? null;
   async function canSay(entry) {
     if (!/^(V|N|AN|AV)$/.test(entry.pos)) return true;
     const { sg } = await simple(entry.lang), { d } = await paradigms(entry.lang);
@@ -236,7 +238,7 @@ export function createPractice({ loadLang }) {
     const chosen = (rule === "all" ? all : all.filter((r) => r.name === rule)).filter((r) => !irregular || r.ask.some((a) => a.startsWith("V.")));
     if (!chosen.length) return null;
     const entriesOf = (pos, concept) => d.byConcept.get(`${pos}|${concept}`) ?? [];
-    const wordEntry = (w) => d.entries.find((e) => e.word === w && e.pos === "V") ?? null;
+    const wordEntry = verbOf(d);
     // (one rule set a try, the ladder steered to its tense, a link, the comparative, the plural, a habit -- a rule's `when
     //  tense=past`, `steer degree=comp`; then, for what no step makes -- the hypothetical, the subjunctive after a link --,
     //  the declared example plans of every structure)
@@ -353,7 +355,7 @@ export function createPractice({ loadLang }) {
         said.push(s);
         structuresOut.push({ ...st, text: s.said.text, tokens: tagged(s, d) });
       }
-      const entriesOf = (pos, concept) => d.byConcept.get(`${pos}|${concept}`) ?? [], wordEntry = (w) => d.entries.find((e) => e.word === w && e.pos === "V") ?? null;
+      const entriesOf = (pos, concept) => d.byConcept.get(`${pos}|${concept}`) ?? [], wordEntry = verbOf(d);
       const rulesOut = [];
       for (const r of await rules(lang)) {
         let example = null;

@@ -8,7 +8,8 @@ import { LANGS } from "./langs.js";
 import { keepLearn, keptPair } from "./storage.js";
 
 const $ = (id) => document.getElementById(id);
-const el = (tag, cls, ...kids) => { const x = document.createElement(tag); if (cls) x.className = cls; for (const k of kids) if (k != null) x.append(k); return x; };
+// (an element: its tag, its class, its children -- the pages' one way to make one; dictionary.js and reading.js import it)
+export const el = (tag, cls, ...kids) => { const x = document.createElement(tag); if (cls) x.className = cls; for (const k of kids) if (k != null) x.append(k); return x; };
 export const VIEWS = ["trainer", "dictionary", "reading"];   // (the tab keys: their words in <lang>/ui.txt carry the icons: 📖 Slovník)
 const HASH = { trainer: "#grammar", dictionary: "#dictionary", reading: "#reading" };
 const listeners = [];

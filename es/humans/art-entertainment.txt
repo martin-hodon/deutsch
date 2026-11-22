@@ -275,6 +275,7 @@
 3 V boxear [bokseˈaɾ] = boxovať
 3 N el boxeador [bokseaˈðoɾ], boxeadores = boxer
 3 N el esquiador [eskjaˈðoɾ], esquiadores = lyžiar
+2 N la pista [ˈpista], pistas = trať (športová)
 3 N el béisbol [ˈbeisβol], - = bejzbal
 3 N el maratón [maɾaˈton], maratones = maratón
 3 N la lucha libre [ˈlutʃa ˈliβɾe], - = zápasenie

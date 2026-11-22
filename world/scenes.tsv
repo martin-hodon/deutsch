@@ -2243,7 +2243,7 @@ M	everyday	N	zrelosť
 M	everyday	V	utrpieť	
 M	everyday	V	prekážať	
 M	everyday	N	sedadlo	
-M	everyday	N	trať	
+M	everyday	N	trať (trasa)	
 M	home	N	rodičia	family
 M	home	N	otec	family
 M	home	N	dedko	family
@@ -2667,7 +2667,7 @@ M	sport	N	šprint
 M	sport	N	šprintér	
 M	sport	N	útočník (v športe)	
 M	sport	V	vtrhnúť	
-M	sport	N	trať	
+M	sport	N	trať (trasa)	
 M	sport	V	ohnúť	
 M	sport	V	vystrieť	
 M	sport	V	vystrieť	
@@ -2720,7 +2720,7 @@ M	travel	N	pohostinnosť
 M	travel	N	zotavenie	
 M	travel	N	liečebný pobyt	
 M	traffic	V	uhnúť	
-M	traffic	N	trať	
+M	traffic	N	trať (trasa)	
 M	traffic	N	sedadlo	
 M	traffic	V	vliecť	
 M	traffic	V	mávať (rukou)	

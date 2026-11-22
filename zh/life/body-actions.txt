@@ -13,7 +13,7 @@
 1 V 可以使用 [kěyǐ shǐyòng] = byť k dispozícii
 1 V 靠 [kào] = opierať
 1 V 往后靠 [wǎng hòu kào] = oprieť sa dozadu
-1 N 路线 [lùxiàn], 条 = trať
+1 N 路线 [lùxiàn], 条 = trať (trasa)
 1 V 起|床 [qǐchuáng] = vstať
 1 V 站住 [zhànzhù] = zastaviť sa
 2 V 确定 [quèdìng] = byť isté

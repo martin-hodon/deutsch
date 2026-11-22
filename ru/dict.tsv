@@ -6958,6 +6958,7 @@ humans/art-entertainment	гимнастика	0	3	N	гимнастика		ж	-	�
 humans/art-entertainment	заниматься гимнастикой	0	3	V	заниматься гимнастикой				zənʲɪˈmatsə ɡʲɪmˈnastʲɪkəj	заниматься гимнастикой							cvičiť (gymnastika)					humans/art-entertainment/sports-and-fitness	
 humans/art-entertainment	спортзал	0	3	N	спортзал		м	спортзалы	spɐrtˈzal	спортзал							telocvičňa					humans/art-entertainment/sports-and-fitness	
 humans/art-entertainment	лыжник	0	3	N	лыжник		м	лыжники	ˈlɨʐnʲɪk	лыжник							lyžiar					humans/art-entertainment/sports-and-fitness	
+humans/art-entertainment	трасса	0	2	N	трасса		ж	трассы	ˈtrasːə	трасса							trať (športová)					humans/art-entertainment/sports-and-fitness	
 humans/art-entertainment	фитнес-центр	0	3	N	фитнес-центр		м	фитнес-центры	ˈfʲitnɪs ˈtsɛntr	фитнес-центр							fitnescentrum					humans/art-entertainment/sports-and-fitness	
 humans/art-entertainment	бейсбол	0	3	N	бейсбол		м	-	bʲɪjzˈbol	бейсбол							bejzbal					humans/art-entertainment/sports-and-fitness	
 humans/art-entertainment	марафон	0	3	N	марафон		м	марафоны	mərɐˈfon	марафон							maratón					humans/art-entertainment/sports-and-fitness	
@@ -13981,7 +13982,7 @@ life/body-actions	спинка	0	2	N	спинка		ж	спинки	ˈspʲinkə	�
 life/body-actions	кланяться	0	2	V	кланяться				ˈklanʲɪtsə	кланяться	поклониться					Д	uklonit sa					life/body-actions/posture	
 life/body-actions	сидеть на корточках	0	2	V	сидеть на корточках				sʲɪˈdʲetʲ nə ˈkortətɕkəx	сидеть на корточках							čupieť					life/body-actions/posture	
 life/body-actions	вытягивать	0	2	V	вытягивать				vɨˈtʲaɡʲɪvətʲ	вытягивать	вытянуть						vystrieť			V ohnúť		life/body-actions/posture	
-life/body-actions	маршрут	0	2	N	маршрут		м	маршруты	mɐrˈʂrut	маршрут							trať					life/body-actions/posture	
+life/body-actions	маршрут	0	2	N	маршрут		м	маршруты	mɐrˈʂrut	маршрут							trať (trasa)					life/body-actions/posture	
 life/body-actions	балансировать	0	2	V	балансировать				bəlɐnˈsʲirəvətʲ	балансировать							balansovať					life/body-actions/posture	
 life/body-actions	равновесие	0	2	N	равновесие		с	равновесия	rəvnɐˈvʲesʲɪjə	равновесие							rovnováha					life/body-actions/posture	
 life/body-actions	баланс	0	2	N	баланс		м	балансы	bɐˈlans	баланс							rovnováha					life/body-actions/posture	
@@ -15796,6 +15797,7 @@ natural-world/weather-climate	оттаивать	0	3	V	оттаивать				ɐ�
 natural-world/weather-climate	размораживать	0	3	V	размораживать				rəzmɐˈraʐɪvətʲ	размораживать	разморозить					В	rozmraziť			V zmraziť		natural-world/weather-climate/temperature	
 natural-world/weather-climate	оттепель	0	3	N	оттепель		ж	оттепели	ˈotʲːɪpʲɪlʲ	оттепель							obleva			N mráz		natural-world/weather-climate/temperature	
 natural-world/weather-climate	духота	0	3	N	духота		ж	-	duxɐˈta	духота							dusno					natural-world/weather-climate/temperature	
+natural-world/weather-climate	спёртый воздух	0	3	N	спёртый воздух		м	-	ˈspʲɵrtɨj ˈvozdʊx	спёртый воздух							dusno					natural-world/weather-climate/temperature	
 natural-world/weather-climate	палить	0	3	V	палить				pɐˈlʲitʲ	палить							páliť					natural-world/weather-climate/temperature	
 natural-world/weather-climate	палящий	0	3	AN	палящий				pɐˈlʲaɕːɪj	палящий							pálivý					natural-world/weather-climate/temperature	
 natural-world/weather-climate	муть	0	3	N	муть		ж	-	mutʲ	муть							zákal					natural-world/weather-climate/temperature	

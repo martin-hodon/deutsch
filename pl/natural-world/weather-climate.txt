@@ -138,6 +138,7 @@
 2 AN lodowy [lɔˈdɔvɨ] = ľadový
 2 AN lodowaty [lɔdɔˈvatɨ] = ľadový
 2 N duchota [duˈxɔta], ż, duchoty = dusno
+3 N zaduch [ˈzadux], m, - = dusno
 2 V palić [ˈpalitɕ], spalić (B) = páliť
 2 V przy|palać [pʂɨˈpalatɕ], przypalić (B) = páliť
 2 AN palący [paˈlɔntsɨ] = pálivý

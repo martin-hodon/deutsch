@@ -195,7 +195,6 @@
 1 V beber [beˈβeɾ] = piť
 1 V ahogarse [aoˈɣaɾse] = utopiť sa
 1 V acabar de beber [akaˈβaɾ de beˈβeɾ] = vypiť
-1 V terminarse [teɾmiˈnaɾse] = vypiť
 1 N el hambre (f) [ˈambɾe], hambres = hlad
 1 AN hambriento [amˈbɾjento], hambrienta = hladný
 1 N la sed [seð], sedes = smäd

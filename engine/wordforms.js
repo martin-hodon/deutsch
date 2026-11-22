@@ -12,8 +12,11 @@ import * as DE from "../de/morph.js";
 
 export const fold = (s) => s.toLocaleLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
 
-export async function formsIndex(d, lang) {
-  if (d.index) return d.index;
+// (built a slice at a time: the page answers between them -- the dictionary's lookup works while it is made; two
+//  callers at once wait for the one build)
+export function formsIndex(d, lang) { return d.index ? Promise.resolve(d.index) : (d.indexing ??= buildIndex(d, lang)); }
+const breather = () => new Promise((r) => setTimeout(r, 0));
+async function buildIndex(d, lang) {
   d.pd ??= await loadParadigms(lang, { morph: d.morph, nouns: d.entries });
   const index = new Map();
   // (a form's sound, where it is known: the dictionary's formsIpa beside its forms, a German plural's by de/morph.js;
@@ -24,14 +27,19 @@ export async function formsIndex(d, lang) {
     if (!have) list.push({ e, cell, cells: cell ? [{ cell, form }] : [], ipa });
     else { if (have.cell === "form" && cell && cell !== "form") have.cell = cell; if (cell && !have.cells.some((c) => c.cell === cell && c.form === form)) have.cells.push({ cell, form }); if (!have.ipa && ipa) have.ipa = ipa; }
   };
+  let slice = performance.now();
   for (const e of d.entries) {
+    if (performance.now() - slice > 30) { await breather(); slice = performance.now(); }
     add(e.word, e, "", e.ipa);
     for (const p of (e.plural ?? "").split("/")) if (p && p !== "-" && p !== "PL") add(p, e, "pl", lang === "de" ? DE.pluralIPA(e) : "");
     const fi = (e.formsIpa ?? "").split(/[\/,]/);
     (e.forms ?? "").split(/[\/,]/).forEach((f, i) => add(f.trim(), e, "form", (fi[i] ?? "").trim()));
     if (/^(V|N|AN)$/.test(e.pos) && !e.word.includes(" ")) { let fs = []; try { fs = d.pd.forms(e); } catch { fs = []; } for (const f of fs) if (f.shape !== "split") add(f.form, e, f.cell); }
   }
-  const base = (w, pos) => d.entries.find((e) => e.pos === pos && fold(e.word) === fold(w));
+  // (the entry of a word and part of speech: from the words folded, grouped once -- each ask was a fold of every entry)
+  const named = new Map();
+  for (const e of d.entries) { const k = fold(e.word); if (!named.has(k)) named.set(k, []); named.get(k).push(e); }
+  const base = (w, pos) => named.get(fold(w))?.find((e) => e.pos === pos);
   if (lang === "de") {   // the article forms (den, dem, des, einen ...) point at the dictionary's der / die / das / ein
     for (const [kind, b] of [["def", null], ["indef", "ein"]]) for (const k of ["nom", "acc", "dat", "gen"]) for (const g of ["m", "f", "n", "pl"]) {
       const f = DE.det(kind, k, g)?.w, e = base(b ?? DE.det("def", "nom", g)?.w ?? "der", "ART");
@@ -45,7 +53,7 @@ export async function formsIndex(d, lang) {
   // the closed words' forms of the realizer's data (<lang>/rules/neutral.txt): `pron 1sg = I/me/my/mine/myself`,
   // `det this = este/esta/estos/estas`, `wh who = wer/wen/wem` -- each form onto the entry of the first form that is a word
   const neutral = await fetch(`${lang}/rules/neutral.txt`).then((r) => (r.ok ? r.text() : "")).catch(() => "");
-  const closed = (w) => d.entries.find((e) => /^(P|ART|NUM|AV|PRE|CON|PAR)$/.test(e.pos) && fold(e.word) === fold(w));
+  const closed = (w) => named.get(fold(w))?.find((e) => /^(P|ART|NUM|AV|PRE|CON|PAR)$/.test(e.pos));
   for (const m of neutral.matchAll(/^(pron|det|wh) (\S+) = (.+)$/gm)) {
     const forms = m[3].split(/[\/,]/).map((x) => x.trim()).filter((x) => x && !/^\d+$/.test(x)), e = forms.map(closed).find(Boolean);
     if (e) for (const f of forms) if (!index.get(fold(f))?.some((x) => x.e === e)) add(f, e, `${m[1]}.${m[2]}`);

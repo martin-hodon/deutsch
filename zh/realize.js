@@ -11,7 +11,7 @@
 //   zh.realize(plan) -> { text, tokens }      (tokens: the words, joined without spaces in the text)
 
 import { splitTop, call } from "../engine/realize.js";
-import { loadLexicon, ROLES, DIRECTED } from "../engine/lexicon.js";
+import { loadLexicon, ROLES } from "../engine/lexicon.js";
 import { planTense } from "../engine/tense.js";
 import { loadMorphology } from "./morph.js";
 

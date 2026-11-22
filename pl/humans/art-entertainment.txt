@@ -280,6 +280,8 @@
 2 N bokser [ˈbɔksɛr], m, bokserzy = boxer
 2 N gimnastyka [ɡimnaˈstɨka], ż, - = gymnastika
 2 N narciarz [ˈnartɕaʂ], m, narciarze = lyžiar
+2 N tor [tɔr], m, tory = trať (športová)
+3 N trasa zjazdowa [ˈtrasa zjazˈdɔva], ż, trasy zjazdowe = trať (športová)
 2 V jeździć na łyżwach [ˈjɛʑdʑitɕ na ˈwɨʐvax], - = korčuľovať sa
 2 N łyżwa [ˈwɨʐva], ż, łyżwy = korčuľa
 2 N pływalnia [pwɨˈvalɲa], ż, pływalnie = plaváreň

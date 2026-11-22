@@ -16,7 +16,7 @@ import { pluralIPA } from "../de/morph.js";
 import { countRules, wrongPlurals } from "../de/plurals.js";
 
 const pick = list => list[Math.floor(Math.random() * list.length)];
-const shuffle = list => list.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(pair => pair[1]);
+export const shuffle = list => list.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(pair => pair[1]);
 
 // A value of a Map value -> weight, the heavier the likelier
 function pickWeighted(weights) {

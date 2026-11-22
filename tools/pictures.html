@@ -1,0 +1,48 @@
+<!doctype html><meta charset="utf-8"><title>pictures</title>
+<!-- every scene of concepts/pictures.txt on one sheet, under it its concepts (?t=0.5: the moving ones at that point of
+     their loop; ?only=tl never,count 7: those specs -- drawn whether or not a concept has them; ?big=1: twice the size) -->
+<link rel="stylesheet" href="../engine/style.css">
+<style>body{padding:12px} .s{display:inline-block;margin:4px;font:12px system-ui;vertical-align:top;max-width:340px} .s figure{margin:0} .s b{display:block}</style>
+<body><script>addEventListener("error",(e)=>{document.body.prepend(e.message+" "+e.filename+":"+e.lineno);window.__ready=true});addEventListener("unhandledrejection",(e)=>{document.body.prepend(String(e.reason?.stack||e.reason));window.__ready=true})</script><script type="module">
+import { pictureFor, loadPictures, MAP, oppositeOf } from "../engine/pictures.js";
+await loadPictures("../concepts/pictures.txt");
+const q = new URLSearchParams(location.search), t = +(q.get("t") ?? 0.5), only = q.get("only")?.split(",");
+if (q.get("big")) document.head.append(Object.assign(document.createElement("style"), { textContent: ".entry-picture canvas{width:680px} .s{max-width:680px}" }));
+// (?pairs=N: the N-th 24 opposite pairs of concepts/opposites.txt that both have pictures -- each drawn from its left
+//  word, as its dictionary entry shows it: the two side by side, its own framed)
+if (q.get("pairs") != null) {
+  const txt = await fetch("../concepts/opposites.txt").then((r) => r.text()), out = [];
+  for (const raw of txt.split("\n")) {
+    const s = raw.replace(/\s+--.*$/, "").trim(); if (!s || s[0] === "#") continue;
+    const [l, r] = s.split(" <> "), sp = l.indexOf(" "), pa = l.slice(0, sp), a = l.slice(sp + 1).trim();
+    const m = r.trim().match(/^([A-Z]+) (.*)$/), [pb, b] = m && m[1] === m[1].toUpperCase() && m[1].length <= 3 && !/[a-z]/.test(m[1]) && MAP.has(`${m[1]}|${m[2]}`) ? [m[1], m[2]] : [pa, r.trim()];
+    if (MAP.has(`${pa}|${a}`) && MAP.has(`${pb}|${b}`) && oppositeOf({ pos: pa, concept: a, opposite: `${pb} ${b}` })) out.push([{ pos: pa, concept: a, opposite: `${pb} ${b}` }, b]);
+  }
+  const n = +q.get("pairs"), per = +(q.get("per") ?? 24);
+  for (const [e, b] of out.slice(n * per, n * per + per)) {
+    const d = document.createElement("div"); d.className = "s"; d.style.maxWidth = "680px";
+    d.append(pictureFor(e, { at: t }) ?? "(none)", Object.assign(document.createElement("b"), { textContent: `${e.concept} <> ${b}` }));
+    document.body.append(d);
+  }
+  document.body.prepend(`${out.length} pairs`);
+  if (q.get("small")) document.head.append(Object.assign(document.createElement("style"), { textContent: ".entry-picture.pair canvas{width:460px} .s{max-width:460px!important}" }));
+} else {
+const bySpec = new Map();
+for (const [k, spec] of MAP) (bySpec.get(spec) ?? bySpec.set(spec, []).get(spec)).push(k);
+const page = q.get("page"), per = +(q.get("per") ?? 48), all = only ?? [...bySpec.keys()];   // (?page=2: the third 48)
+for (const spec of page == null ? all : all.slice(page * per, page * per + per)) {
+  const keys = bySpec.get(spec) ?? [], key = `X|__${spec}`; MAP.set(key, spec);
+  const d = document.createElement("div"); d.className = "s";
+  const entry = { pos: "X", concept: `__${spec}` }, still = pictureFor(entry, { at: t });
+  d.append(still ?? "(no scene)", Object.assign(document.createElement("b"), { textContent: spec }), document.createTextNode(keys.map((k) => k.split("|")[1]).join(", ")));
+  // (hovered: the scene plays its loop from the start; left: the still again -- a still scene stays as it is)
+  let live = null;
+  if (still) {
+    d.onmouseenter = () => { live = pictureFor(entry); still.replaceWith(live); };
+    d.onmouseleave = () => { live?.replaceWith(still); live = null; };
+  }
+  document.body.append(d);
+}
+}
+window.__ready = true;
+</script>

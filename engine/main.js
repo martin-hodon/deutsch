@@ -4,6 +4,7 @@
 // trainer's #more and #panel-... are its own (app.js route). A change of view or language changes nothing but what is shown.
 import { LANGS } from "./langs.js";
 import { keptPair } from "./storage.js";
+import { loadLanguage } from "./data.js";
 import { loadText, applyText } from "./text.js";
 import { mountHeader, showView } from "./header.js";
 import * as trainer from "./app.js";
@@ -27,6 +28,10 @@ async function route() {
 }
 async function main() {
   const pair = keptPair();
+  // (the language's dictionary fetched and read at once, beside the page's texts and pictures -- every view wants it, and
+  //  data.js keeps the one load: the views take it from there)
+  const m = location.hash.match(/^#(\w\w)\b/);
+  loadLanguage(m && LANGS[m[1]]?.dict ? m[1] : pair.learn).catch(() => {});
   await loadText(LANGS[pair.other]?.ui ?? "sk/ui.txt", LANGS.en.ui);
   applyText(); document.documentElement.lang = pair.other;
   mountHeader();

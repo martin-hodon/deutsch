@@ -28,7 +28,6 @@ const stamped = (x) => (x && typeof x === "object" && "t" in x && "v" in x ? x :
 export const peekSetting = (key) => stamped(local.get("setting:" + key))?.v;
 export const pokeSetting = (key, value) => local.set("setting:" + key, { t: Date.now(), v: value });
 // the learner's pair { learn, other }: the ONE language chosen across the trainer, the dictionary and the reading page
-export const peekName = () => stamped(local.get("name"))?.v;   // (the learner's name, for a page without the IndexedDB log)
 export const keptPair = () => ({ learn: "de", other: "sk", ...(peekSetting("pair") ?? {}) });
 export const keepLearn = (learn) => { if (learn && learn !== keptPair().learn) pokeSetting("pair", { ...keptPair(), learn }); };
 

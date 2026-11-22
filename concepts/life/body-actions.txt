@@ -26,7 +26,7 @@ V uklonit sa
 V skrčiť sa
 V čupieť
 V vystrieť
-N trať
+N trať (trasa)
 V rozprestierať sa
 V balansovať
 N rovnováha

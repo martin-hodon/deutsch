@@ -11,7 +11,7 @@
 //   ru.realize(plan) -> { text, tokens }
 
 import { splitTop, call } from "../engine/realize.js";
-import { loadLexicon, ROLES, DIRECTED, PERSONS } from "../engine/lexicon.js";
+import { loadLexicon, ROLES, PERSONS } from "../engine/lexicon.js";
 import { planTense } from "../engine/tense.js";
 import { loadMorphology, genderOf } from "./morph.js";
 

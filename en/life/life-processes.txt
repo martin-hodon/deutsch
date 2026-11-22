@@ -231,7 +231,6 @@
 1 AN hun|gry [ˈhʌŋɡrɪ], hungrier/hungriest = hladný
 2 V drown [draʊn] = utopiť sa
 2 V drink_up [drɪŋk ˈʌp], drank up/drunk up = vypiť
-2 V fin|ish [ˈfɪnɪʃ] (sth) = vypiť
 2 N hun|ger [ˈhʌŋɡə], - = hlad
 2 V starve [stɑːv] = zomrieť od hladu
 2 N thirst [θɜːst], - = smäd

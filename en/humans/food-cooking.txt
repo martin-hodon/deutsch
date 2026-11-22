@@ -74,7 +74,6 @@
 2 N crust [krʌst], crusts = kôrka
 2 N crumb [krʌm], crumbs = omrvinka
 2 N buck|wheat [ˈbʌkwiːt], - = pohánka
-2 N croissant [ˈkwæsɒn], croissants = rožok
 2 N loaf [ləʊf], loaves = bochník
 2 N open sandwich [ˌəʊpən ˈsænwɪdʒ], open sandwiches = obložený chlieb
 2 N noodles [ˈnuːdəlz], PL = rezance

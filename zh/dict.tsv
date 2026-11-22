@@ -9790,6 +9790,8 @@ humans/art-entertainment	奥林匹克运动会	0	3	PHR	奥林匹克运动会				
 humans/art-entertainment	曲棍球	0	3	N	曲棍球				tɕʰy1kwən4tɕʰjoʊ2	曲棍球							hokej	qūgùnqiú				humans/art-entertainment/sports-and-fitness	
 humans/art-entertainment	滑雪者	0	3	N	滑雪者				xwa2ɕɥɛ3tʂɤ3	滑雪者							lyžiar	huáxuězhě	位			humans/art-entertainment/sports-and-fitness	
 humans/art-entertainment	滑雪运动员	0	3	N	滑雪运动员				xwa2ɕɥɛ3 yn4tʊŋ4ɥɛn2	滑雪运动员							lyžiar	huáxuě yùndòngyuán	名			humans/art-entertainment/sports-and-fitness	
+humans/art-entertainment	跑道	0	2	N	跑道				pʰaʊ3taʊ4	跑道							trať (športová)	pǎodào	条			humans/art-entertainment/sports-and-fitness	
+humans/art-entertainment	雪道	0	3	N	雪道				ɕɥɛ3taʊ4	雪道							trať (športová)	xuědào	条			humans/art-entertainment/sports-and-fitness	
 humans/art-entertainment	溜冰鞋	0	3	N	溜冰鞋				ljoʊ1piŋ1ɕjɛ2	溜冰鞋							korčuľa	liūbīngxié	双			humans/art-entertainment/sports-and-fitness	
 humans/art-entertainment	体能	0	3	N	体能				tʰi3nɤŋ2	体能							kondícia	tǐnéng				humans/art-entertainment/sports-and-fitness	
 humans/art-entertainment	马拉松	0	3	N	马拉松				ma3la1sʊŋ1	马拉松							maratón	mǎlāsōng	场			humans/art-entertainment/sports-and-fitness	
@@ -11365,7 +11367,6 @@ humans/food-cooking	面包皮	0	3	N	面包皮				mjɛn4paʊ1pʰi2	面包皮					
 humans/food-cooking	面包屑	0	3	N	面包屑				mjɛn4paʊ1ɕjɛ4	面包屑							omrvinka	miànbāoxiè				humans/food-cooking/bread-and-pasta	
 humans/food-cooking	碎屑	0	3	N	碎屑				sweɪ4ɕjɛ4	碎屑							omrvinka	suìxiè	点			humans/food-cooking/bread-and-pasta	
 humans/food-cooking	荞麦	0	3	N	荞麦				tɕʰjaʊ2maɪ4	荞麦							pohánka	qiáomài				humans/food-cooking/bread-and-pasta	
-humans/food-cooking	羊角面包	0	3	N	羊角面包				jaŋ2tɕjaʊ3mjɛn4paʊ1	羊角面包							rožok	yángjiǎomiànbāo	个			humans/food-cooking/bread-and-pasta	
 humans/food-cooking	辫子面包	0	3	N	辫子面包				pjɛn4tsɨ5mjɛn4paʊ1	辫子面包							vianočka	biànzimiànbāo	个			humans/food-cooking/bread-and-pasta	
 humans/food-cooking	通心粉	0	3	N	通心粉				tʰʊŋ1ɕin1fən3	通心粉							kolienka	tōngxīnfěn				humans/food-cooking/bread-and-pasta	
 humans/food-cooking	面疙瘩	0	3	N	面疙瘩				mjɛn4kɤ1ta5	面疙瘩							halušky	miàngēda				humans/food-cooking/bread-and-pasta	
@@ -18510,7 +18511,7 @@ life/body-actions	座位	0	1	N	座位				tswo4weɪ4	座位							sedadlo	zuòwè
 life/body-actions	可以使用	0	1	V	可以使用				kʰɤ3i3 ʂɨ3jʊŋ4	可以使用							byť k dispozícii	kěyǐ shǐyòng				life/body-actions/posture	
 life/body-actions	靠	0	1	V	靠				kʰaʊ4	靠							opierať	kào				life/body-actions/posture	
 life/body-actions	往后靠	0	1	V	往后靠				waŋ3 xoʊ4 kʰaʊ4	往后靠							oprieť sa dozadu	wǎng hòu kào				life/body-actions/posture	
-life/body-actions	路线	0	1	N	路线				lu4ɕjɛn4	路线							trať	lùxiàn	条			life/body-actions/posture	
+life/body-actions	路线	0	1	N	路线				lu4ɕjɛn4	路线							trať (trasa)	lùxiàn	条			life/body-actions/posture	
 life/body-actions	起床	0	1	V	起床				tɕʰi3tʂʰwaŋ2	起|床							vstať	qǐchuáng		V sadnúť si | V padnúť | V pokľaknúť		life/body-actions/posture	
 life/body-actions	站住	0	1	V	站住				tʂan4tʂu4	站住							zastaviť sa	zhànzhù		V pokračovať | V ísť ďalej		life/body-actions/posture	
 life/body-actions	确定	0	2	V	确定				tɕʰɥɛ4tiŋ4	确定							byť isté	quèdìng				life/body-actions/posture	
@@ -20830,6 +20831,7 @@ natural-world/weather-climate	露水	0	2	N	露水				lu4ʂweɪ5	露水							ros
 natural-world/weather-climate	解冻	0	2	V	解冻				tɕjɛ3tʊŋ4	解冻							rozmraziť	jiědòng		V zmraziť		natural-world/weather-climate/temperature	
 natural-world/weather-climate	冰冷	0	2	AN	冰冷				piŋ1lɤŋ3	冰冷							ľadový	bīnglěng		AN horúci | AN teplý		natural-world/weather-climate/temperature	
 natural-world/weather-climate	闷热	0	2	N	闷热				mən1ɻɤ4	闷热							dusno	mēnrè				natural-world/weather-climate/temperature	
+natural-world/weather-climate	浊气	0	3	N	浊气				tʂwo2tɕʰi4	浊气							dusno	zhuóqì				natural-world/weather-climate/temperature	
 natural-world/weather-climate	灼烧	0	2	V	灼烧				tʂwo2ʂaʊ1	灼烧							páliť	zhuóshāo				natural-world/weather-climate/temperature	
 natural-world/weather-climate	烫	0	2	V	烫				tʰaŋ4	烫							páliť	tàng				natural-world/weather-climate/temperature	
 natural-world/weather-climate	闷热	0	2	AN	闷热				mən1ɻɤ4	闷热							dusný	mēnrè		AN vzdušný		natural-world/weather-climate/temperature	

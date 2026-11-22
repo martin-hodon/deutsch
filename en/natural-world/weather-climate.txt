@@ -127,6 +127,7 @@
 3 AN temperate [ˈtempərət] = mierny
 3 N thaw [θɔː], thaws = obleva
 3 N muggi|ness [ˈmʌɡinəs], - = dusno
+3 N stuffi|ness [ˈstʌfinəs], - = dusno
 3 V scorch [skɔːtʃ] (sth) = páliť
 3 AN sultry [ˈsʌltri] = dusný
 3 AN murky [ˈmɜːki] = kalný

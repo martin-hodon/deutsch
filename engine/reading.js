@@ -6,28 +6,26 @@
 // dictionary entry, and each paragraph has a 🔊 that reads it whole. Forms are found through an index of every word's
 // forms (engine/wordforms.js, shared with the dictionary) built once for the language; Chinese text is cut into dictionary words by the longest match.
 // The text is kept in the browser (localStorage) for the next visit.
-import { loadDictionary, shown, spoken } from "./data.js";
+import { loadLanguage, shown } from "./data.js";
 import { LANGS } from "./langs.js";
-import { onLearn, learning } from "./header.js";
+import { onLearn, learning, el } from "./header.js";
 import { formsIndex, fold, ELISIONS } from "./wordforms.js";
 import { cellsLabel } from "./layouts.js";
 import { loadDerivations, derivationText } from "./derive.js";
 import { loadSounds } from "./sounds.js";
 import { loadCharMeanings } from "./hanzi.js";
 import { createVoice, loadProsody, phrase } from "./speak.js";
-import { t, applyText } from "./text.js";
+import { t } from "./text.js";
 import * as DE from "../de/morph.js";   // (pluralIPA: a German plural's sound)
 
 const $ = (id) => document.getElementById(id);
-const el = (tag, cls, ...kids) => { const x = document.createElement(tag); if (cls) x.className = cls; for (const k of kids) if (k != null) x.append(k); return x; };
 const dicts = {}, voice = createVoice();
 let lang = "de", dict = null;
 
 // a language's dictionary with an index of every form it knows: form (folded) -> entries
 async function loadLang(l) {
   if (dicts[l]) return dicts[l];
-  const d = await loadDictionary(LANGS[l].dict, LANGS[l].order, l);
-  if (LANGS[l].morph) d.morph = await (await import("../" + LANGS[l].morph)).loadMorphology(LANGS[l].irregular);
+  const d = await loadLanguage(l);
   if (l === "de") await DE.loadMorphology("de/rules/morphology.txt");
   d.ipaOf = await loadSounds(`${l}/rules/sounds.txt`, new Map(d.entries.map((e) => [e.word, e])));
   await formsIndex(d, l);   // (every form -> its entries: engine/wordforms.js, shared with the dictionary)

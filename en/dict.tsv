@@ -6538,6 +6538,8 @@ humans/art-entertainment	sports hall	0	2	N	sports hall			sports halls	ˈspɔːts
 humans/art-entertainment	ski	0	2	V	ski				skiː	ski							lyžovať					humans/art-entertainment/sports-and-fitness	
 humans/art-entertainment	ski	0	2	N	ski			skis	skiː	ski							lyža					humans/art-entertainment/sports-and-fitness	
 humans/art-entertainment	skier	0	2	N	skier			skiers	ˈskiːə	skier							lyžiar					humans/art-entertainment/sports-and-fitness	
+humans/art-entertainment	course	0	2	N	course			courses	kɔːs	course							trať (športová)					humans/art-entertainment/sports-and-fitness	
+humans/art-entertainment	piste	0	3	N	piste			pistes	piːst	piste							trať (športová)					humans/art-entertainment/sports-and-fitness	
 humans/art-entertainment	skate	0	2	V	skate				skeɪt	skate							korčuľovať sa					humans/art-entertainment/sports-and-fitness	
 humans/art-entertainment	skate	0	2	N	skate			skates	skeɪt	skate							korčuľa					humans/art-entertainment/sports-and-fitness	
 humans/art-entertainment	swimming pool	0	2	N	swimming pool			swimming pools	ˈswɪmɪŋ puːl	swimming pool							plaváreň					humans/art-entertainment/sports-and-fitness	
@@ -7689,7 +7691,6 @@ humans/food-cooking	yeast	0	2	N	yeast			-	jiːst	yeast							droždie					humans
 humans/food-cooking	crust	0	2	N	crust			crusts	krʌst	crust							kôrka					humans/food-cooking/bread-and-pasta	
 humans/food-cooking	crumb	0	2	N	crumb			crumbs	krʌm	crumb							omrvinka					humans/food-cooking/bread-and-pasta	
 humans/food-cooking	buckwheat	0	2	N	buckwheat			-	ˈbʌkwiːt	buck|wheat							pohánka					humans/food-cooking/bread-and-pasta	
-humans/food-cooking	croissant	0	2	N	croissant			croissants	ˈkwæsɒn	croissant							rožok					humans/food-cooking/bread-and-pasta	
 humans/food-cooking	loaf	0	2	N	loaf			loaves	ləʊf	loaf							bochník					humans/food-cooking/bread-and-pasta	
 humans/food-cooking	open sandwich	0	2	N	open sandwich			open sandwiches	ˌəʊpən ˈsænwɪdʒ	open sandwich							obložený chlieb					humans/food-cooking/bread-and-pasta	
 humans/food-cooking	noodles	0	2	N	noodles			PL	ˈnuːdəlz	noodles							rezance					humans/food-cooking/bread-and-pasta	
@@ -12985,7 +12986,7 @@ life/body-actions	lean back	0	2	V	lean back				liːn ˈbæk	lean·back	leant bac
 life/body-actions	bow	0	2	V	bow				baʊ	bow						to	uklonit sa					life/body-actions/posture	
 life/body-actions	crouch	0	2	V	crouch				kraʊtʃ	crouch							skrčiť sa					life/body-actions/posture	
 life/body-actions	stretch	0	2	V	stretch				stretʃ	stretch						sth	vystrieť			V ohnúť		life/body-actions/posture	
-life/body-actions	route	0	2	N	route			routes	ruːt	route							trať					life/body-actions/posture	
+life/body-actions	route	0	2	N	route			routes	ruːt	route							trať (trasa)					life/body-actions/posture	
 life/body-actions	stretch out	0	2	V	stretch out				stretʃ ˈaʊt	stretch·out						over	rozprestierať sa					life/body-actions/posture	
 life/body-actions	balance	0	2	V	balance				ˈbæləns	balance							balansovať					life/body-actions/posture	
 life/body-actions	balance	0	2	N	balance			-	ˈbæləns	balance							rovnováha					life/body-actions/posture	
@@ -13927,7 +13928,6 @@ life/life-processes	drink	0	1	V	drink				drɪŋk	drink	drank/drunk						piť				
 life/life-processes	hungry	0	1	AN	hungry				ˈhʌŋɡrɪ	hun|gry		hungrier/hungriest					hladný			AN sýty		life/life-processes/nourishment	
 life/life-processes	drown	0	2	V	drown				draʊn	drown							utopiť sa					life/life-processes/nourishment	
 life/life-processes	drink up	0	2	V	drink up				drɪŋk ˈʌp	drink·up	drank up/drunk up						vypiť					life/life-processes/nourishment	
-life/life-processes	finish	0	2	V	finish				ˈfɪnɪʃ	fin|ish						sth	vypiť					life/life-processes/nourishment	
 life/life-processes	hunger	0	2	N	hunger			-	ˈhʌŋɡə	hun|ger							hlad			N sýtosť		life/life-processes/nourishment	
 life/life-processes	starve	0	2	V	starve				stɑːv	starve							zomrieť od hladu					life/life-processes/nourishment	
 life/life-processes	thirst	0	2	N	thirst			-	θɜːst	thirst							smäd					life/life-processes/nourishment	
@@ -15110,6 +15110,7 @@ natural-world/weather-climate	temperate	0	3	AN	temperate				ˈtempərət	tempera
 natural-world/weather-climate	temperate	1	3	AV	temperately				ˈtempərətli	temperate|ly							mierne			AV extrémne | AV prudko | AV drasticky | AV prísne		natural-world/weather-climate/temperature	
 natural-world/weather-climate	thaw	0	3	N	thaw			thaws	θɔː	thaw							obleva			N mráz		natural-world/weather-climate/temperature	
 natural-world/weather-climate	mugginess	0	3	N	mugginess			-	ˈmʌɡinəs	muggi|ness							dusno					natural-world/weather-climate/temperature	
+natural-world/weather-climate	stuffiness	0	3	N	stuffiness			-	ˈstʌfinəs	stuffi|ness							dusno					natural-world/weather-climate/temperature	
 natural-world/weather-climate	scorch	0	3	V	scorch				skɔːtʃ	scorch						sth	páliť					natural-world/weather-climate/temperature	
 natural-world/weather-climate	sultry	0	3	AN	sultry				ˈsʌltri	sultry							dusný			AN vzdušný		natural-world/weather-climate/temperature	
 natural-world/weather-climate	murky	0	3	AN	murky				ˈmɜːki	murky							kalný			AN priehľadný | AN jasný ako krištáľ		natural-world/weather-climate/temperature	

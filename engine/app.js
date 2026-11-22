@@ -4,9 +4,9 @@
 // form left out --, and the overview of both with examples). The page speaks the learner's own language (engine/text.js; Slovak until chosen in the settings), the
 // exercises ask the words through it; the language learned is chosen in the settings. On screen only what the
 // chosen exercise needs; the settings, statistics and the recorded data in the ☰ sections (#more, #panel-...).
-import { loadDictionary, details } from "./data.js";
+import { loadLanguage, details } from "./data.js";
 import { loadMorphology } from "../de/morph.js";
-import { modesFor } from "./questions.js";
+import { modesFor, shuffle } from "./questions.js";
 import { LANGS } from "./langs.js";
 import { onLearn, chooseLearn, learning } from "./header.js";
 import { openStorage } from "./storage.js";
@@ -17,6 +17,7 @@ import { createVoice, loadProsody } from "./speak.js";
 import { startOffline, keptVersion, onlineVersion, update } from "./offline.js";
 import { createPractice } from "./practice.js";
 import { loadText, t } from "./text.js";
+import { pictureFor, loadPictures } from "./pictures.js";
 
 // a longer wait is the learner away, not thinking: logged as this long (a sentence to order takes longer than a word)
 const MAX_RESPONSE_MS = { words: 10000, forms: 20000, order: 60000 };
@@ -24,7 +25,6 @@ const AUTO_NEXT_MS = 1000;                      // after a right answer; after a
 
 const startOfToday = () => new Date().setHours(0, 0, 0, 0);
 const learningOrder = (a, b) => a.rank - b.rank || a.order - b.order;   // new words: the commonest first
-const shuffle = (list) => list.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map((p) => p[1]);
 
 let dict, storage, answers, cards;
 let mode = "article", MODES = {};
@@ -37,8 +37,7 @@ let view = { level: "1", category: "", structure: "all", rule: "all", verbs: "al
 const dicts = {};                               // the dictionaries loaded: { de, en }
 const loadLang = async (l) => {
   if (dicts[l]) return dicts[l];
-  const d = await loadDictionary(LANGS[l].dict, LANGS[l].order, l);
-  if (LANGS[l].morph) d.morph = await (await import("../" + LANGS[l].morph)).loadMorphology(LANGS[l].irregular);   // (its verbs' forms)
+  const d = await loadLanguage(l);
   return (dicts[l] = d);
 };
 const practice = createPractice({ loadLang });
@@ -214,6 +213,8 @@ function askWord() {
   asked.push(current.key);
   if (asked.length > SPACING_MEMORY) asked.shift();
   ui.showQuestion(ui.entryMeta(entry), question, choose);
+  const shown = current;   // (the word's picture -- both directions, the articles too: pictures.js, loaded once)
+  loadPictures().then(() => { if (current === shown) ui.showPicture(pictureFor(entry)); }).catch((error) => console.error(error));
   say(MODES[mode].say?.ask?.(entry, dict));
   showProgress(entries);
   showExamples();

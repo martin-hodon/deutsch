@@ -1,6 +1,7 @@
 // A dictionary: <lang>/dict.tsv (made by tools/compile.py, tools/en.py) read into entries, each with its rank in
 // <lang>/order.tsv (made by tools/order.py: the words by how common they are; without one, the file order), the order
 // in which new words come; byConcept: a concept's entries (`POS|ID`), where two languages meet.
+import { LANGS } from "./langs.js";
 
 // A tab-separated file with a header line -> a list of objects
 async function readTable(url) {
@@ -12,6 +13,18 @@ async function readTable(url) {
     const fields = line.split("\t");
     return Object.fromEntries(columns.map((column, i) => [column, fields[i] ?? ""]));
   });
+}
+
+// a language's dictionary (langs.js: its files) with its verbs' forms when it has a morphology module -- what every page
+// loads first, then adds its own indexes to -- loaded ONCE, the trainer, the dictionary and the reading page sharing it
+// (each adds its own fields: index, derive, ipaOf ...; a failed load is tried again next time)
+const loaded = {};
+export function loadLanguage(l) {
+  return loaded[l] ??= (async () => {
+    const d = await loadDictionary(LANGS[l].dict, LANGS[l].order, l);
+    if (LANGS[l].morph) d.morph = await (await import("../" + LANGS[l].morph)).loadMorphology(LANGS[l].irregular);
+    return d;
+  })().catch((err) => { delete loaded[l]; throw err; });
 }
 
 export async function loadDictionary(dictionaryUrl, orderUrl, lang = "de") {

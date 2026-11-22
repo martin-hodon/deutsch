@@ -237,6 +237,7 @@ N telocvičňa
 V lyžovať
 N lyža
 N lyžiar
+N trať (športová) -- dráha na šport alebo preteky: lyžiarska zjazdovka, bežecká či pretekárska trať
 V korčuľovať sa
 N korčuľa
 N plaváreň

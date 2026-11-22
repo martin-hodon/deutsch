@@ -93,7 +93,6 @@
 3 N 面包屑 [miànbāoxiè], - = omrvinka
 3 N 碎屑 [suìxiè], 点 = omrvinka
 3 N 荞麦 [qiáomài], - = pohánka
-3 N 羊角面包 [yángjiǎomiànbāo], 个 = rožok
 3 N 辫子面包 [biànzimiànbāo], 个 = vianočka
 3 N 通心粉 [tōngxīnfěn], - = kolienka
 3 N 面疙瘩 [miàngēda], - = halušky

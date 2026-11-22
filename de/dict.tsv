@@ -6738,6 +6738,7 @@ humans/art-entertainment	Turnen	1	3	N	die	Turnhalle	Turnhallen	ˈtʊʁnhalə	Tur
 humans/art-entertainment	Ski fahren	0	3	V		Ski fahren		ˈʃiː faːʁən	Ski fahren	fährt Ski/fuhr Ski/Ski gefahren	ist				lyžovať	fɛːɐt ʃiː/fuːɐ ʃiː/ʃiː ɡəˈfaːʁən			humans/art-entertainment/sports-and-fitness	
 humans/art-entertainment	Ski fahren	1	3	N	der	Ski	Skier	ʃiː	Ski						lyža				humans/art-entertainment/sports-and-fitness	
 humans/art-entertainment	Ski fahren	1	3	N	der	Skifahrer	Skifahrer	ˈʃiːfaːʁɐ	Ski|fahrer						lyžiar				humans/art-entertainment/sports-and-fitness	
+humans/art-entertainment	Piste	0	2	N	die	Piste	Pisten	ˈpɪstə	Pis|te						trať (športová)				humans/art-entertainment/sports-and-fitness	
 humans/art-entertainment	Schlittschuh laufen	0	3	V		Schlittschuh laufen		ˈʃlɪtʃuː ˈlaʊfən	Schlitt|schuh laufen	läuft Schlittschuh/lief Schlittschuh/Schlittschuh gelaufen	ist				korčuľovať sa	lɔʏft ˈʃlɪtʃuː/liːf ˈʃlɪtʃuː/ˈʃlɪtʃuː ɡəˈlaʊfən			humans/art-entertainment/sports-and-fitness	
 humans/art-entertainment	Schlittschuh laufen	1	3	N	der	Schlittschuh	Schlittschuhe	ˈʃlɪtʃuː	Schlitt|schuh						korčuľa				humans/art-entertainment/sports-and-fitness	
 humans/art-entertainment	Baseball	0	3	N	das	Baseball	-	ˈbeːsbɔl	Baseball						bejzbal				humans/art-entertainment/sports-and-fitness	
@@ -12552,6 +12553,7 @@ humans/work-industry	Privatleben	0	3	N	das	Privatleben	-	pʁiˈvaːtleːbən	Pri
 humans/work-industry	Bezahlung	0	3	N	die	Bezahlung	-	bəˈtsaːlʊŋ	Be|zahlung						platba | plat				humans/trade-money/buying-selling-verbs	
 humans/work-industry	schuften	0	3	V		schuften		ˈʃʊftən	schuften		hat				drieť				humans/work-industry/work-career	
 humans/work-industry	schuften	1	3	N	die	Schufterei	-	ʃʊftəˈʁaɪ	Schufterei						drina				humans/work-industry/work-career	
+humans/work-industry	Fron	0	3	N	die	Fron	-	fʁoːn	Fron						drina | nevoľnícka robota				humans/work-industry/work-career	
 humans/work-industry	bummeln	0	3	V		bummeln		ˈbʊməln	bummeln		hat				flákať sa				humans/work-industry/work-career	
 humans/work-industry	gammeln	0	3	V		gammeln		ˈɡaməln	gammeln		hat				flákať sa				humans/work-industry/work-career	
 humans/work-industry	blaumachen	0	3	V		blaumachen		ˈblaʊmaxən	blau·machen		hat				uliať sa				humans/work-industry/work-career	
@@ -13492,7 +13494,7 @@ life/body-actions	beugen	1	2	V		sich verbeugen		zɪç fɛɐˈbɔʏɡən	sich ver
 life/body-actions	beugen	1	2	V		sich verbeugen		zɪç fɛɐˈbɔʏɡən	sich ver|beugen		hat			vor D	pokloniť sa				life/body-actions/posture	
 life/body-actions	strecken	0	2	V		strecken		ˈʃtʁɛkən	strecken		hat			sich A	vystrieť | naťahovať		V ohnúť		life/body-actions/posture	
 life/body-actions	strecken	1	2	V		ausstrecken		ˈaʊsʃtʁɛkən	aus·strecken		hat			sich A	vystrieť | natiahnuť		V ohnúť		life/body-actions/posture	
-life/body-actions	strecken	1	2	N	die	Strecke	Strecken	ˈʃtʁɛkə	Strecke						trať | trasa | úsek | vzdialenosť				life/body-actions/posture	
+life/body-actions	strecken	1	2	N	die	Strecke	Strecken	ˈʃtʁɛkə	Strecke						trať (trasa) | trasa | úsek | vzdialenosť				life/body-actions/posture	
 life/body-actions	strecken	1	2	V		sich erstrecken		zɪç ɛɐˈʃtʁɛkən	sich er|strecken		hat			über A	rozprestierať sa | siahať				life/body-actions/posture	
 life/body-actions	strecken	1	3	V		herausstrecken		hɛˈʁaʊsʃtʁɛkən	heraus·strecken		hat			A	vyplaziť				life/body-actions/gestures-shaking	
 life/body-actions	auf Zehenspitzen gehen	0	2	PHR		auf Zehenspitzen gehen		aʊf ˈtseːənʃpɪtsən ˈɡeːən	auf Zehen|spitzen gehen						chodiť po špičkách				life/body-actions/posture	
@@ -15474,6 +15476,7 @@ natural-world/weather-climate	tauen	1	3	N	das	Tauwetter	-	ˈtaʊvɛtɐ	Tau|wette
 natural-world/weather-climate	schwül	0	3	AN		schwül		ʃvyːl	schwül						dusný | parný		AN vzdušný		natural-world/weather-climate/temperature	
 natural-world/weather-climate	schwül	1	3	AV		schwül		ʃvyːl	schwül						dusno				natural-world/weather-climate/temperature	
 natural-world/weather-climate	schwül	1	3	N	die	Schwüle	-	ˈʃvyːlə	Schwüle						dusno | parno				natural-world/weather-climate/temperature	
+natural-world/weather-climate	Mief	0	3	N	der	Mief	-	miːf	Mief						dusno | zápach				natural-world/weather-climate/temperature	
 natural-world/weather-climate	sengen	0	3	V		sengen		ˈzɛŋən	sengen		hat				páliť | spaľovať				natural-world/weather-climate/temperature	
 natural-world/weather-climate	sengen	1	3	AN		sengend		ˈzɛŋənt	sengend						pálivý | spaľujúci				natural-world/weather-climate/temperature	
 natural-world/weather-climate	drückend	0	3	AN		drückend		ˈdʁʏkənt	drückend						dusný | tiesnivý		AN vzdušný		natural-world/weather-climate/temperature	

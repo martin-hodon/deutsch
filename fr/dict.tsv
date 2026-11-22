@@ -6801,6 +6801,7 @@ humans/art-entertainment	gymnastique	0	3	N	gymnastique	la	f	-	ʒimnasˈtik	gymna
 humans/art-entertainment	faire de la gymnastique	0	3	V	faire de la gymnastique				fɛʁ də la ʒimnasˈtik	faire de la gymnastique							cvičiť (gymnastika)					humans/art-entertainment/sports-and-fitness	
 humans/art-entertainment	gymnase	0	3	N	gymnase	le	m	gymnases	ʒimˈnaz	gymnase							telocvičňa					humans/art-entertainment/sports-and-fitness	
 humans/art-entertainment	skieur	0	3	N	skieur	le	m	skieurs	skjœʁ	skieur							lyžiar					humans/art-entertainment/sports-and-fitness	
+humans/art-entertainment	piste	0	2	N	piste	la	f	pistes	pist	piste							trať (športová)					humans/art-entertainment/sports-and-fitness	
 humans/art-entertainment	patiner	0	3	V	patiner				patiˈne	patiner							korčuľovať sa					humans/art-entertainment/sports-and-fitness	
 humans/art-entertainment	patin	0	3	N	patin	le	m	patins	paˈtɛ̃	patin							korčuľa					humans/art-entertainment/sports-and-fitness	
 humans/art-entertainment	salle de sport	0	3	N	salle de sport	la	f	salles de sport	sal də spɔʁ	salle de sport							fitnescentrum					humans/art-entertainment/sports-and-fitness	
@@ -7938,7 +7939,6 @@ humans/food-cooking	levure	0	2	N	levure	la	f	levures	ləˈvyʁ	levure							dro�
 humans/food-cooking	croûte	0	2	N	croûte	la	f	croûtes	kʁut	croûte							kôrka					humans/food-cooking/bread-and-pasta	
 humans/food-cooking	miette	0	2	N	miette	la	f	miettes	mjɛt	miette							omrvinka					humans/food-cooking/bread-and-pasta	
 humans/food-cooking	sarrasin	0	2	N	sarrasin	le	m	sarrasins	saʁaˈzɛ̃	sarrasin							pohánka					humans/food-cooking/bread-and-pasta	
-humans/food-cooking	croissant	0	2	N	croissant	le	m	croissants	kʁwaˈsɑ̃	croissant							rožok					humans/food-cooking/bread-and-pasta	
 humans/food-cooking	tartine	0	2	N	tartine	la	f	tartines	taʁˈtin	tartine							obložený chlieb					humans/food-cooking/bread-and-pasta	
 humans/food-cooking	macaronis	0	2	N	macaronis	les	m	PL	makaʁɔˈni	macaronis							kolienka					humans/food-cooking/bread-and-pasta	
 humans/food-cooking	nouille	0	2	N	nouille	la	f	nouilles	nuj	nouille							rezance					humans/food-cooking/bread-and-pasta	
@@ -13714,8 +13714,8 @@ life/body-actions	s'accroupir	0	2	V	s'accroupir				sakʁuˈpiʁ	s'accroupir					
 life/body-actions	être accroupi	0	2	V	être accroupi				ɛtʁ akʁuˈpi	être accroupi	été			irr			čupieť					life/body-actions/posture	
 life/body-actions	étirer	0	2	V	étirer				etiˈʁe	étirer							vystrieť			V ohnúť		life/body-actions/posture	
 life/body-actions	tendre	0	2	V	tendre				tɑ̃dʁ	tendre	tendu			irr			vystrieť			V ohnúť		life/body-actions/posture	
-life/body-actions	trajet	0	2	N	trajet	le	m	trajets	tʁaˈʒɛ	trajet							trať					life/body-actions/posture	
-life/body-actions	parcours	0	2	N	parcours	le	m	parcours	paʁˈkuʁ	parcours							trať					life/body-actions/posture	
+life/body-actions	trajet	0	2	N	trajet	le	m	trajets	tʁaˈʒɛ	trajet							trať (trasa)					life/body-actions/posture	
+life/body-actions	parcours	0	2	N	parcours	le	m	parcours	paʁˈkuʁ	parcours							trať (trasa)					life/body-actions/posture	
 life/body-actions	s'étendre	0	2	V	s'étendre				seˈtɑ̃dʁ	s'étendre	étendu			irr			rozprestierať sa					life/body-actions/posture	
 life/body-actions	équilibrer	0	2	V	équilibrer				ekiliˈbʁe	équilibrer							balansovať					life/body-actions/posture	
 life/body-actions	équilibre	0	2	N	équilibre	l'	m	équilibres	ekiˈlibʁ	équilibre							rovnováha					life/body-actions/posture	
@@ -15660,6 +15660,7 @@ natural-world/weather-climate	rosée	0	2	N	rosée	la	f	-	ʁoˈze	rosée							ro
 natural-world/weather-climate	décongeler	0	2	V	décongeler				dekɔ̃ʒəˈle	décongeler							rozmraziť			V zmraziť		natural-world/weather-climate/temperature	
 natural-world/weather-climate	glacial	0	2	AN	glacial				ɡlaˈsjal	glacial		glaciaux/glaciales	glaciale				ľadový			AN horúci | AN teplý		natural-world/weather-climate/temperature	
 natural-world/weather-climate	temps lourd	0	2	N	temps lourd	le	m	-	tɑ̃ luʁ	temps lourd							dusno					natural-world/weather-climate/temperature	
+natural-world/weather-climate	air confiné	0	3	N	air confiné	l'	m	-	ɛʁ kɔ̃fiˈne	air confiné							dusno					natural-world/weather-climate/temperature	
 natural-world/weather-climate	brûlant	0	2	AN	brûlant				bʁyˈlɑ̃	brûlant			brûlante				pálivý					natural-world/weather-climate/temperature	
 natural-world/weather-climate	étouffant	0	2	AN	étouffant				etuˈfɑ̃	étouffant			étouffante				dusný			AN vzdušný		natural-world/weather-climate/temperature	
 natural-world/weather-climate	trouble	0	2	AN	trouble				tʁubl	trouble							kalný			AN priehľadný | AN jasný ako krištáľ		natural-world/weather-climate/temperature	

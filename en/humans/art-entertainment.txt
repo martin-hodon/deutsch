@@ -254,6 +254,8 @@
 2 V ski [skiː] = lyžovať
 2 N ski [skiː], skis = lyža
 2 N skier [ˈskiːə], skiers = lyžiar
+2 N course [kɔːs], courses = trať (športová)
+3 N piste [piːst], pistes = trať (športová)
 2 V skate [skeɪt] = korčuľovať sa
 2 N skate [skeɪt], skates = korčuľa
 2 N swimming pool [ˈswɪmɪŋ puːl], swimming pools = plaváreň

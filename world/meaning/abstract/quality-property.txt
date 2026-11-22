@@ -543,7 +543,7 @@ AN interdisciplinárny : {štúdium|tím|výskum|projekt|prístup|program|spolup
 AN interný : {záležitosť|dokument|systém|poplatok|zdroj|informácia|smernica|predpis|škola|komunikácia|pravidlo|postup|spor|konflikt|kontrola|e-mail|škola|poradca}
 AN invazívny : plant, animal, insect, {druh|metóda|rastlina|liečba|choroba|operácia|vyšetrenie|zver|nádor|rakovina|baktéria|vplyv|chrobák}, illness
 AN irelevantný : idea, information, {otázka|fakt|detail|argument|poznámka|informácia|údaj|zmienka|dokument|dôkaz|príklad|zdroj|výsledok|odpoveď|faktor|námietka}
-AN jednokoľajný : {železnica|trať|vozidlo|motocykel|vlak|električka|cesta (komunikácia)|spojenie|úsek|vedenie|most|stroj|lanovka}, road, vehicle
+AN jednokoľajný : {železnica|trať (trasa)|vozidlo|motocykel|vlak|električka|cesta (komunikácia)|spojenie|úsek|vedenie|most|stroj|lanovka}, road, vehicle
 AN jednomyseľný : {rozhodnutie|súhlas|hlasovanie|názor|schválenie|výsledok|odmietnutie|uznesenie|podpora|záver|odpoveď|porota|potlesk|zhoda|výber}, group
 AN juhovýchodný : direction, {Európa|vietor|pobrežie|svah|strana|okraj|hranica|oblasť|Ázia|časť|svah|smer|kraj|cesta (komunikácia)|ostrov|krídlo|pohorie|región} ; attr
 AN juhozápadný : direction, {Európa|vietor|pobrežie|svah|strana|okraj|hranica|oblasť|Ázia|časť|svah|smer|kraj|cesta (komunikácia)|ostrov|krídlo|pohorie|región} ; attr

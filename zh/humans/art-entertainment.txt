@@ -367,6 +367,8 @@
 3 N 曲棍球 [qūgùnqiú], - = hokej
 3 N 滑雪者 [huáxuězhě], 位 = lyžiar
 3 N 滑雪运动员 [huáxuě yùndòngyuán], 名 = lyžiar
+2 N 跑道 [pǎodào], 条 = trať (športová)
+3 N 雪道 [xuědào], 条 = trať (športová)
 3 N 溜冰鞋 [liūbīngxié], 双 = korčuľa
 3 N 体能 [tǐnéng], - = kondícia
 3 N 马拉松 [mǎlāsōng], 场 = maratón

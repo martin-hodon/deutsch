@@ -22,7 +22,7 @@
 2 V bow [baʊ] (to) = uklonit sa
 2 V crouch [kraʊtʃ] = skrčiť sa
 2 V stretch [stretʃ] (sth) = vystrieť
-2 N route [ruːt], routes = trať
+2 N route [ruːt], routes = trať (trasa)
 2 V stretch_out [stretʃ ˈaʊt] (over) = rozprestierať sa
 2 V balance [ˈbæləns] = balansovať
 2 N balance [ˈbæləns], - = rovnováha

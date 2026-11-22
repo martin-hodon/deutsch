@@ -289,6 +289,7 @@
 3 V заниматься гимнастикой [zənʲɪˈmatsə ɡʲɪmˈnastʲɪkəj], - = cvičiť (gymnastika)
 3 N спортзал [spɐrtˈzal], м, спортзалы = telocvičňa
 3 N лыжник [ˈlɨʐnʲɪk], м, лыжники = lyžiar
+2 N трасса [ˈtrasːə], ж, трассы = trať (športová)
 3 N фитнес-центр [ˈfʲitnɪs ˈtsɛntr], м, фитнес-центры = fitnescentrum
 3 N бейсбол [bʲɪjzˈbol], м, - = bejzbal
 3 N марафон [mərɐˈfon], м, марафоны = maratón

@@ -146,6 +146,7 @@ function clearCard() {
   $("options").replaceChildren();
   $("feedback").replaceChildren();
   $("examples").replaceChildren();
+  $("picture").replaceChildren();
   $("again").hidden = true;
 }
 
@@ -192,6 +193,10 @@ export function showFeedback(question, chosen, detailText) {
     element("div", "details", withArticleColor(detailText, !!question.articles)),
   );
 }
+
+// The word's picture under the question (engine/pictures.js: with its opposite beside it, its own framed), both ways
+// and in the articles' drill alike: the picture is the meaning, never the answer's spelling
+export function showPicture(fig) { $("picture").replaceChildren(...(fig ? [fig] : [])); }
 
 export function showEmpty(message) {
   clearCard();

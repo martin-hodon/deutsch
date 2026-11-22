@@ -121,6 +121,7 @@
 2 V 解冻 [jiědòng] = rozmraziť
 2 AN 冰冷 [bīnglěng] = ľadový
 2 N 闷热 [mēnrè], - = dusno
+3 N 浊气 [zhuóqì], - = dusno
 2 V 灼烧 [zhuóshāo] = páliť
 2 V 烫 [tàng] = páliť
 2 AN 闷热 [mēnrè] = dusný

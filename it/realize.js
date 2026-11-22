@@ -12,7 +12,7 @@
 //   it.realize(plan) -> { text, tokens }
 
 import { splitTop, call } from "../engine/realize.js";
-import { loadLexicon, ROLES, PERSONS, DIRECTED, pronGender, pronPlural } from "../engine/lexicon.js";
+import { loadLexicon, ROLES, DIRECTED, pronGender, pronPlural } from "../engine/lexicon.js";
 import { planTense } from "../engine/tense.js";
 import { loadMorphology, plural, adjForm, ppForm, article, contract as contractArt } from "./morph.js";
 

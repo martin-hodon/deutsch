@@ -541,7 +541,7 @@ V zaregistrovať : agent > patient person
 V zaregistrovať : agent > patient incident
 V zaregistrovať : agent > patient process
 V vytvoriť : {vláda|polícia|obec|mesto|učiteľ|učiteľka|matka|otec|šéf} > patient {mier|poriadok|pokoj|jasnosť|miesto (priestor)|práca|dôvera}
-V zvládnuť : person > patient {práca|úloha|trať|odborná príprava}
+V zvládnuť : person > patient {práca|úloha|trať (trasa)|odborná príprava}
 V zvládnuť : person -professional > patient {skúška|test|kurz|maturita}
 V zvládnuť : person > patient {vlak|autobus|let|lietadlo|železnica}
 V opustiť : animal > patient building
@@ -961,7 +961,7 @@ V nepodariť sa : {obraz|fotka|pieseň|báseň|film|kresba} > recipient person -
 V lákať : person > patient animal
 V ukazovať : person > theme person
 V ukazovať : person > theme {obraz|tabuľa|dvere|okno|strom|hodiny|mobil}
-V ukazovať : person > theme {karta|dom|mesto|vrch|cesta (komunikácia)|miesto (v priestore)|trať|ostrov}
+V ukazovať : person > theme {karta|dom|mesto|vrch|cesta (komunikácia)|miesto (v priestore)|trať (trasa)|ostrov}
 V ukazovať : person > patient {znak|sen|stopa|upozornenie|báseň}
 V vypnúť : person -professional > patient device +switchable
 V navigovať : person > patient vehicle

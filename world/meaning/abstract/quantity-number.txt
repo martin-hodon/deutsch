@@ -90,7 +90,7 @@ V vypočítať : {obchodník|predavač} > patient {cena|súčet|náklady}
 N výpočet : activity
 V merať : person > patient {doska|stôl|palica|lano|látka|skriňa|niť}
 V merať : person > patient {horúčka|teplota|pulz|čas (trvanie)|dĺžka|výška|šírka|hĺbka|veľkosť|rýchlosť}
-V merať : person > patient {izba|miestnosť|záhrada|trať|cesta (komunikácia)}
+V merať : person > patient {izba|miestnosť|záhrada|trať (trasa)|cesta (komunikácia)}
 V merať : person > patient {pes|kôň|dieťa|pacient}
 N meranie : activity
 N miera : measure

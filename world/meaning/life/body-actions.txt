@@ -61,7 +61,7 @@ V uklonit sa : person > recipient {kráľ|kráľovná|obecenstvo|učiteľ|sudca|
 V čupieť : animal -fish-animal -insect
 V skrčiť sa : animal -fish-animal -insect
 V vystrieť : person > patient {paža|noha (končatina)|ruka|prst|noha (chodidlo)|jazyk (orgán)|krk}
-N trať : road ; auf
+N trať (trasa) : road ; auf
 V balansovať : person > patient thing
 V balansovať : person
 N rovnováha : state
