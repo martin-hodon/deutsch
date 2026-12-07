@@ -12,6 +12,7 @@ slow = 1.15             -- everything this much slower than conversation, for a 
 accent = 1.08          -- the pitch on a stressed vowel, times the baseline -- a little: German speech is fairly level
 range = 0.15           -- the pitch's fall over a statement, as a share of the voice's pitch
 aspiration = 1         -- p t k before a vowel are aspirated in full
+natural = de/voice/stimme   -- the natural voice (engine/stimme.js): a real speaker's diphones (Thorsten-Voice, CC0), the formant voice where it is not loaded
 
 # WEAK WORDS: said without stress in a phrase (speak.js phrase) -- the articles, pronouns, prepositions, conjunctions,
 # the auxiliaries and modals, the particles. A content word is stressed; a stretch of more than `run` syllables without a

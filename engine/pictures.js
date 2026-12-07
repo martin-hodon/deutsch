@@ -78,7 +78,7 @@ export function sceneKey(pos, concept) {
   return BOARDS[w[0]] || WHOLE.has(w[0]) ? w[0] : w.length >= 3 ? w.slice(0, -1).join(" ") : spec;
 }
 // (families drawn as one scene, its word's thing lit -- the solids, the ranks of the living: like a board)
-const WHOLE = new Set(["solids", "taxa"]);
+const WHOLE = new Set(["solids", "taxa", "colour", "spectrum"]);
 //   sceneSpec(name)          the whole scene at once, nothing lit (a board: `orchard all`), or null
 export const sceneSpec = (k) => (BOARDS[k] || WHOLE.has(k) ? `${k} all` : null);
 let sceneIndex = null;
@@ -107,9 +107,48 @@ function sexSign(g, x, y, s) {
     g.moveTo(x + 2, y - 9); g.lineTo(x + 9, y - 9); g.lineTo(x + 9, y - 2); }
   g.stroke(); g.restore();
 }
+// WHAT IS WHERE in a scene (the scenes view: the thing pointed at lit, its row with it): each word's picture drawn
+// still, small, offscreen; a pixel belongs to the word whose picture there differs most from the scene's usual look
+// (the per-pixel median of them all) and is the more colourful there -- its thing lit, where the others have it grey
+// --; a pixel no word changes is the scene's ground (-1). Built once per scene, on the first pointing.
+//   hitMap(entries) -> (u, v) => the index of the entry there, or -1   (u, v: 0..1 across, down)
+const HK = 0.5;
+export function hitMap(entries) {
+  const w = Math.round(W * HK), h = Math.round(H * HK), P = { ...palette(), whole: true }, imgs = [];
+  for (const e of entries) {
+    const spec = specOf(e.pos, e.concept), S = spec && sceneOf(spec);
+    if (!S) { imgs.push(null); continue; }
+    const cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+    const g = cv.getContext("2d", { willReadFrequently: true }); g.setTransform(HK, 0, 0, HK, 0, 0);
+    drawScene(g, S, W, H, S.still ?? 0.999, P);
+    imgs.push(g.getImageData(0, 0, w, h).data);
+  }
+  const live = []; imgs.forEach((d, i) => d && live.push(i));
+  const n = live.length, own = new Int16Array(w * h).fill(-1);
+  if (n >= 2) {
+    const r = new Float32Array(n), gr = new Float32Array(n), b = new Float32Array(n), tmp = new Float32Array(n);
+    const med = (a) => { tmp.set(a); tmp.sort(); const m = n >> 1; return n % 2 ? tmp[m] : (tmp[m - 1] + tmp[m]) / 2; };
+    const sat = (R, G, B) => Math.max(R, G, B) - Math.min(R, G, B);
+    for (let p = 0; p < w * h; p++) {
+      const o = p * 4;
+      for (let j = 0; j < n; j++) { const d = imgs[live[j]]; r[j] = d[o]; gr[j] = d[o + 1]; b[j] = d[o + 2]; }
+      const mr = med(r), mg = med(gr), mb = med(b), ms = sat(mr, mg, mb);
+      let best = 40, who = -1;
+      for (let j = 0; j < n; j++) {
+        const s = sat(r[j], gr[j], b[j]), dist = Math.abs(r[j] - mr) + Math.abs(gr[j] - mg) + Math.abs(b[j] - mb);
+        const score = dist * (s >= ms ? 1 : 0.3) + (s - ms) * 0.5;
+        if (score > best) { best = score; who = live[j]; }
+      }
+      own[p] = who;
+    }
+  }
+  return (u, v) => own[Math.min(h - 1, Math.max(0, Math.floor(v * h))) * w + Math.min(w - 1, Math.max(0, Math.floor(u * w)))];
+}
 //   pictureFor(entry, { pair: false })  its own picture alone, never the pair
 //   pictureFor(entry, { spec })         that spec's picture instead (a scene's whole board: sceneSpec)
-export function pictureFor(entry, { at = null, pair = true, spec: given = null } = {}) {
+//   pictureFor(entry, { open })         a click on it calls open() (the entry's picture: its scene in the scenes view)
+//   pictureFor(entry, { whole: true })  a board never closes in on a small part (where a scene's words are compared)
+export function pictureFor(entry, { at = null, pair = true, spec: given = null, open = null, whole = false } = {}) {
   const spec = given ?? specOf(entry.pos, entry.concept), S = spec && sceneOf(spec);
   if (!S) return null;
   const opp = pair && !given ? oppositeOf(entry) : null;
@@ -118,7 +157,7 @@ export function pictureFor(entry, { at = null, pair = true, spec: given = null }
   const fig = document.createElement("figure"), cv = document.createElement("canvas"), dpr = Math.min(3, (devicePixelRatio || 1) * 1.4);   // (drawn finer than its 340 x 200: shown bigger -- style.css .entry-picture)
   const CW = W * sides.length;
   fig.className = "entry-picture" + (opp ? " pair" : ""); cv.width = CW * dpr; cv.height = H * dpr; fig.append(cv);
-  const g = cv.getContext("2d"), P = palette();
+  const g = cv.getContext("2d"), P = whole ? { ...palette(), whole: true } : palette();
   for (const s of sides) if (opp) { s.cv = document.createElement("canvas"); s.cv.width = W * dpr; s.cv.height = H * dpr; s.g = s.cv.getContext("2d"); }
   const accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#2a9d8f";
   const frame = (tOf) => {
@@ -135,6 +174,7 @@ export function pictureFor(entry, { at = null, pair = true, spec: given = null }
   };
   const moving = sides.some((s) => s.S.dur), still = (Sx) => Sx.still ?? 0.999;
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (open) { cv.style.cursor = "pointer"; cv.onclick = open; }
   if (!moving || calm || at != null) { frame((Sx) => at ?? still(Sx)); return fig; }   // (still: a moving one at its end, or its `still`)
   let t0 = performance.now(), raf = 0;
   const loop = (now) => {
@@ -143,6 +183,6 @@ export function pictureFor(entry, { at = null, pair = true, spec: given = null }
   };
   const io = new IntersectionObserver(([e]) => { cancelAnimationFrame(raf); if (e.isIntersecting) raf = requestAnimationFrame(loop); });
   io.observe(cv); frame((Sx) => (Sx.dur ? 0 : still(Sx)));
-  cv.title = "▶"; cv.onclick = () => { t0 = performance.now(); };   // (a click: from the start again)
+  if (!open) { cv.title = "▶"; cv.onclick = () => { t0 = performance.now(); }; }   // (a click: from the start again)
   return fig;
 }

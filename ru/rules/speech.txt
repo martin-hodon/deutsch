@@ -20,3 +20,4 @@ weak = не ни ли бы же ведь вот уж
 weak = что чтобы если когда как потому так то это этот эта эти тот та те
 weak = был была было были есть будет буду будешь будем будете будут быть
 weak = может могу можешь можем можете могут должен должна должны надо нужно
+natural = ru/voice/stimme   -- the natural voice (engine/stimme.js): a real speaker's diphones (CSS10, a man reading LibriVox books, public domain; its soft consonants units of their own, tʲ), the formant voice where it is not loaded

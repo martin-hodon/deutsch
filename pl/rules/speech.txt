@@ -10,6 +10,7 @@ slow = 1.15            -- a little slower than conversation (the listener's own 
 accent = 1.08          -- a modest pitch rise on the stressed syllable
 range = 0.15
 aspiration = 0.15      -- p t k are not aspirated
+natural = pl/voice/stimme   -- the natural voice (engine/stimme.js): a real speaker's diphones (MC Speech, Mateusz Czyżnikiewicz, CC0), the formant voice where it is not loaded
 
 # WEAK WORDS: said without stress in a phrase (speak.js phrase); more than `run` syllables without a beat get one back
 run = 3

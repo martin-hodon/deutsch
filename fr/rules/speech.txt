@@ -19,3 +19,4 @@ weak = je j tu il elle on nous vous ils elles me m te t se s lui leur y ce c cet
 weak = mon ma mes ton ta tes son sa ses notre votre nos vos leurs
 weak = est sont a ont ai as avons avez suis es sommes êtes était étaient étais avais avait avaient été eu
 weak = dans sur sous avec pour par chez sans vers entre
+natural = fr/voice/stimme   -- the natural voice (engine/stimme.js): a real speaker's diphones (CSS10, a man reading LibriVox books, public domain), the formant voice where it is not loaded

@@ -10,6 +10,7 @@ slow = 1.15            -- a little slower than conversation (the listener's own 
 accent = 1.1           -- the pitch rises clearly on the stressed syllable: Italian's melody
 range = 0.15
 aspiration = 0.15      -- p t k are not aspirated
+natural = it/voice/stimme   -- the natural voice (engine/stimme.js): a real speaker's diphones (M-AILABS, an Italian man reading LibriVox books), the formant voice where it is not loaded
 
 # WEAK WORDS: said without stress in a phrase (speak.js phrase); more than `run` syllables without a beat get one back
 run = 3

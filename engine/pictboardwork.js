@@ -14,7 +14,7 @@ const ring = (n, r, cx = 0, cy = 0, sx = 1) => Array.from({ length: n }, (_, i) 
 
 // ---- A WORKER: a standing figure in the clothes of the job (drawn from the feet, 0 0, up ~105; its hands at -20 -31
 //  and 20 -31 -- or the right one raised, `raise`, at 22 -98), its hat; the tool drawn after it, in its frame --------
-function worker(d, o = {}) {
+export function worker(d, o = {}) {
   const { shirt = "#5d86cf", legs = "#4a4a58", hair = "#6b4226", sleeve = shirt, shoes = INK, dress = false, skin = SKIN } = o;
   if (dress) frock(d, legs, { hem: -8, w: 20 });
   else { d.rect(-12, -38, 10, 36, legs, { r: 3 }); d.rect(2, -38, 10, 36, legs, { r: 3 }); }

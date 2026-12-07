@@ -21,7 +21,8 @@
 <div id="sliders"></div>
 <pre id="json"></pre>
 <script type="module">
-import { render, loadProsody, TUNE, OLD } from "./engine/speak.js";
+import { render, loadProsody, TUNE, SMOOTH } from "./engine/speak.js";
+import { loadStimme, stimmeRender } from "./engine/stimme.js";
 const SR = 22050, $ = (id) => document.getElementById(id);
 const WORDS = {
   de: ["ˈvasɐ", "ˈkɪʁçə", "ʃlɛçt", "aʊf ˈviːdɐzeːən", "ɪç ˈhaːbə aɪnən ˈbʁuːdɐ"],
@@ -32,22 +33,25 @@ const WORDS = {
 };
 // the variants: each what it changes against TUNE (A is the voice as it is)
 const VARIANTS = {
-  A: {}, B: { nz: 270 }, C: { nz: 550 }, D: { ...OLD, nz: 270 }, E: { oq: .62, close: .25 }, F: { glide: .08 }, G: { bw: 1.25 }, H: { toneEase: 90 },
+  A: {}, B: { nz: 450 }, C: { nz: 550 }, D: { ...SMOOTH }, E: { oq: .62, close: .25 }, F: { glide: .08 }, G: { bw: 1.25 }, H: { toneEase: 90 },
+  N: {},     // (the natural voice: engine/stimme.js, German only)
   X: null,   // (the sliders)
 };
-const NOTE = { A: "as it is (finish of 2026-10-15, nasal zero 450 Hz)", B: "nasal vowels as before (no pole-zero)", C: "stronger nasality (zero 550 Hz)", D: "the old voice entirely (before 2026-10-15)", E: "even laxer pulse", F: "longer glides still", G: "wider bandwidths", H: "smoother tones still (Mandarin: 90 ms, the file says 50)", X: "custom (sliders)" };
+const NOTE = { N: "the natural voice (stimme.js: a real speaker's diphones, German)", A: "as it is (the old voice, the default again since 2026-12-04; no nasal zero)", B: "nasal vowels with a zero at 450 Hz", C: "stronger nasality (zero 550 Hz)", D: "the smooth finish of 2026-10-15 to 2026-12-04 (SMOOTH)", E: "even laxer pulse", F: "longer glides still", G: "wider bandwidths", H: "smoother tones still (Mandarin: 90 ms, the file says 50)", X: "custom (sliders)" };
 const RANGE = { oq: [.3, .7, .01], close: [.06, .3, .01], emph: [.5, .95, .01], glide: [.02, .09, .005], onset: [3, 30, 1], toneEase: [10, 90, 5], jitter: [0, .02, .001], bw: [.8, 1.6, .05], hiss: [.4, 1.2, .05], soft: [0, 1, 1], frame: [1, 10, 1], knee: [.5, .98, .02], lp: [.3, .95, .05], nz: [270, 700, 10] };
-let lang = "zh", word = 0, voice = "man", last = "A", ctx = null, playing = null;
+let lang = "de", word = 0, voice = "man", last = "N", ctx = null, playing = null;
 const X = { ...TUNE };
 const P = {}; for (const l of Object.keys(WORDS)) P[l] = await loadProsody(`${l}/rules/speech.txt`);
+const STIMME = await loadStimme("de/voice/stimme").catch(() => null);
 const tune = (v) => (v === "X" ? X : { ...TUNE, ...VARIANTS[v] });
 function play(v) {
   last = v; mark();
   ctx ??= new AudioContext(); playing?.stop();
-  const samples = render(WORDS[lang][word], voice, { prosody: P[lang], tune: tune(v) });
-  const buf = ctx.createBuffer(1, samples.length, SR); buf.copyToChannel(samples, 0);
+  const nat = v === "N" && lang === "de" && STIMME, rate = nat ? STIMME.rate : SR;
+  const samples = nat ? stimmeRender(WORDS[lang][word], STIMME, { kind: voice, prosody: P[lang] }) : render(WORDS[lang][word], voice, { prosody: P[lang], tune: tune(v === "N" ? "A" : v) });
+  const buf = ctx.createBuffer(1, samples.length, rate); buf.copyToChannel(samples, 0);
   playing = ctx.createBufferSource(); playing.buffer = buf; playing.connect(ctx.destination); playing.start();
-  return samples.length / SR;
+  return samples.length / rate;
 }
 const choice = (id, items, get, set) => $(id).replaceChildren(...items.map((x) => { const b = document.createElement("button"); b.textContent = x; b.className = get() === x ? "on" : ""; b.onclick = () => { set(x); draw(); }; return b; }));
 function draw() {

@@ -15,6 +15,10 @@ import { GROW } from "./pictboardgrow.js";   // (food beyond the table, the farm
 import { WORK } from "./pictboardwork.js";   // (the trades and jobs, the hospital, devices and machines)
 import { CITY } from "./pictboardcity.js";   // (vehicles, the city's buildings, the home's appliances, more clothes)
 import { SOCIETY } from "./pictboardsociety.js";   // (law, politics, the army, religion, the arts, sport, school, money, media)
+import { MORE } from "./pictboardmore.js";   // (stones and metals, riding, fishing)
+import { PLANTS } from "./pictboardplants.js";   // (2026-12-05: the flower inside, more trees and plants, field work)
+import { STUFF } from "./pictboardstuff.js";     // (2026-12-05: fabrics, the door, the desk, the ship's sides)
+import { BODYMORE } from "./pictboardbodymore.js";   // (2026-12-05: inside the head and throat, skin troubles, more food)
 
 const SILVER = "#c9cdd4", STEEL = "#dfe2e6", WHITE = "#fbfbf8", WOOD = "#b98757", INK = "#3a3a44";
 // (a soft shadow where a thing stands -- drawn in the background, so faded with everything)
@@ -259,6 +263,6 @@ const shapes = {
   groups: { plane: ["circle", "oval", "triangle", "square", "rectangle", "trapezoid", "rhombus", "parallelogram", "hexagon", "star"], lines: ["line", "curve", "arc", "wave", "spiral", "zigzag", "angle", "loop"] },
 };
 
-const DEFS = { table, kitchen, fruit, veg, meal, shapes, ...HOME, ...OUT, ...LAND, ...LIFE, ...GROW, ...WORK, ...CITY, ...SOCIETY };
+const DEFS = { table, kitchen, fruit, veg, meal, shapes, ...HOME, ...OUT, ...LAND, ...LIFE, ...GROW, ...WORK, ...CITY, ...SOCIETY, ...MORE, ...PLANTS, ...STUFF, ...BODYMORE };
 export const BOARDS = Object.fromEntries(Object.keys(DEFS).map((k) => [k, board(DEFS, k)]));
 export const BOARD_SPECS = Object.fromEntries(Object.entries(DEFS).map(([k, B]) => [k, ["all", ...B.parts.map((p) => p[0]), ...Object.keys(B.groups ?? {})]]));

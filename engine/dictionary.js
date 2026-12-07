@@ -27,9 +27,11 @@ import { loadParadigms } from "./paradigm.js";
 import { formsIndex, fold } from "./wordforms.js";
 import { LAYOUTS } from "./layouts.js";
 import { loadDerivations, derivationText } from "./derive.js";
-import { createVoice, loadProsody } from "./speak.js";
+import { createVoice, loadProsody, phrase } from "./speak.js";
+import { BOOK_LANGS, loadBooks, findSentences } from "./books.js";
+import { loadSounds } from "./sounds.js";
 import { t, tn, has } from "./text.js";
-import { pictureFor, loadPictures, sceneKey, scenes, sceneSpec } from "./pictures.js";
+import { pictureFor, loadPictures, sceneKey, scenes, sceneSpec, hitMap, MAP as PICS } from "./pictures.js";
 import { createPractice } from "./practice.js";
 import * as DE from "../de/morph.js";
 import { adaptVoice, loadNet, loadProfiles, lexicon, recognizeAll, record, voiceSample } from "./listen.js";
@@ -347,7 +349,7 @@ function pagedScenes(list, all, row) {
     let lit = null;
     const show = (e, r) => {
       if (lit === e) return; lit = e;
-      pic.replaceChildren(pictureFor(e, { pair: false }) ?? "");
+      pic.replaceChildren(pictureFor(e, { pair: false, whole: true }) ?? "");
       if (grp.length > 1) { const a = el("a", "scene-name", k); a.href = "#"; a.title = t("scene-help"); a.onclick = (ev) => { ev.preventDefault(); openScene(k); }; pic.append(a); }
       for (const x of rows.children) x.classList.toggle("lit", x === r);
     };
@@ -429,7 +431,7 @@ function showScenes() {
   const card = ([k, n]) => {
     const words = sceneWords(k), first = (want && words.find((e) => want.has(`${e.pos}|${e.concept}`))) ?? words[0];
     const b = el("button", "scene-card"); b.onclick = () => chooseScene(k);
-    b.append(pictureFor(first, { at: 0.5, pair: false, spec: want ? null : sceneSpec(k) }) ?? "", el("span", "scene-card-name", `${k} · ${n}`), el("span", "scene-card-words", words.slice(0, 6).map(shown).join(", ") + (words.length > 6 ? " …" : "")));
+    b.append(pictureFor(first, { at: 0.5, pair: false, whole: true, spec: want ? null : sceneSpec(k) }) ?? "", el("span", "scene-card-name", `${k} · ${n}`), el("span", "scene-card-words", words.slice(0, 6).map(shown).join(", ") + (words.length > 6 ? " …" : "")));
     return b;
   };
   let n = 0;
@@ -443,14 +445,27 @@ function showScene(list, k) {
   const pic = el("div", "scene-big"), rows = el("div", "scene-rows");
   list.append(el("div", "mute topic-count", `${k} · ${words.length}`), el("div", "scene-view", pic, rows));
   let lit = null;
-  const show = (e, row) => {
+  const rowOf = new Map();
+  const show = (e, row = rowOf.get(e)) => {
     if (lit === e) return; lit = e;
-    pic.replaceChildren(pictureFor(e, { pair: false }) ?? "");
+    pic.replaceChildren(e ? pictureFor(e, { pair: false, whole: true }) ?? "" : pictureFor(words[0], { pair: false, whole: true, spec: sceneSpec(k) }) ?? "");
     for (const r of rows.children) r.classList.toggle("lit", r === row);
   };
-  for (const e of words) { const row = resultRow(e); row.onmouseenter = () => show(e, row); row.onfocus = () => show(e, row); rows.append(row); }
-  if (words.length) show(words[0], rows.firstChild);
+  for (const e of words) { const row = resultRow(e); rowOf.set(e, row); row.onmouseenter = () => show(e, row); row.onfocus = () => show(e, row); rows.append(row); }
+  // (pointing INTO the picture: the thing there lit, and its row; the ground -- no thing of one word -- the whole
+  //  scene: the word for all of it (`fruit all`: Obst), else the scene with nothing lit)
+  const specIs = (e) => PICS.get(`${e.pos}|${e.concept}`) ?? "", whole = words.find((e) => specIs(e) === `${k} all`) ?? words.find((e) => specIs(e) === k), parts = words.filter((e) => e !== whole);
+  let hit = null;
+  pic.onmousemove = (ev) => {
+    const cv = pic.querySelector("canvas"); if (!cv) return;
+    hit ??= hitMap(parts);
+    const r = cv.getBoundingClientRect(), i = hit((ev.clientX - r.left) / r.width, (ev.clientY - r.top) / r.height);
+    if (i >= 0) show(parts[i]); else if (whole) show(whole); else if (sceneSpec(k)) show(null);
+  };
+  const first = (sceneLit && words.find((e) => `${e.pos}|${e.concept}` === sceneLit)) ?? words[0]; sceneLit = null;
+  if (first) { show(first); rowOf.get(first)?.scrollIntoView?.({ block: "nearest" }); }
 }
+let sceneLit = null;   // (the word an entry's picture was clicked from: lit when its scene opens)
 const MAP_READY = () => scenes().size > 0;
 
 function compared(list, all) {
@@ -494,7 +509,7 @@ function compared(list, all) {
     let lit = null, trs = [];
     const show = (e, tr) => {
       if (lit === e) return; lit = e;
-      box.replaceChildren(pictureFor(e, { pair: false }) ?? "");
+      box.replaceChildren(pictureFor(e, { pair: false, whole: true }) ?? "");
       if (grp.length > 1 || k !== scene) { const a = el("a", "scene-name", k); a.href = "#"; a.title = t("scene-help"); a.onclick = (ev) => { ev.preventDefault(); chooseScene(k); }; box.append(a); }
       for (const x of trs) x.classList.toggle("lit", x === tr);
     };
@@ -847,7 +862,9 @@ async function openEntry(e, { push = true } = {}) {
   view.append(el("div", "entry-head", el("h2", "", shown(e)), soundText(e) ? el("span", "entry-ipa", soundText(e)) : null, say, star));   // (the star in the corner: style.css)
   view.append(el("div", "entry-meta", `${e.pos} · FREQ ${e.freq} · ${e.category}` + (e.parts && e.parts.includes("|") ? ` · ${e.parts}` : "")));
   view.append(el("div", "entry-sk", e.sk.join(", ")));
-  const pic = pictureFor(e); if (pic) view.append(pic);   // (a word of place, of hands and bodies, of time, of number, shape, order: its picture -- pictures.js)
+  // (a click on it: its scene in the scenes view, this word lit there -- to see the scene's other things)
+  const sk = sceneKey(e.pos, e.concept), inScenes = sk && sceneList().some(([k]) => k === sk);
+  const pic = pictureFor(e, inScenes ? { open: () => { sceneLit = `${e.pos}|${e.concept}`; openScene(sk); } } : {}); if (pic) { if (inScenes) pic.title = sk; view.append(pic); }   // (a word of place, of hands and bodies, of time, of number, shape, order: its picture -- pictures.js)
   if (e.region) {   // (a regional word: where it is said, and the concept's general words -- Jänner: Januar)
     const general = (dict.byConcept.get(`${e.pos}|${e.concept}`) ?? []).filter((x) => !x.region), row = el("div", "entry-region", regionText(e));
     if (general.length) { row.append(el("span", "mute", ` · ${t("region-general")}: `)); general.slice(0, 3).forEach((x, i) => { row.append(i ? ", " : "", link(x)); }); }
@@ -918,6 +935,46 @@ async function openEntry(e, { push = true } = {}) {
   wait.remove();
   if (!sents.length) ex.append(el("div", "mute", "—"));
   for (const s of sents) { const d = el("div", "example", s.text); d.onclick = () => voice.say(s.ipa); ex.append(d); }
+  if (BOOK_LANGS.includes(lang)) await booksSection(e, section);
+}
+// THE BOOKS' SENTENCES with the word (engine/books.js: the language's novels, searched for every form of it): three, three
+// more on asking, each with its book; a click reads it aloud (each word's sound: the dictionary's, else the letter rules)
+async function booksSection(e, section) {
+  const s = section("from-books"), wait = el("div", "mute", "…"); s.append(wait);
+  const forms = [e.word, ...(e.plural ?? "").split("/").filter((p) => p && p !== "-" && p !== "PL"), ...(e.forms ?? "").split(/[\/,]/).map((f) => f.trim()),
+                 ...(await formsOf(e)).filter((f) => f.shape !== "split").map((f) => f.form)].filter((f) => typeof f === "string" && f);
+  const [B] = await Promise.all([loadBooks(lang), formsIndex(dict, lang)]);
+  if (open !== e) return;
+  wait.remove();
+  const d = dict, known = (w) => d.index.has(fold(w.replace(/’/g, "'"))), caseSensitive = lang === "de" && e.pos === "N";
+  let skip = 0;
+  const more = el("button", "", t("show-more")), count = el("div", "mute books-count");
+  const show = () => {
+    const r = findSentences(B, forms, { n: 3, skip, caseSensitive, known });
+    if (!skip) count.textContent = r.total ? t("books-count", { n: r.total.toLocaleString() }) : "—";
+    for (const x of r.list) {
+      const row = el("div", "example book-example");
+      let at = 0;
+      for (const [a, b] of x.marks) { row.append(x.text.slice(at, a), el("mark", "", x.text.slice(a, b))); at = b; }
+      row.append(x.text.slice(at), el("span", "mute book-title", ` — ${x.title}`));
+      row.title = `${x.title} · ${x.author}`;
+      row.onclick = () => sayText(x.text, d);
+      more.before(row);
+    }
+    skip += r.list.length;
+    if (!r.list.length || skip >= r.shown) more.remove();
+  };
+  more.onclick = show;
+  s.append(count, more);
+  show();
+}
+async function sayText(text, d) {
+  d.ipaOf ??= await loadSounds(`${lang}/rules/sounds.txt`, new Map(d.entries.map((x) => [x.word, x])));
+  const words = (text.match(/\p{L}[\p{L}\p{M}'’-]*/gu) ?? []).map((w) => {
+    const hits = d.index.get(fold(w.replace(/’/g, "'"))) ?? [], h = hits.find((x) => fold(x.e.word) === fold(w)) ?? hits[0];
+    return { w, ipa: h && fold(h.e.word) === fold(w) ? h.e.ipa : h?.ipa || d.ipaOf(w) || h?.e?.ipa || "" };
+  });
+  voice.say(phrase(words, voice.prosody));
 }
 async function formsOf(e) {
   paradigms[lang] ??= await loadParadigms(lang, { morph: dict.morph, nouns: dict.entries });

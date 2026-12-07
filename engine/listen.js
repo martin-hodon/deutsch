@@ -219,7 +219,9 @@ export const TUNING = { net: .2, loop: .4, loopVowel: .15, skip: 12, skipVowel: 
 // (free to skip) at either end and at a space
 export function chain(ipa, P = PROSODY) {
   const T = TUNING, out = [{ cls: "SIL", min: 1, skip: 0 }];
-  for (const x of parse(ipa, P)) {
+  const said = parse(ipa, P);
+  for (const [at, x] of said.entries()) {
+    const n0 = out.length;
     if (x.gap) { out.push({ cls: "SIL", min: 1, skip: 0 }); continue; }
     const S = SOUNDS[x.s], c = classOfSound(x.s);
     if (!c) continue;
@@ -233,6 +235,7 @@ export function chain(ipa, P = PROSODY) {
       const weak = x.s === "h" || x.s === "ʁ" || x.s === "ʔ";
       out.push({ cls: c, min: GROUP[c] === "SIB" ? 3 : GROUP[c] === "NAS" ? 2 : 1, skip: weak ? T.skipWeak : T.skip });
     }
+    for (let i = n0; i < out.length; i++) out[i].at = at;   // (the sound it is part of: forceAlignSounds)
   }
   out.push({ cls: "SIL", min: 1, skip: 0 });
   return out;
@@ -292,7 +295,7 @@ function mixtureEmissions(F) {
 // sound repeats at its loop cost, a sound's first node is reached from the end of the sound before -- or of the one or two
 // before that, the skipped sounds paid for -- and at the first frame from the start. `path` (an array, asked for): filled
 // with each frame's class on the best alignment
-function align(w, E, n, path = null) {
+function align(w, E, n, path = null, states = null) {
   const N = w.cls.length, S = w.first.length, C = CLASS_NAMES.length, INF = 1e30;
   let prev = new Float64Array(N).fill(INF), cur = new Float64Array(N);
   const stateOf = new Int16Array(N), back = path ? new Int32Array(n * N) : null;
@@ -319,8 +322,17 @@ function align(w, E, n, path = null) {
   }
   let best = INF, cost = 0, j = -1;   // (the end: the last sound, or one of the two before it with the rest skipped)
   for (let m = S - 1; m >= S - 3 && m >= 0; m--) { if (prev[w.end[m]] + cost < best) { best = prev[w.end[m]] + cost; j = w.end[m]; } cost += w.skip[m]; }
-  if (back) for (let t = n - 1; t >= 0 && j >= 0; t--) { path[t] = w.cls[j]; j = back[t * N + j]; }
+  if (back) for (let t = n - 1; t >= 0 && j >= 0; t--) { path[t] = w.cls[j]; if (states) states[t] = stateOf[j]; j = back[t * N + j]; }
   return best;
+}
+// frames lined up with a known text's IPA, by sound: each frame's index in parse(ipa) (-1: silence or nothing) -- where
+// every sound of a recording begins and ends (tools/stimme_build: the speaking voice's units cut from a corpus)
+export function forceAlignSounds(F, ipa, P = PROSODY) {
+  const ch = chain(ipa, P), w = F.n >= 6 && compile(ch);
+  if (!w) return null;
+  const path = new Array(F.n).fill(0), states = new Int16Array(F.n).fill(-1);
+  if (align(w, emissions(F), F.n, path, states) >= 1e29) return null;
+  return Array.from(states, (k) => (k < 0 || ch[k].at == null ? -1 : ch[k].at));
 }
 let HEARD = null;   // (the last word heard: its frames, for voiceSample)
 export function recognizeAll(samples, rate, lex, { top = 5 } = {}) {

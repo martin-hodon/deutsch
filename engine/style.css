@@ -319,6 +319,9 @@ body[data-group="sentences"] #prompt { font-size: 24px; line-height: 1.35; }
 .translation-lang { color: var(--mute); }
 .example { padding: 4px 0; cursor: pointer; }
 .example:hover { color: var(--accent); }
+.book-example mark { background: none; color: var(--accent); font-weight: 600; }   /* (the word in a book's sentence: engine/books.js) */
+.book-title, .books-count { font-size: .85em; }
+.books-count { margin: 2px 0 6px; }
 .search-row .stats-toggle { flex: 0 0 auto; font-size: 14px; }
 /* Chinese characters: the glyph, a character's row (component link · layout · strokes · "in N characters"), the component lists */
 .entry-head h2.glyph { font-size: 56px; line-height: 1.1; }

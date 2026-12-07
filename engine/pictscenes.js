@@ -7,12 +7,14 @@
 //   SPECS                       every family's name -> its arguments' words (tools/pictures.html, the checks)
 import { add, sub, mul, unit, mix, X, Y, Z, TAU, box, block, shade, floor, crate, ball, limb, table, wall, tunnel, arrow, hand, PALM, PT, palmAt,
   figure, grounded, gait, TH, SH, timeline, calendar, year, clock, house, xmark, tick, text, tank, ramp, cylinder, cone, pyramid, flat, stroke,
-  circlePts, pie, SMOOTH, IN, OUT, LIN, keys, hop, bounce } from "./pictkit.js";
+  circlePts, SMOOTH, IN, OUT, LIN, keys, hop, bounce } from "./pictkit.js";
 import { WORLD, WORLD_SPECS } from "./pictworld.js";   // (the concrete and the felt: faces, the body, talk, weather, land, things, family, trade, health)
 import { DAILY, DAILY_SPECS } from "./pictdaily.js";   // (everyday life: relatives, doing, wearing, food, animals, feel, more things)
 import { FLAGS, FLAG_SPECS } from "./pictflags.js";   // (countries: a flag waving -- the map's -- and a man or woman holding it up)
 import { BEASTS, BEAST_SPECS } from "./pictbeasts.js";   // (animals: the game's own species, ../multiverse, baked to parts)
-import { BOARDS, BOARD_SPECS } from "./pictboards.js";   // (flat BOARDS: a corner of the vocabulary in one picture -- the table, the land -- its part meant lit)
+import { BOARDS, BOARD_SPECS } from "./pictboards.js";
+import { PLAIN, COLOURS, SPECTRUM } from "./pictplain.js";   // (flat: numbers, charts, the colours -- drawn as on a page, no camera)
+const { share } = PLAIN;   // (flat BOARDS: a corner of the vocabulary in one picture -- the table, the land -- its part meant lit)
 
 // ---- the scenes -----------------------------------------------------------------------------------------------------
 // each: draw(t) -> items; `dur` seconds a loop (none: still), `cam` its camera, `bg` its sky
@@ -191,86 +193,12 @@ function balls(n, { x0 = 0, r = 0.085, step = 0.22, per = 5, col = () => "ball",
   }
   return out;
 }
-// a HEAP of n balls: on the floor in a sunflower spiral, the many a second layer on them
-function heap(n, { x0 = 0, r = 0.07, col = () => "ball" } = {}) {
-  const out = [], ga = Math.PI * (3 - Math.sqrt(5)), first = Math.min(n, 19);
-  for (let i = 0; i < n; i++) {
-    const layer = i < first ? 0 : 1, j = layer ? i - first : i, rr = Math.sqrt(j + 0.5) * r * 1.05;
-    out.push(ball([x0 + Math.cos(j * ga) * rr, r + layer * r * 1.6, Math.sin(j * ga) * rr * 0.9], r, col(i), layer ? r * 1.6 : 0));
-  }
-  return out;
-}
 // (things moved by d, or recoloured: every item of a list, nested as built)
 const moved = (it, d) => Array.isArray(it) ? it.map((x) => moved(x, d)) : { ...it, ...(it.p && { p: it.p.map((q) => add(q, d)) }), ...(it.c && { c: add(it.c, d) }),
   ...(Array.isArray(it.a) && { a: add(it.a, d), b: add(it.b, d) }) };
 const tint = (it, col, a) => Array.isArray(it) ? it.map((x) => tint(x, col, a)) : it.k === "ground" || it.col === "#000000" ? it : { ...it, col, ...(a != null && it.k === "ball" && { a }) };
-const group = (n, x0, o = {}) => n > 6 ? heap(n, { x0, ...o }) : balls(n, { x0, per: n > 4 ? 3 : 2, r: 0.075, step: 0.18, ...o });
 
-// ---- NUMBERS: count, order, shares, piles, sums, fractions, times ---------------------------------------------------
-function count(v) {
-  const n = num(v); if (n == null || n < 0) return null;
-  const label = n >= 1000 ? n.toLocaleString("en").replace(/,/g, " ") : String(n), out = [floor(3, 2.2)];
-  let top = 0.25, back = -0.75;
-  if (n === 0) out.push(block([0, 0.015, 0], [0.9, 0.03, 0.6], "tile"));
-  else if (n <= 20) { out.push(balls(n)); back = -0.25 - Math.ceil(n / 5) * 0.11 - 0.15; }
-  else if (n < 100) {                                             // (tens as rods of ten cubes, the ones as balls)
-    const tens = Math.floor(n / 10), ones = n % 10, x0 = -0.15 * (tens - 1) / 2 - (ones ? 0.2 : 0);
-    for (let t = 0; t < tens; t++) for (let i = 0; i < 10; i++) out.push(block([x0 + t * 0.15, 0.045, (i - 4.5) * 0.095], [0.085, 0.085, 0.085], "hi"));
-    out.push(balls(ones, { x0: x0 + tens * 0.15 + 0.35, per: 2, r: 0.06, step: 0.15 }));
-  } else if (n < 1000) {                                          // (a hundred: a slab of ten by ten)
-    const h = Math.min(5, Math.floor(n / 100)); back = -0.6;
-    for (let k = 0; k < h; k++) for (let a = 0; a < 10; a++) for (let b = 0; b < 10; b++) out.push(block([(k - (h - 1) / 2) * 0.95 + (a - 4.5) * 0.085, 0.04, (b - 4.5) * 0.085], [0.078, 0.07, 0.078], "hi"));
-  } else {                                                        // (a thousand: ten slabs, a cube; more: the cube, and the number says how many)
-    for (let k = 0; k < 10; k++) out.push(block([0, 0.05 + k * 0.08, 0], [0.8, 0.07, 0.8], "hi"));
-    top = 1.05; back = 0;
-  }
-  out.push(text(label, [0, top, back], 0.3));
-  const wide = n >= 100 && n < 1000 ? Math.max(2.6, Math.min(5, Math.floor(n / 100)) * 0.95 + 0.6) : 2.6;
-  return still(() => out, n >= 1000 ? { at: [0, 0.5, 0], span: 2.6, pitch: 0.45 } : { ...HIGH, span: wide });
-}
-// ORDER: five in a row going right; the k-th red with its "k." -- or the last, the middle, the next, the one before
-function nth(which, of = 5) {
-  const k0 = num(which), n = Math.max(num(of) ?? 5, k0 > 5 && k0 <= 12 ? k0 : 0), k = which === "last" ? n : which === "middle" ? Math.ceil(n / 2) : which === "next" ? 3 : which === "prev" ? 1 : k0;
-  if (!k || k > n) return null;                                   // (the sixth .. the twelfth: a row just that long, its last red)
-  const step = Math.min(0.45, 2.8 / n), x = (i) => (i - (n - 1) / 2) * step;
-  return still(() => [floor(3.4, 1.4), arrow(x(0) - 0.2, x(n - 1) + 0.3, 0.32), Array.from({ length: n }, (_, i) => ball([x(i), 0.12, 0], 0.12, i === k - 1 ? "ball" : "dim")),
-    which === "next" || which === "prev" ? [block([x(1), 0.42, -0.05], [0.025, 0.4, 0.025], "ink"), { k: "ball", c: [x(1), 0.63, -0.05], r: 0.05, col: "ink" }] : [],
-    num(which) ? text(`${k}.`, [x(k - 1), 0.45, 0], 0.24) : []], WIDE);
-}
-// SHARES: k of n red, the rest grey (`ghost`: the rest faint -- only; `each`: every one numbered)
-function share(k, n, mode) {
-  k = num(k); n = num(n); if (k == null || !n || k > n) return null;
-  const per = n <= 5 ? n : n <= 10 ? 5 : 6;
-  return still(() => [floor(3, 2), balls(n, { per, col: (i) => i < k ? "ball" : "dim", ghost: (i) => mode === "ghost" && i >= k }),
-    mode === "each" ? Array.from({ length: n }, (_, i) => text(i + 1, [((i % per) - (Math.min(per, n) - 1) / 2) * 0.22, 0.32, (Math.floor(i / per) - (Math.ceil(n / per) - 1) / 2) * 0.22], 0.13)) : []], HIGH);
-}
-// PILES: two (or three) heaps side by side, the meant one red (a, b, c, both, all, none)
-function piles(a, b, lit, c) {
-  const ns = [num(a), num(b), num(c)].filter((v) => v != null); if (ns.length < 2) return null;
-  const xs = ns.length === 2 ? [-0.6, 0.6] : [-0.85, 0, 0.85], on = (i) => lit === "all" || lit === "both" || lit === "abc"[i];
-  return still(() => [floor(3.4, 1.8), ns.map((n, i) => group(n, xs[i], { col: () => on(i) ? "ball" : "dim" }))], { at: [0, 0.15, 0], span: 3, yaw: 0.15, pitch: 0.55 });
-}
-// SUMS: a op b = c, the balls and the signs
-function sum(a, op, b) {
-  a = num(a); b = num(b); if (a == null || b == null) return null;
-  const c = { "+": a + b, "-": a - b, "x": a * b, ":": a / b }[op]; if (c == null || c < 0 || c > 12 || c % 1) return null;
-  const sign = { "+": "+", "-": "−", "x": "×", ":": "÷" }[op];
-  return still(() => [floor(4, 1.4), group(a, -1.2), text(sign, [-0.6, 0.15, 0], 0.32), group(b, 0, { col: () => op === "-" ? "dim" : "ball" }),
-    text("=", [0.6, 0.15, 0], 0.32), group(c, 1.2)], { at: [0, 0.15, 0], span: 3.6, yaw: 0.1, pitch: 0.5 });
-}
-// FRACTIONS: a pie of n slices, k lit, "k/n"; a WHOLE and a half (1.5, 2.5): pies side by side
-function part(k, n) {
-  k = num(k); n = num(n); if (k == null || !n) return null;
-  const whole = Math.floor(k / n), rest = k % n, pies = whole + (rest ? 1 : 0), xs = Array.from({ length: pies }, (_, i) => (i - (pies - 1) / 2) * 1.0);
-  const label = k > n ? String(k / n).replace(".", ",") : `${k}/${n}`;
-  return still(() => [floor(3.4, 2), xs.map((x, i) => pie(x, 0, 0.42, i < whole ? n : rest, n)), text(label, [0, 0.35, -0.5], 0.26)], { at: [0, 0.05, 0], span: 3, yaw: 0.1, pitch: 0.85 });
-}
-// TIMES: one box, then n of it ("×n")
-function times(v) {
-  const n = num(v); if (!n) return null;
-  return still(() => [floor(3.6, 1.4), crate(-1.1, 0, [0.3, 0.3, 0.3], "hi"), arrow(-0.8, -0.35, 0.3),
-    Array.from({ length: n }, (_, i) => crate(0.05 + i * 0.38, 0, [0.3, 0.3, 0.3], "hi")), text(`×${n}`, [-0.55, 0.5, 0], 0.26)], { at: [0.2, 0.25, 0], span: 3.4, pitch: 0.4 });
-}
+// ---- NUMBERS: count, order, shares, piles, sums, fractions, times -- flat, engine/pictplain.js ----------------------
 // FILL: a glass tank, the water at `level` (0 empty .. 1 full); up / down / over: filling, emptying, running over
 function fill(v) {
   const size = [0.6, 0.7, 0.5];
@@ -317,25 +245,6 @@ function scale(which = "heavy") {
   if (which === "weigh") return moving(3, (t) => draw(t < 0.15 ? 0 : T * (1 - Math.exp(-(t - 0.15) * 6) * Math.cos((t - 0.15) * 22))), { at: [0, 0.5, 0], span: 2.4, pitch: 0.2 });
   return still(() => draw(T), { at: [0, 0.5, 0], span: 2.4, pitch: 0.2 });
 }
-// a CHART of six bars: up, down, same, max, min, avg (a line at the mean), wave; grow / shrink: moving
-function bars(kind) {
-  const H = { up: [0.2, 0.32, 0.45, 0.58, 0.72, 0.86], down: [0.86, 0.72, 0.58, 0.45, 0.32, 0.2], same: [0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
-    max: [0.35, 0.55, 0.4, 0.9, 0.5, 0.3], min: [0.6, 0.45, 0.75, 0.12, 0.5, 0.65], avg: [0.35, 0.7, 0.45, 0.8, 0.3, 0.6], wave: [0.3, 0.75, 0.25, 0.8, 0.35, 0.7] };
-  const hs = H[kind] ?? (kind === "grow" || kind === "shrink" ? H.up : null); if (!hs) return null;
-  const x = (i) => (i - 2.5) * 0.3, mx = Math.max(...hs), mn = Math.min(...hs);
-  const col = (h) => kind === "max" ? (h === mx ? "hi" : "dim") : kind === "min" ? (h === mn ? "hi" : "dim") : kind === "avg" ? "dim" : "hi";
-  const draw = (k = 1) => [floor(2.8, 1.4), hs.map((h, i) => crate(x(i), 0, [0.2, Math.max(0.01, h * k), 0.2], col(h))),
-    kind === "avg" ? block([0, hs.reduce((a, b) => a + b) / 6, 0], [1.85, 0.025, 0.24], "hi") : []];
-  if (kind === "grow") return moving(3, (t) => draw(keys(t, [[0.1, 0.05], [0.8, 1]])), { at: [0, 0.4, 0], span: 2.4, pitch: 0.3 });
-  if (kind === "shrink") return moving(3, (t) => draw(keys(t, [[0.1, 1], [0.8, 0.05]])), { at: [0, 0.4, 0], span: 2.4, pitch: 0.3 });
-  return still(() => draw(), { at: [0, 0.4, 0], span: 2.4, pitch: 0.3 });
-}
-// PERCENT: a bar of a hundred cells, k lit, "k %"
-function percent(v) {
-  const k = num(v); if (k == null) return null;
-  return still(() => [floor(3, 2), Array.from({ length: 100 }, (_, i) => block([(i % 10 - 4.5) * 0.12, 0.02, (Math.floor(i / 10) - 4.5) * 0.12], [0.1, 0.04, 0.1], i < k ? "hi" : "tile")), text(`${k} %`, [0, 0.05, -0.8], 0.24)], { at: [0, 0, -0.1], span: 2.4, yaw: 0.1, pitch: 0.75 });
-}
-
 // ---- SHAPES, the parts of a thing, its states ----------------------------------------------------------------------
 const poly = (n, r, a0 = -Math.PI / 2) => Array.from({ length: n }, (_, i) => [Math.cos(a0 + i / n * TAU) * r, Math.sin(a0 + i / n * TAU) * r]);
 const FLAT = {
@@ -690,17 +599,9 @@ const LOGIC = {
   instead: () => MOVES.replace(),
 };
 function logic(kind) { return LOGIC[kind]?.() ?? null; }
-// COLOURS: a ball and a box in it; many: every colour
-const COLOURS = ["red", "blue", "green", "yellow", "orange", "purple", "pink", "brown", "black", "white", "grey", "gold", "silver"];
-function colour(name) {
-  if (name === "many") return still(() => [floor(3, 2), COLOURS.slice(0, 9).map((c, i) => ball([(i % 5 - 2) * 0.3, 0.11, (Math.floor(i / 5) - 0.5) * 0.3], 0.11, c))], HIGH);
-  if (!COLOURS.includes(name)) return null;
-  return still(() => [floor(), crate(-0.25, -0.1, [0.4, 0.4, 0.4], name), ball([0.35, 0.15, 0.15], 0.15, name)], DEF);
-}
-
 // ==== THE REGISTRY: a spec's first word -> a named scene, or a family's builder taking the rest ==========================
 const NAMED = { ...WHERE, ...HANDS, ...BODIES, ...TIME };
-const FAMILIES = { ...WORLD, ...DAILY, ...FLAGS, ...BEASTS, ...BOARDS, count, nth, share, piles, sum, part, frac: part, times, fill, dim, scale, bars, percent, shape, solids, piece, state, move, people, podium, sky, cal, monthof, years, clockat, tl, logic, colour };
+const FAMILIES = { ...WORLD, ...DAILY, ...FLAGS, ...BEASTS, ...BOARDS, ...PLAIN, fill, dim, scale, shape, solids, piece, state, move, people, podium, sky, cal, monthof, years, clockat, tl, logic };
 export const SPECS = {
   named: Object.keys(NAMED), count: ["0..20, 30, 100, 1000, 1000000 ..."], nth: ["1..12", "last", "middle", "next", "prev"], share: ["k n [ghost|each]"], piles: ["a b a|b|c|both|all|none [c]"],
   sum: ["a +|-|x|: b"], frac: ["k n"], times: ["n"], fill: ["0..1", "up", "down", "over"], dim: [Object.keys(DIMS).join("|") + " big|small|same|most|least"], scale: ["heavy", "light", "equal", "weigh"],
@@ -709,7 +610,7 @@ export const SPECS = {
   state: ["open", "closed", "opening", "closing", "whole", "broken", "breaking", "upright", "lying", "tilted", "upside", "parallel", "crossing", "perpendicular", "vertical", "horizontal", "diagonal", "steep", "gentle", "smooth", "rough", "hollow", "solid", "stable", "unstable", "sharp", "blunt", "bent", "straight", "round", "flat", "pointed", "square"],
   move: Object.keys(MOVES), people: Object.keys(PEOPLE), podium: ["1", "2", "3"], sky: Object.keys(SKY), cal: ["1..7", "workdays", "daily", "weekly", "fortnight", "date", "before2", "after2", "leap"],
   monthof: ["1..12", ...Object.keys(MONTHS)], years: ["last", "this", "next", "decade", "century"], clockat: ["half", "quarter", "oclock", "second", "noon", "midnight", "time"],
-  tl: Object.keys(TL), logic: Object.keys(LOGIC), colour: [...COLOURS, "many"], ...WORLD_SPECS, ...DAILY_SPECS, ...FLAG_SPECS, ...BEAST_SPECS, ...BOARD_SPECS,
+  tl: Object.keys(TL), logic: Object.keys(LOGIC), colour: [...COLOURS, "many", "all"], spectrum: ["all", ...SPECTRUM], ...WORLD_SPECS, ...DAILY_SPECS, ...FLAG_SPECS, ...BEAST_SPECS, ...BOARD_SPECS,
 };
 const cache = new Map();
 export function sceneOf(spec) {

@@ -318,7 +318,8 @@ small 3-D scene under its meanings -- keyed by CONCEPT (`POS|ID`), so every lang
 which concept has which scene is a line of concepts/pictures.txt (`AV nikdy = tl never`, `NUM sedem = count 7`). A few
 reusable things (pictkit.js), flat-shaded on a canvas from one fixed camera (no library, no turning): a BOX and a red
 BALL for where (auf: on it, unter: under a table, neben, hinter, in / außerhalb a glass box; um, durch, aus, zu, von
-moving), a HAND (palm, four fingers, thumb, on a sleeve) with a case or a ball (heben, tragen, ziehen, werfen ...), a
+moving), a HAND (palm, four fingers, thumb, on a sleeve; since 2026-12-04 the palm a shaded ellipsoid with a wrist and
+the ball of the thumb, not a box) with a case or a ball (heben, tragen, ziehen, werfen ...), a
 FIGURE of limbs (stehen, gehen, sitzen, liegen), a TIME LINE with now as a pin, a CALENDAR of numbered days, 1 to 28,
 in week rows with the weekend tinted, twelve small months for a year, a CLOCK, a HOUSE under the sky. For the abstract
 words, FAMILIES of scenes take arguments (pictscenes.js): numbers (count 7 -- balls, tens as rods, hundreds as slabs --,
@@ -326,7 +327,9 @@ nth 3, share 3 10, piles 3 9 b, sum 2 + 3, frac 1 4, times 2, percent 25, fill 0
 heavy, bars up), shapes and parts (shape spiral, piece corner), states (state broken, state steep), motions of balls and
 boxes (move swap, move follow, move domino: cause and effect), people (alone, crowd, queue, race; the podium), the time
 line's words (tl never: crossed out, tl often: crowded with dots, tl until: a span to a flag ...), weekdays, months,
-the sky's hours, logic (logic no, with, without, or, only, except) and colours. The concrete and the felt
+the sky's hours, logic (logic no, with, without, or, only, except) and colours (until 2026-12-04 a ball and a box -- now PLAIN PICTURES below; the rainbow's six -- red, orange,
+yellow, green, blue, purple -- as white light through a glass prism fanned onto a screen, `spectrum red` only its own
+ray and band in colour, `spectrum all` the whole fan for colourful, colour, spectrum; 2026-11-24). The concrete and the felt
 (pictworld.js): a big FACE showing a feeling (face sad, face afraid) or one of its parts, what people say and think in a speech or thought BUBBLE (talk ask: a "?", talk idea: a
 light bulb, talk agree: two ticks), the WEATHER over a house (rain, snow, storm, fog; fire, melt), the desert, a WHEEL (`thing wheel`, Rad: the game's spoked
 wooden cart wheel -- iron tyre, felloe, 12 spokes, hub, assets/items/components/cart-wheel.json; `thing tyre`: its modern
@@ -372,8 +375,8 @@ lighter line and a sparkle), and in the 3-D scenes every face coloured `water` (
 flood, a puddle, a pot) is painted by pictkit waterFace (a gradient, ripples laid on the water's own plane so the camera
 foreshortens them, streaks; seeded, so a moving scene's water holds still); under water (a fish's, the whale's: a `bg`
 made by pictkit deep()) the picture gets shafts of light and the waving surface (underwater()). The plane SHAPES are a board too (`shapes star`, `shapes plane`, `shapes lines`: 32 figures,
-patterns and lines drawn flat, not lying on a 3-D floor); only the solids (cube, sphere, cone) stay 3-D. The COUNTRIES (pictflags.js): a flag waving on a
-pole (`flag DE`), its man or woman holding it up (`nation SK f`) -- the MAP's flags (../map: flags.js, data/flags.txt), copied
+patterns and lines drawn flat, not lying on a 3-D floor); only the solids (cube, sphere, cone) stay 3-D. PLAIN PICTURES (2026-12-04, pictplain.js): what reads as well flat as in depth is drawn in 2-D on the 340 x 200 sheet, no camera -- count (the numeral over balls in fives, tens as rods, hundreds as squares of a hundred), nth, share, piles, sum, frac, times, percent, bars, and the COLOURS: every colour a glossy ball on one sheet (`colour pink`: its ball big and ringed; `colour all`/`many`: all alike) and the SPECTRUM flat (white light through a prism into six bands, the one meant in colour). colour and spectrum are one scene each (pictures.js WHOLE). EVERY FIGURE has a face (pictkit figure: two eyes, a mouth, tagged `plain`; withHead swaps it for a person's). An ANIMAL's shapes are drawn in one flat colour each (pictkit `even`, no per-shape gradient) and near shades of one body merged (pictbeasts evenColours: within 60 summed channels of a commoner one), so trunk, neck and head read as one body; only a part clearly on the far side is darker. THE SCENES VIEW points into its picture (pictures.js hitMap: each word's picture drawn small and still, a pixel the word whose picture there differs most from the per-pixel median and is the more colourful; the ground the scene's own word -- `fruit all` Obst, the plain `beast fox` -- else the whole scene unlit), and an entry's picture clicked opens its scene there, that word lit. MORE BOARDS (2026-12-04, pictboardmore.js), each thing plain geometric parts (a body an ellipse, a leg a rounded bar, a rope a curve): `minerals` (a shelf of 28 samples -- ingots stamped with their symbol, ores, gems, rocks, clay, peat, wax, tar), `riding` (stable, horse and tack, the rider with spur and whip), `fishing` (angler on a jetty with rod, reel, float, hook, bait; a fishing boat with fisherman and net) and `landforms` (35 small framed views, the coasts seen from above as on a map); pictboardwork's `worker` is shared for their people. The COUNTRIES (pictflags.js): a flag waving on a
+pole (`flag DE`), its man or woman holding it up (`nation SK f`) -- the MAP's flags (../map: flags.js, data/flags/*.txt), copied
 by tools/syncflags.py (engine/flaglib.js, concepts/flags.txt: only the flags used and the parts they name), drawn once onto a
 canvas and laid on the cloth's strips as a texture (pictkit's face `tex`). The ANIMALS (pictbeasts.js, `beast tiger`):
 the GAME's own species (../multiverse: assets/creatures, sculpted bodies), baked by tools/syncbeasts.mjs (its creatures.js
@@ -466,6 +469,20 @@ first); a character without a line has no characters section. A character that i
 component that is no character (氵 丨) take their MEANING from `zh/chars.txt` (`子 [zǐ] = dieťa, syn, ... -- note`, a
 line per reading; 2,513 characters, Slovak): the gloss beside it in the lists, the tooltip of a component link, the
 meaning lines of its component view, the search's component row.
+
+## Example sentences from books (engine/books.js, tools/books.py)
+
+Below the made sentences a dictionary entry shows sentences of PUBLIC-DOMAIN NOVELS with the word (2026-12-06, de en es
+fr it ru): `LANG/books.txt.gz`, the whole books, one sentence a line, each book opened by `#<TAB>title<TAB>author`
+(7 MB in all, gzip; the page unpacks it with DecompressionStream the first time a word asks). NO INDEX: one regular
+expression of every form of the word (the paradigm's, plurals, `forms`; a German noun by its capital, a split verb not)
+over the whole text, 5-40 ms. Of the sentences found (a common word's: an even sample of 800) those of 4-28 words whose
+words the dictionary mostly knows (80 %, a name inside no fault: no dialect, no page of names), the best length 6-16,
+the books in turn; three, "show more" three more; the count of all; a click reads one aloud (each word's sound: the
+dictionary's, else the letter rules). The books: `../language/books/LANG/*.txt` (README.md there: sources);
+`python3 -I tools/books.py [LANG]` cleans them (Gutenberg's hard wraps, Winnetou's page numbers, footnotes and words cut
+at a page, illustrations, editors' brackets, headings; Low German in Grimm and French in War and Peace left out), then
+tools/offline.py. pl, zh, sk have none yet.
 
 ## Reading (#reading, engine/reading.js)
 
@@ -578,10 +595,73 @@ Voiced friction is pulsed by the glottal cycle; the glottal source is scaled by 
 strong against breath and friction as a child's. `ʲ` is a palatalised consonant (place toward the palate, a short j
 into the vowel); `ʰ` an aspirated stop; a TONE DIGIT 1-5 after a Mandarin syllable gives its rime a pitch contour (two
 third tones in a row said as 2 + 3; a toned rime lasts at least 130 ms). The voice's FINISH is one table, `TUNE`
-(raised-cosine glottal closure, filters retuned every 1 ms, longer formant glides, slight jitter; `speak_ab.html` the
-A/B bench). Nasal vowels (French ɑ̃ ɔ̃ ɛ̃ œ̃) by a Klatt pole-zero pair (a nasal pole at 270 Hz, the zero moved to `nz`).
+(`speak_ab.html` the A/B bench). Since 2026-12-04 it is the OLD voice again, by ear (the bench's D then): a sharper
+glottal pulse, brighter, no jitter, filters retuned every 5 ms, no nasal zero (`nz` 270). The smooth finish of
+2026-10-15 (raised-cosine closure, 1 ms retuning, longer glides, slight jitter, the zero at 450 Hz) is kept as `SMOOTH`,
+the bench's D now. Nasal vowels (French ɑ̃ ɔ̃ ɛ̃ œ̃) by a Klatt pole-zero pair (a nasal pole at 270 Hz, the zero moved to `nz`).
 Clarity is measured, not guessed: h/hnr2.html (voice over noise), h/ratio_check.html (rhythm), Whisper closed sets
 (intelligibility) -- the ear still judges.
+
+### The natural voice (engine/stimme.js, since 2026-12-06)
+
+German is said by default with a REAL SPEAKER's sounds: every diphone (the middle of one sound to the middle of the
+next -- the glide between them as he said it) cut once from Thorsten-Voice (Thorsten Müller, CC0, openslr.org/95; 3704
+sentences read for speech synthesis, `../../language/thorsten/`, not in the repository). The engine's own ear lines the
+recordings up sound by sound (listen.js `forceAlignSounds`, the network judging the frames); of each pair's instances
+the one whose two middles are most like those sounds' usual middles (24 log-mel bands), at his usual pitch, is kept --
+so any two units meet in a steady middle. Two more of a pair where a word said alone needs them: with its vowel
+stressed (`A B|s`: not a weak syllable's reduced vowel) and with its second sound a word's first (`A B|w`: an onset
+fully said; a word's first sound after a silence is taken from these first). Each keeps its PITCH MARKS (one a glottal cycle: a normalised-correlation
+tracker, the low-passed wave's peak; inside a vowel or m n ŋ l j the cycles it missed filled in at the neighbours'
+period -- a missing cycle there is said as hiss) and 15 ms beyond each end. Speaking (TD-PSOLA): the formant voice's
+TIMING and TUNE (speak.js parse, timing, the language's prosody: declination, accents, the question's rise) and each
+unit mapped onto it, half by half; a grain a glottal cycle (two periods, Hann) added where the new pitch wants its next
+cycle, hiss in 5 ms grains with a little jitter (stretched noise never repeats); around each join both units sound over
+up to 15 ms each side; the speaker's own small pitch movements kept at a third (micro-prosody). Woman and child: the
+grains also resampled (VOICES.scale: a shorter throat's resonances) at their pitch. A silence the corpus has no unit
+for (its clips are cut close) takes the sound's own half of another unit (a voiceless stop's closure next to it first).
+de/voice/stimme.ogg (Opus, 16 kHz) + stimme.json (1639 units, 1127 pairs, the marks): 0.9 MB, loaded and decoded in the background when
+the language is set (speech.txt `natural = de/voice/stimme`); until then, or with the setting "synthetic", the formant
+voice speaks. 1.3 ms a word (the formant voice 7-8 ms), ~15 MB in memory.
+Measured (Whisper base, 10 sentences + 10 words; listen.js among all 13757 German words, 150 random words): Whisper
+word match .57 against the formant voice's .15 (woman .76/.36, child .80/.33 on the sentences; nearly every sentence
+word-perfect); the ear's top 1 56 % / top 5 80 % against 45 / 66 %. A word ALONE is hard for Whisper whoever says it:
+40 words cut from the speaker's own sentences (real speech) 13/40 exact, the natural voice 9/40, the formant voice 2/40.
+Rebuilding: `python3 -I tools/stimme_list.py CORPUS LIST.tsv`, `gjs -m tools/stimme_align.js LIST.tsv ALIGNED.tsv
+engine/listen_net.json` (~20 min), `python3 -I tools/stimme_build.py ALIGNED.tsv ../language/stimme_raw/de` (numpy; ~20 min),
+`python3 -I tools/stimme_pack.py ../language/stimme_raw/de de/voice` (seconds).
+PACKED (2026-12-06, user: "16kHz + Opus"): the build writes raw 16-bit samples (stimme.bin, 3-14 MB a language; kept,
+not shipped, in ../language/stimme_raw/LANG); tools/stimme_pack.py resamples them to 16 kHz (speech has 0.02 % of its
+energy above 8 kHz) and codes them as Opus at 32 kbps (ffmpeg libopus, soxr: decoded back sample-exact in place and
+length), the units' sample counts and marks rescaled. All eight voices 57 MB -> 6.4 MB. Whisper hears no difference
+(German .72/.46 raw, .68/.50 at 32 kbps, .74/.51 at 24 kbps -- within its own wobble between runs). loadStimme decodes
+with an OfflineAudioContext at the voice's rate (a browser that cannot decode Ogg Opus: the formant voice speaks);
+it still reads a raw stimme.bin where a voice has no codec. A German rebuilt from the realigned corpus
+(thorsten/realigned.tsv) scored lower (.66/.37) and was not taken.
+speak_ab.html: N the natural voice.
+
+OTHER LANGUAGES (2026-12-06): the same engine and units, one speaker each, `natural = LANG/voice/stimme` in the
+language's speech.txt (offline.py takes every `*/voice/stimme.*`). English: CMU ARCTIC bdl (an American man, 1127
+sentences, festvox.org; his vowels under the dictionary's British names); Polish: MC Speech (Mateusz Czyżnikiewicz,
+CC0, 3500 of its sentences); Italian: M-AILABS (a man reading LibriVox books, BSD-style licence; 3500 sentences, via
+z-uo/male-LJSpeech-italian); Spanish, French, Russian, Chinese: CSS10 (LibriVox readers; 1600 sentences each, via
+the ayousanz/css10-ljspeech-multilingual mirror, whose metadata.csv has no ids -- paired by order with its
+audio_durations.csv within a language: the counts match and text length follows duration, r .85-.89 in every book).
+`tools/stimme_list.py CORPUS LIST.tsv "" LANG`: espeak-ng's reading, rewritten to the dictionary's symbols (`LANGS`:
+English oʊ as əʊ, the flap as t; Polish ʃ ʒ as ʂ ʐ; Italian and Spanish diphthongs as vowel + glide or two vowels,
+espeak's reduced or open e i u as the dictionary's plain ones; French yi as ɥi; Russian ы as ɨ, ш ж retroflex, the
+unstressed о а as ɐ) -- checked by comparing the symbol sets of the corpus and the dictionary. The ear is German's,
+so its lining-up in another language is rough (an English θ or ɹ given a single frame): `tools/stimme_realign.py
+ALIGNED.tsv REALIGNED.tsv` learns the speaker's own sounds from that first try (two states a sound, a Gaussian over
+13 cepstra and their deltas each, a pause model) and lines every recording up again by Viterbi, three rounds -- also
+those the ear could not line up in full. English, Whisper base word match on 12 corpus-style sentences: the ear's lining-up
+alone .74, realigned .85, the formant voice .70; on 12 of the dictionary's phrases .42, realigned .65, the formant .46. Polish .56 against .19
+(phrases .30 / .08); Italian .65 against .37 on sentences, .75 against .38 on phrases (3500 recordings, after the lister stopped losing
+those starting with a dash); Spanish .73 against .46, phrases .65 against .17 (1591 recordings). French .54 against .23,
+phrases .42 against .23 (1573 recordings). Chinese .53 against .13, phrases .31 against .07 (1551 recordings, a woman;
+the characters read by the longest word zh/dict.tsv or HSK knows, tools/pinyin.py; Whisper scored by characters). Russian .37 against .24,
+phrases .17 against .10 (1591 recordings; its soft consonants -- tʲ, lʲ ... -- units of their own: stimme_align.js writes the ʲ,
+stimme.js asks for tʲ and takes t where the corpus has none; espeak's ч tʃʲ and щ ɕ written as the dictionary's tɕ, ɕː).
 
 ## Tools and the data pipeline
 

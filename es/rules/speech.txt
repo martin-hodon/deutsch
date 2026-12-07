@@ -10,6 +10,7 @@ slow = 1.15            -- a little slower than conversation (the listener's own 
 accent = 1.06          -- the pitch rise on the stressed syllable: slight
 range = 0.12           -- a flat declination
 aspiration = 0.15      -- p t k are not aspirated: a short, quiet release
+natural = es/voice/stimme   -- the natural voice (engine/stimme.js): a real speaker's diphones (CSS10, a man reading LibriVox books, public domain), the formant voice where it is not loaded
 
 # WEAK WORDS: said without stress in a phrase (speak.js phrase); more than `run` syllables without a beat get one back
 run = 3

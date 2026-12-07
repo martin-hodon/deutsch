@@ -161,6 +161,26 @@ function waterFill(g, C, col, o, path, [x0, y0, x1, y1]) {
   g.restore(); path();
 }
 
+// where a board's meant parts are, and how near to come: drawn alone once on a small canvas, their pixels' box. Small
+// (under ~9 % of the board): the view closes in (at most 2.6 x), the part about a third of it, its neighbours still round
+// it, grey -- a word among 30 shelf things was a speck. Big enough, or no canvas (node checks): the whole board.
+function zoomOn(B, meant, paint) {
+  if (typeof document === "undefined") return null;
+  const cv = document.createElement("canvas"); cv.width = 340; cv.height = 200;
+  const g = cv.getContext("2d", { willReadFrequently: true });
+  try { paint(g, 1, 0.5, (h) => h, true); } catch { return null; }
+  const d = g.getImageData(0, 0, 340, 200).data;
+  let x0 = 340, y0 = 200, x1 = -1, y1 = -1;
+  for (let y = 0; y < 200; y++) for (let x = 0; x < 340; x++) if (d[(y * 340 + x) * 4 + 3] > 24) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  if (x1 < 0) return null;
+  const bw = x1 - x0 + 1, bh = y1 - y0 + 1, frac = (bw * bh) / (340 * 200);
+  if (frac > 0.09) return null;
+  const k = Math.min(2.6, Math.sqrt(0.11 / frac), 300 / bw, 170 / bh);
+  if (k < 1.25) return null;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  return { k, cx: clamp((x0 + x1) / 2, 170 / k, 340 - 170 / k), cy: clamp((y0 + y1) / 2, 100 / k, 200 - 100 / k) };
+}
+
 // a canvas that does nothing (the checks draw the boards in node, to see they run)
 const NULL = new Proxy({}, { get: (o, key) => (key in o ? o[key] : () => {}), set: (o, key, v) => ((o[key] = v), true) });
 const PAL0 = { dark: false, hi: "#0d9488", card: "#ffffff" };
@@ -173,29 +193,37 @@ export function board(BOARDS, name) {
     if (!meant.size) return null;
     const mark = more.length ? B.marks?.[more[0]] : null; if (more.length && !mark) return null;
     const all = want === "all";
+    const plain = (h) => h;
+    // (a part ON another -- a shoe's heel -- moves with it: its host meant, it moves too, in its colours; it meant, its
+    //  host moves with it, grey -- the two never come apart)
+    // (2026-11-22: a part meant is STILL, only lit -- a lift up and down distracts and tells nothing; it moves only where
+    //  the move is the word: driven, flying, falling -- a `go` with a sideways part, or down. A plain lift, [0, -k], is still)
+    const goOf = (pid) => { const g = B.parts.find((q) => q[0] === pid)?.[5]?.go; return g && (g[0] || g[1] > 0) ? g : null; };
+    const paint = (g, s, u, fade, meantOnly, P = PAL0) => {
+      if (B.bg && !meantOnly) { g.save(); B.bg(drawer(g, all || B.bgLit ? plain : fade, s), P); g.restore(); }
+      const late = [];
+      const one = ([id, x, y, k = 1, draw, o = {}]) => {
+        const on = meant.has(id), withHost = !!o.on && meant.has(o.on), carries = B.parts.some((q) => q[5]?.on === id && meant.has(q[0]));
+        if (meantOnly && !on && !withHost) return;
+        const go = all ? null : on || withHost ? goOf(o.on ?? id) : carries ? goOf(id) : null;
+        g.save(); g.translate(x + (go ? go[0] * u : 0), y + (go ? go[1] * u : 0)); if (o.rot) g.rotate(o.rot); g.scale(k, k);
+        draw(drawer(g, on || withHost ? plain : fade, k * s));
+        if (on && mark) { mark(drawer(g, plain, k * s), o.box ?? [-10, -10, 10, 10], u); }
+        g.restore();
+      };
+      for (const p of B.parts) { if (meant.has(p[0]) && !all && p[5]?.front) late.push(p); else one(p); }
+      late.forEach((p) => one(p));
+    };
     const scene = {
       dur: 2.4,
       still: 0.5,                                              // (a still picture: the part at the top of its move)
       flat(g, W, H, t, P) {
-        const fade = fader(P), plain = (h) => h, s = Math.min(W / 340, H / 200), u = 0.5 - 0.5 * Math.cos(TAU * t);
-        g.save(); g.translate((W - 340 * s) / 2, (H - 200 * s) / 2); g.scale(s, s);
-        if (B.bg) { g.save(); B.bg(drawer(g, all || B.bgLit ? plain : fade, s), P); g.restore(); }   // (bgLit: the background is the point -- the water's animals in their water -- never greyed)
-        const late = [];
-        // (a part ON another -- a shoe's heel -- moves with it: its host meant, it moves too, in its colours; it meant, its
-        //  host moves with it, grey -- the two never come apart)
-        // (2026-11-22: a part meant is STILL, only lit -- a lift up and down distracts and tells nothing; it moves only where
-        //  the move is the word: driven, flying, falling -- a `go` with a sideways part, or down. A plain lift, [0, -k], is still)
-        const goOf = (pid) => { const g = B.parts.find((q) => q[0] === pid)?.[5]?.go; return g && (g[0] || g[1] > 0) ? g : null; };
-        const one = ([id, x, y, k = 1, draw, o = {}], lit) => {
-          const on = meant.has(id), withHost = !!o.on && meant.has(o.on), carries = B.parts.some((q) => q[5]?.on === id && meant.has(q[0]));
-          const go = all ? null : on || withHost ? goOf(o.on ?? id) : carries ? goOf(id) : null;
-          g.save(); g.translate(x + (go ? go[0] * u : 0), y + (go ? go[1] * u : 0)); if (o.rot) g.rotate(o.rot); g.scale(k, k);
-          draw(drawer(g, on || withHost ? plain : fade, k * s));
-          if (on && mark) { mark(drawer(g, plain, k * s), o.box ?? [-10, -10, 10, 10], u); }
-          g.restore();
-        };
-        for (const p of B.parts) { if (meant.has(p[0]) && !all && p[5]?.front) late.push(p); else one(p); }
-        late.forEach((p) => one(p));
+        const s0 = Math.min(W / 340, H / 200), u = 0.5 - 0.5 * Math.cos(TAU * t);
+        const Z = all || P.whole ? null : (scene.zoom ??= zoomOn(B, meant, paint) ?? false) || null;   // (a small part meant: the view closes in on it -- not where the words of a board are compared: P.whole)
+        const s = s0 * (Z?.k ?? 1);
+        g.save(); g.translate((W - 340 * s0) / 2, (H - 200 * s0) / 2); g.scale(s0, s0);
+        if (Z) { g.beginPath(); g.rect(0, 0, 340, 200); g.clip(); g.translate(170, 100); g.scale(Z.k, Z.k); g.translate(-Z.cx, -Z.cy); }
+        paint(g, s, u, fader(P), false, P);
         g.restore();
       },
       draw(t) { scene.flat(NULL, 340, 200, t, PAL0); return []; },

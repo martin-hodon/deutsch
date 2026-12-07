@@ -29,7 +29,7 @@ const man = (x, z = 0, o = {}) => withHead(figure(grounded({ ...STAND, face: TOW
 // and a small face on the side it looks to: eyes (a white, a coloured iris, a pupil), brows the hair a shade darker, a
 // smile. Its pieces tagged `part: "face"` / "hair" (a lit or tinted figure recolours them with the rest)
 function withHead(fig, { face = TOWARD, seed = 0, hair = null, long = false, smile = 0.06 } = {}) {
-  const items = fig.flat(Infinity), h = items.find((it) => it.part === "head"); if (!h) return fig;
+  const items = fig.flat(Infinity).filter((it) => !it.plain), h = items.find((it) => it.part === "head"); if (!h) return fig;   // (the figure's plain face: this one instead)
   const L = looks(Math.round(Math.abs(seed))), hc = hair ?? L.hair, brow = hair ? darkerOf(hair, 0.72) : L.brow;
   const F = [Math.cos(face), 0, -Math.sin(face)], S = [Math.sin(face), 0, Math.cos(face)], r = h.r, c = h.c, back = mul(F, -1), away = [0, 0, -0.04];
   const on = (u, v, e = 0) => add(c, mul(unit(add(F, add(mul(S, u), [0, v, 0]))), r + e)), tag = (it, part = "face") => ({ ...it, part, over: (it.over ?? 0) + (h.over ?? 0) });

@@ -18,3 +18,4 @@ run = 4
 weak = 的 了 着 过 吗 呢 吧 啊 得 地 们 个
 weak = 我 你 他 她 它 我们 你们 他们 她们 它们 您 这 那 这个 那个
 weak = 是 不 没 有 在 和 跟 也 都 很 就 还 把 被 给 从 到 对 比 会 要 能 可以 想
+natural = zh/voice/stimme   -- the natural voice (engine/stimme.js): a real speaker's diphones (CSS10, a woman reading LibriVox books -- Lu Xun --, public domain; the text's readings tools/stimme_list.py's), the formant voice where it is not loaded

@@ -121,7 +121,13 @@ const DO = {
   wake: () => still(() => [floor(3, 1.8), crate(0, 0, [1.9, 0.4, 0.75], "wood"), block([0.25, 0.45, 0], [1.3, 0.1, 0.7], "blue").map((f) => ({ ...f, over: 1 })), figure({ at: [-0.3, 0.45 - TH - SH + 0.05, 0], face: R0, hips: [1.5, 1.5], knees: [0, 0], arms: [2.8, 2.8], elbows: [0.2, 0.2], shadow: false, over: 0.5 }), { k: "ball", c: [1.1, 1.5, -0.8], r: 0.2, col: "sun", glow: true }], { at: [0, 0.75, 0], span: 3, yaw: 0.3, pitch: 0.2, bg: ["#ffd9a0", "#fff2dd"] }),
   knock: () => moving(1, (t) => { const u = Math.abs(Math.sin(t * TAU)); return [floor(3, 2), block([0.5, 0.75, 0], [0.06, 1.5, 1.2], "wall"), block([0.46, 0.6, 0], [0.03, 1.2, 0.5], "wood"), figure(grounded({ ...STAND, face: R0, at: [-0.2, 0, 0], arms: [1.6, 0.1], elbows: [0.3 + 0.4 * u, 0.2] })), u > 0.85 ? [0, 1, 2].map((i) => limb([0.4, 1.35 + (i - 1) * 0.12, 0.1 + i * 0.03], [0.3, 1.38 + (i - 1) * 0.2, 0.15], 0.012, "hi")) : []]; }, { ...PCAM, yaw: 0.15 }),
   cut: () => moving(1.2, (t) => { const o = 0.25 + 0.2 * Math.sin(t * TAU); return [floor(), crate(0, 0, [0.9, 0.006, 0.6], "white"), stroke([[-0.45, 0], [0.05, 0]], 0.006, "ink", 0.01), stroke([[0.05, 0], [0.45, 0]], 0.004, "mute", 0.01),
-    [o, -o].map((a) => [limb([0.05, 0.05, 0], [0.05 + Math.cos(a) * 0.35, 0.05, Math.sin(a) * 0.35], 0.012, "silver"), line3(circlePts(0, 0, 1, 14).map(([x, z]) => [0.05 - Math.cos(a) * 0.15 + x * 0.06, 0.05, -Math.sin(a) * 0.15 + z * 0.05]), 0.015, "red", 0.5)])]; }, { at: [0, 0.05, 0], span: 1.4, pitch: 0.75 }),
+    // (the SCISSORS: two pieces crossing at the pivot, each a blade on one side and its handle on the other -- the handles
+    //  bent apart, so that closed they never meet: a ring each, out to the side, on a shank from the pivot)
+    [1, -1].map((s) => { const a = s * o, hd = Math.PI + s * (0.42 + 0.6 * o), P = (ang, L) => [0.05 + Math.cos(ang) * L, 0.05 + (s > 0 ? 0.004 : 0), Math.sin(ang) * L];
+      const ring = P(hd, 0.2);
+      return [limb(P(a, 0), P(a, 0.2), 0.014, "#7d8592"), limb(P(a, 0.2), P(a, 0.36), 0.008, "#7d8592"), limb(P(hd, 0), P(hd, 0.14), 0.012, "red"),
+        line3(circlePts(0, 0, 1, 16).map(([x, z]) => [ring[0] + x * 0.065, ring[1], ring[2] + z * 0.05]), 0.016, "red", 0.5)]; }),
+    { k: "ball", c: [0.05, 0.062, 0], r: 0.014, col: "ink", over: 1 }]; }, { at: [0, 0.05, 0], span: 1.4, pitch: 0.75 }),
   breathe: () => moving(3, (t) => { const u = Math.sin(t * TAU); return [head({ mouth: 0.02 }), u > 0 ? [0, 1, 2].map((i) => ({ k: "ball", c: [0.25 + i * 0.16 * u, 0.4 - i * 0.03, 0.5], r: 0.045 + i * 0.03 * u, col: "white", a: 0.8 - i * 0.2, over: 5 })) : []]; }, FCAM),
 };
 function act(kind) { return DO[kind]?.() ?? null; }

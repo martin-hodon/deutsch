@@ -98,8 +98,8 @@ async function learn() {
   begun = true;
   try { sessionStorage.setItem("trainer:begun", "1"); } catch { /* (storage blocked: the welcome shows again) */ }
   ui.showTrainer();
-  const speech = { level: 2, kind: "man", tempo: 1, ...(await storage.getSetting("speech")) };   // (medium, a man, the language's tempo: until chosen)
-  Object.assign(voice, { level: speech.level, kind: speech.kind, tempo: speech.tempo });
+  const speech = { level: 2, kind: "man", tempo: 1, natural: true, ...(await storage.getSetting("speech")) };   // (medium, a man, the language's tempo, the natural voice: until chosen)
+  Object.assign(voice, { level: speech.level, kind: speech.kind, tempo: speech.tempo, natural: speech.natural !== false });
   ui.showSpeech(speech, (s) => { Object.assign(voice, s); if (!s.level) voice.stop(); storage.setSetting("speech", s); });
   ui.setupMore({ onPanel });
   // (the learner's own language changed: the page's words anew, the exercises asked through it)

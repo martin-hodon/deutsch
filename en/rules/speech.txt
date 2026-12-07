@@ -11,6 +11,7 @@ accent = 1.08           -- the pitch on a stressed vowel: as level as German (mo
 range = 0.18           -- the fall over a statement
 aspiration = 1         -- p t k before a stressed vowel are aspirated
 say r = ɹ              -- the English r is a glide, not a trill or a tap
+natural = en/voice/stimme   -- the natural voice (engine/stimme.js): a real speaker's diphones (CMU ARCTIC bdl, an American man; under the dictionary's British symbols)
 
 # WEAK WORDS: said without stress in a phrase (speak.js phrase); more than `run` syllables without a beat get one back
 run = 3

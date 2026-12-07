@@ -68,7 +68,7 @@ export const SOUNDS = {
   l: { type: "approx", place: "alv", f: [360, 1350, 2900], d: 80 }, "ʁ": { type: "approx", place: "uvu", f: [600, 1150, 2250], d: 70, noise: [1300, 1000, .32] },
   "ʎ": { type: "approx", place: "pal", f: [300, 2000, 2800], d: 80 },
   // the r's: ɹ the English glide, ɾ the Spanish tap (one quick closure), r the trill (three)
-  "ɹ": { type: "approx", place: "alv", f: [450, 1300, 2000], d: 60 }, "ɻ": { type: "approx", place: "pal", f: [400, 1250, 1800], d: 60, noise: [2200, 1700, .08] },   // (ɻ: Mandarin r -- the retroflex glide with a trace of friction) "ɾ": { type: "tap", place: "alv", f: [400, 1500, 2500], taps: 1 }, r: { type: "tap", place: "alv", f: [400, 1500, 2500], taps: 3 },
+  "ɹ": { type: "approx", place: "alv", f: [450, 1300, 2000], d: 60 }, "ɻ": { type: "approx", place: "pal", f: [400, 1250, 1800], d: 60, noise: [2200, 1700, .08] }, "ɾ": { type: "tap", place: "alv", f: [400, 1500, 2500], taps: 1 }, r: { type: "tap", place: "alv", f: [400, 1500, 2500], taps: 3 },   // (ɻ: Mandarin r -- the retroflex glide with a trace of friction)
   j: { type: "approx", place: "pal", f: [270, 2200, 3000], d: 50 }, "ʝ": { type: "approx", place: "pal", f: [270, 2200, 3000], d: 60, noise: [4800, 1400, .1] },
   w: { type: "approx", place: "lab", f: [320, 750, 2300], d: 50 }, "ɥ": { type: "approx", place: "pal", f: [270, 1800, 2200], d: 50 },
   "ʔ": { type: "gap", d: 35 },
@@ -82,6 +82,8 @@ const AFFRICATES = { ts: ["t", "s"], "ʦ": ["t", "s"], pf: ["p", "f"], "tʃ": ["
 // (rhythm): the contour needs the time to be heard -- a Mandarin syllable is long, whatever its one vowel's own length.
 const RIME_CODA = new Set(["n", "ŋ", "ɹ"]);
 const TONED = 130;
+// each tone's contour, as factors on the baseline over its rime (1 high level, 2 rising, 3 low and dipping, 4 falling, 5 neutral)
+export const TONE = { 1: [1.3, 1.3], 2: [1, 1.08, 1.34], 3: [.9, .78, .9], 4: [1.38, 1.2, .82], 5: [.92, .88] };
 // where the formants stand at a consonant's place (the vowel glides from here): F2 and F3; a velar's follows its vowel
 const LOCUS = { lab: [250, 850, 2300], alv: [280, 1700, 2650], pal: [270, 2100, 2900], vel: null, uvu: [500, 1250, 2350] };
 const HISS = 1;   // (the hisses' level against the voice: the sounds' own gains are relative to it)
@@ -89,25 +91,28 @@ const HISS = 1;   // (the hisses' level against the voice: the sounds' own gains
 // apart from what the sounds and the prosody say. Chosen by ear (2026-10-15, German): the voice had been rough, and the
 // cause was the spike of the glottal pulse at each closure -- the kinked Rosenberg closing phase, the per-word level
 // then budgeting for the spike and the peak rounding squashing it, so the vowel body came out quieter and duller. The
-// raised-cosine closure (`soft`) was the clearest gain; the rest helped in combination. OLD below: the voice before.
+// raised-cosine closure (`soft`) was the clearest gain; the rest helped in combination. 2026-12-04: the OLD voice is the
+// default again, by the user's ear (speak_ab.html's D then) -- the pulse sharp, brighter, steadier; no nasal zero.
+// SMOOTH below: the 2026-10-15 finish, kept to compare.
 // A language sets its own in <lang>/rules/speech.txt (`tune toneEase = 50`: Mandarin -- no finish suits every language).
 export const TUNE = {
-  oq: .55,         // the glottal pulse's open share of a period (more: a laxer, breathier voice)
-  close: .2,       // its closing share (more: a softer closure, fewer high harmonics)
-  emph: .75,       // the pre-emphasis coefficient (+6 dB an octave at .9; less: darker)
-  glide: .06,      // s a formant glides between neighbouring sounds, at most each side (more: smoother coarticulation)
+  oq: .4,         // the glottal pulse's open share of a period (more: a laxer, breathier voice)
+  close: .12,      // its closing share (more: a softer closure, fewer high harmonics)
+  emph: .9,        // the pre-emphasis coefficient (+6 dB an octave at .9; less: darker)
+  glide: .035,     // s a formant glides between neighbouring sounds, at most each side (more: smoother coarticulation)
   onset: 7,        // ms the voice fades in and out at a sound's edges
   toneEase: 15,    // ms a tone target is eased toward (Mandarin)
-  jitter: .006,    // the pitch's random change from one pulse to the next (share; .005 is natural)
+  jitter: 0,       // the pitch's random change from one pulse to the next (share; .005 is natural)
   bw: 1,           // the formants' bandwidths (more: duller, less ringing)
   hiss: 1,         // the hisses' and bursts' level (less: lighter consonants)
-  soft: 1,         // 1: the glottal closure a raised cosine (no kink -- a smoother, less spiky pulse)
-  frame: 1,        // ms between the filters' retunings (less: smoother glides, no 200 Hz stepping)
-  knee: .95,       // where the peaks are rounded off (level); nearer 1: no squashing of the pulses
+  soft: 0,         // 1: the glottal closure a raised cosine (no kink -- a smoother, less spiky pulse)
+  frame: 5,        // ms between the filters' retunings (less: smoother glides, no 200 Hz stepping)
+  knee: .7,        // where the peaks are rounded off (level); nearer 1: no squashing of the pulses
   lp: .75,         // the final top cut's coefficient (less: a lower cutoff)
-  nz: 450,         // Hz of the nasal zero in a nasal vowel (French ɑ̃ ɔ̃ ɛ̃ œ̃): the pole at 270 Hz is heard and F1 weakened; 270 = none
+  nz: 270,         // Hz of the nasal zero in a nasal vowel (French ɑ̃ ɔ̃ ɛ̃ œ̃): the pole at 270 Hz is heard and F1 weakened; 270 = none
 };
-export const OLD = { oq: .4, close: .12, emph: .9, glide: .035, jitter: 0, soft: 0, frame: 5, knee: .7 };   // (the finish until 2026-10-15)
+export const OLD = { oq: .4, close: .12, emph: .9, glide: .035, jitter: 0, soft: 0, frame: 5, knee: .7, nz: 270 };   // (the finish until 2026-10-15, and again from 2026-12-04: TUNE)
+export const SMOOTH = { oq: .55, close: .2, emph: .75, glide: .06, jitter: .006, soft: 1, frame: 1, knee: .95, nz: 450 };   // (the finish of 2026-10-15 to 2026-12-04)
 
 // ---- THE PROSODY of a language (<lang>/rules/speech.txt) ---------------------------------------------------------
 // `key = value -- note`; `say X = Y`: the symbol X of the language's IPA is the sound Y; `tune X = Y`: the finish knob X
@@ -147,6 +152,7 @@ export async function loadProsody(url) {
 // long, a tilde makes it nasal, a space a pause; `auto`: nothing marked stressed -> the last word's first vowel is
 // (a word said alone -- a monosyllable --, or der Hund: its noun; off for phrase(), which decides itself)
 export function parse(ipa, P = PROSODY, { auto = true } = {}) {
+  ipa = String(ipa).replace(/g/g, "ɡ");                               // (a plain g typed for the IPA one)
   const out = [];
   let stress = 0, rime = 0, lastTone = null;
   const isV = (x) => SOUNDS[x.s]?.type === "vowel";
@@ -290,8 +296,8 @@ function segments(sounds, P, tempo = 1) {
   const consDur = (k) => { const S = SOUNDS[sounds[k].s]; return S.type === "stop" ? (S.voiced ? 60 : 60 + S.vot * P.aspiration) : S.type === "tap" ? S.taps * 38 : S.d; };
   const { len, scale, syl } = rhythm(sounds, P, consDur);
   sounds.forEach((x, k) => {
-    const S = SOUNDS[x.s], add = (d, f, src = {}) => addMs(d * scale[k], f, { syl: syl[k], sym: x.s, ...src });   // (a consonant's length by its syllable's rhythm; sym: for the harness)
-    if (x.gap) return addMs(P.pause, segs.at(-1)?.f ?? [500, 1500, 2500], { pause: true });
+    const S = SOUNDS[x.s], add = (d, f, src = {}) => addMs(d * scale[k], f, { syl: syl[k], sym: x.s, at: k, ...src });   // (a consonant's length by its syllable's rhythm; sym: for the harness)
+    if (x.gap) return addMs(P.pause, segs.at(-1)?.f ?? [500, 1500, 2500], { pause: true, at: k });
     if (S.type === "vowel") {
       // (a nasal vowel: the mouth's and the nose's resonances together -- a broad, damped F1, the voice a little dulled)
       const d = len[k], src = { av: x.nasal ? .8 : 1, stress: x.stress, nasalV: x.nasal ? 1 : 0, vowel: true, long: !!x.long, tone: x.tone, tpos: x.tpos, rime: x.rime };
@@ -346,7 +352,7 @@ function segments(sounds, P, tempo = 1) {
 
 // THE TIMING of what is said, for checking a language's prosody without ears (speak.html, the harness): each segment's
 // length in seconds, whether it is a vowel (and stressed), a pause
-export const timing = (ipa, P = PROSODY, tempo = 1) => segments(parse(ipa, P), P, tempo).map((s) => ({ d: s.d, vowel: !!s.vowel, long: !!s.long, stress: s.stress ?? 0, pause: !!s.pause, syl: s.syl ?? -1, sym: s.sym ?? "" }));
+export const timing = (ipa, P = PROSODY, tempo = 1) => segments(parse(ipa, P), P, tempo).map((s) => ({ d: s.d, vowel: !!s.vowel, long: !!s.long, stress: s.stress ?? 0, pause: !!s.pause, syl: s.syl ?? -1, sym: s.sym ?? "", at: s.at ?? -1 }));   // (at: the sound's index in parse())
 
 // ---- SEGMENTS -> SAMPLES -----------------------------------------------------------------------------------------
 // two-pole resonator (Klatt's: unity gain at 0 Hz -- the cascade then has the vowel's natural spectrum)
@@ -406,7 +412,6 @@ export function render(ipa, kind = "man", { prosody = PROSODY, question = false,
   };
   // THE TONES (Mandarin): each rime's contour, as a factor on the baseline -- 1 high level, 2 rising, 3 low and
   // dipping, 4 falling, 5 the neutral tone low and short --, held between rimes and eased over ~15 ms
-  const TONE = { 1: [1.3, 1.3], 2: [1, 1.08, 1.34], 3: [.9, .78, .9], 4: [1.38, 1.2, .82], 5: [.92, .88] };
   const rimes = new Map();
   for (const s of segs) if (s.rime != null) { const r = rimes.get(s.rime) ?? rimes.set(s.rime, { t0: s.t0, t1: s.t0 + s.d, tone: s.tone }).get(s.rime); r.t0 = Math.min(r.t0, s.t0); r.t1 = Math.max(r.t1, s.t0 + s.d); }
   const toneTarget = (s, time) => {
@@ -465,7 +470,7 @@ export function render(ipa, kind = "man", { prosody = PROSODY, question = false,
 // of its loudest), not its peak, so a word full of hissing is not made quiet by it -- its few peaks above .7 rounded off
 // (tanh), never clipped; 10 ms in and out
 const LOUDNESS = .13;
-function level(out, knee = .7) {
+export function level(out, knee = .7) {
   const fr = Math.round(SR * .01), rms = [];
   for (let i = 0; i + fr <= out.length; i += fr) { let t = 0; for (let k = i; k < i + fr; k++) t += out[k] * out[k]; rms.push(t / fr); }
   const top = Math.max(...rms, 1e-12), on = rms.filter((r) => r > top * 1e-3);
@@ -482,19 +487,32 @@ function level(out, knee = .7) {
 // THE VOICE in a page: say() renders and plays (the last word cut off by the next); `kind` man, woman, child; `level`
 // how loud (0 says nothing); `prosody` the language's (loadProsody), German's until set
 export const LEVELS = [0, .3, .6, 1];
-export function createVoice({ kind = "man", level = 2, prosody = PROSODY, tempo = 1 } = {}) {
-  let ctx = null, gain = null, playing = null;
+// the natural voices (engine/stimme.js), each loaded once, in the background, when a language naming one is set
+// (speech.txt `natural = de/voice/stimme`): until it is there -- or where it fails, or voice.natural is false -- the
+// formant voice speaks
+const NATURAL = new Map();
+function natural(url) {
+  if (!NATURAL.has(url)) { const n = { S: null, render: null }; NATURAL.set(url, n);
+    import("./stimme.js").then(async (m) => { n.S = await m.loadStimme(url); n.render = m.stimmeRender; }).catch((e) => console.warn("natural voice:", e)); }
+  const n = NATURAL.get(url); return n.S ? n : null;
+}
+export function createVoice({ kind = "man", level = 2, prosody = PROSODY, tempo = 1, natural: nat = true } = {}) {
+  let ctx = null, gain = null, playing = null, P = prosody;
+  if (P.natural && nat) natural(P.natural);
   return {
-    kind, level, prosody, tempo,
+    kind, level, tempo, natural: nat,
+    get prosody() { return P; },
+    set prosody(v) { P = v; if (v?.natural && this.natural) natural(v.natural); },   // (the language's natural voice starts loading)
     say(ipa, { question = false } = {}) {
       if (!LEVELS[this.level] || !ipa) return 0;
       ctx ??= new AudioContext();
       if (ctx.state === "suspended") ctx.resume();
       if (!gain) { gain = ctx.createGain(); gain.connect(ctx.destination); }
       gain.gain.value = LEVELS[this.level];
-      const samples = render(ipa, this.kind, { prosody: this.prosody, question, tempo: this.tempo });
+      const n = this.natural && P.natural ? natural(P.natural) : null, rate = n ? n.S.rate : SR;
+      const samples = n ? n.render(ipa, n.S, { kind: this.kind, prosody: P, question, tempo: this.tempo }) : render(ipa, this.kind, { prosody: P, question, tempo: this.tempo });
       if (!samples.length) return 0;
-      const buf = ctx.createBuffer(1, samples.length, SR);
+      const buf = ctx.createBuffer(1, samples.length, rate);
       buf.copyToChannel(samples, 0);
       playing?.stop();
       playing = ctx.createBufferSource(); playing.buffer = buf; playing.connect(gain); playing.start();

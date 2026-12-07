@@ -370,12 +370,14 @@ export function showStats(today, overall, label = (n) => n, title = "") {
     element("tr", name === "all" ? "total" : "", element("td", "", name === "all" ? t("all") : label(name)), ...cells(today[name]), ...cells(overall[name]))));
 }
 
-// the speech controls: how loud (0 off .. 3 loud), the voice, the tempo (1 the language's own) -- `onChange({ level, kind, tempo })`
-export function showSpeech({ level, kind, tempo }, onChange) {
-  $("speech").value = String(level); $("voice").value = kind; $("tempo").value = String(tempo);
-  const changed = () => { const level = Number($("speech").value); $("voice").disabled = $("tempo").disabled = !level; onChange({ level, kind: $("voice").value, tempo: Number($("tempo").value) }); };
-  $("voice").disabled = $("tempo").disabled = !level;
-  $("speech").onchange = $("voice").onchange = $("tempo").onchange = changed;
+// the speech controls: how loud (0 off .. 3 loud), the voice, the tempo (1 the language's own), natural (a recorded
+// speaker's sounds where the language has them, engine/stimme.js) or synthetic -- `onChange({ level, kind, tempo, natural })`
+export function showSpeech({ level, kind, tempo, natural = true }, onChange) {
+  $("speech").value = String(level); $("voice").value = kind; $("tempo").value = String(tempo); $("natural").value = natural ? "1" : "0";
+  const off = (level) => { $("voice").disabled = $("tempo").disabled = $("natural").disabled = !level; };
+  const changed = () => { const level = Number($("speech").value); off(level); onChange({ level, kind: $("voice").value, tempo: Number($("tempo").value), natural: $("natural").value === "1" }); };
+  off(level);
+  $("speech").onchange = $("voice").onchange = $("tempo").onchange = $("natural").onchange = changed;
 }
 
 export const selected = id => $(id).value;

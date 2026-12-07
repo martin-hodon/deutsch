@@ -93,11 +93,11 @@ function paint(g, cam, items, P) {
       const a = d.reduce((t, v) => t + v[0] * v[0], 0), b = d.reduce((t, v) => t + v[0] * v[1], 0), e = d.reduce((t, v) => t + v[1] * v[1], 0);
       const m = (a + e) / 2, k = Math.sqrt(Math.max(0, ((a - e) / 2) ** 2 + b * b)), rx = Math.sqrt(m + k), ry = Math.sqrt(Math.max(0, m - k)), th = 0.5 * Math.atan2(2 * b, a - e);
       if (rx > 0.25) {
-        const base = col(it.col), dk = it.dim ? 0.84 : 1;
+        const base = col(it.col), dk = it.dim ? (it.even ? 0.82 : 0.84) : 1;   // (even: an animal's part -- one flat colour, as its pills are: the body's shapes merge, no seams)
         g.save(); g.translate(c[0], c[1]); g.rotate(th); g.scale(rx, Math.max(ry, 0.3));
         const gr = g.createRadialGradient(-0.3, -0.35, 0.05, 0, 0, 1);   // (lit from the upper left, as everything is)
         gr.addColorStop(0, tone(base, 1.08 * dk)); gr.addColorStop(0.7, tone(base, dk)); gr.addColorStop(1, tone(base, 0.94 * dk));   // (soft: the shapes of one body overlap, and a strong rim on each shows every seam)
-        g.beginPath(); g.arc(0, 0, 1, 0, TAU); g.fillStyle = it.paint || it.flat ? tone(base, dk) : gr; g.fill(); g.restore();
+        g.beginPath(); g.arc(0, 0, 1, 0, TAU); g.fillStyle = it.paint || it.flat || it.even ? tone(base, dk) : gr; g.fill(); g.restore();
         if (it.pat) coat(g, cam, it, base, [c[0] - rx - 1, c[1] - rx - 1, c[0] + rx + 1, c[1] + rx + 1], c[3], () => { g.ellipse(c[0], c[1], rx + GROW, Math.max(ry, 0.3) + GROW, th, 0, TAU); });
       }
     } else if (it.k === "pill") {                                // (a TAPERED limb: the hull of its two end circles -- a multiverse creature's part, pictbeasts.js)
@@ -282,6 +282,8 @@ const arrow = (x0, x1, z = 0.42) => {
 // A HAND: a palm, four round fingers of two joints and a thumb, on its sleeve. `w` the wrist, `f` where the fingers
 // point, `u` the back of the hand (the palm faces -u), `curl` 0 open .. 1 a fist, `arm` toward the elbow, `reach` its
 // length. Big beside the things it handles (a palm half a box long): what it does must be seen at a glance.
+// (2026-12-04: of flesh, not wood -- the palm was a box, a brick with edges; now a flattened ellipsoid, shaded round,
+//  broader at the knuckles than at the heel, a short wrist joining it to the sleeve and the ball of the thumb on its side)
 const HS = 2, PALM = 0.1 * HS, PT = 0.03 * HS;
 const FINGERS = [0.9, 1, 0.95, 0.75];                             // (index to little finger, as long as the middle one)
 function hand({ w, f = [-1, 0, 0], u = Y, curl = 0, arm, reach = 0.55, s = HS }) {
@@ -289,8 +291,10 @@ function hand({ w, f = [-1, 0, 0], u = Y, curl = 0, arm, reach = 0.55, s = HS })
   const side = unit(cross(u, f)), PL = 0.1 * s, PW = 0.09 * s, PT = 0.03 * s, F1 = 0.05 * s, F2 = 0.045 * s, FR = 0.012 * s;
   const bend = (a) => add(mul(f, Math.cos(a)), mul(u, -Math.sin(a)));   // (turned toward the palm)
   const f1 = bend(curl * 1.5), f2 = bend(curl * 2.7), ad = unit(arm ?? mul(f, -1));
-  const out = [limb(add(w, mul(ad, 0.03)), add(w, mul(ad, reach)), 0.05, "body"),
-    box(add(w, mul(f, PL / 2)), [PL / 2, PT / 2, PW / 2], "skin", { axes: [f, u, side] })];
+  const out = [limb(add(w, mul(ad, 0.045)), add(w, mul(ad, reach)), 0.05, "body"),
+    limb(add(w, mul(ad, 0.05)), add(w, mul(f, PL * 0.2)), PT * 0.62, "skin"),                                    // (the wrist, out of the sleeve)
+    { k: "ell", c: add(w, mul(f, PL * 0.52)), ax: [mul(f, PL * 0.56), mul(side, PW * 0.56), mul(u, PT * 0.62)], col: "skin" },   // (the palm)
+    { k: "ell", c: add(add(w, mul(f, PL * 0.3)), add(mul(side, -PW * 0.3), mul(u, -PT * 0.1))), ax: [mul(f, PL * 0.3), mul(side, PW * 0.24), mul(u, PT * 0.55)], col: "skin" }];   // (the ball of the thumb)
   FINGERS.forEach((k, i) => {
     const o = mul(side, PW * (0.36 - i * 0.24)), b0 = add(add(w, mul(f, PL - FR)), o), b1 = add(b0, mul(f1, F1 * k)), b2 = add(b1, mul(f2, F2 * k));
     out.push({ ...limb(b0, b1, FR, "skin"), edge: true }, { ...limb(b1, b2, FR * 0.95, "skin"), edge: true });
@@ -325,6 +329,12 @@ function figure({ at = [0, 0, 0], face = 0, lean = 0, hips = [0, 0], knees = [0,
       tag({ k: "ball", c: W(wrist, z * 0.19), r: 0.05, col: "skin" }, "hand"));
   }
   out.push({ ...limb(W(hip, 0), W(sh, 0), 0.14), part: "torso" }, { k: "ball", c: W(head, 0), r: 0.12, col: "skin", part: "head" });
+  // (2026-12-04: every figure a FACE -- two eyes, a mouth -- on the side it looks to; pictworld's withHead swaps it for a
+  //  person's: hair, coloured eyes, brows. `plain` marks these)
+  const hc = W(head, 0), r = 0.12, FW = [F[0] * Math.cos(roll), Math.sin(roll), F[2] * Math.cos(roll)], UP = [-F[0] * Math.sin(roll), Math.cos(roll), -F[2] * Math.sin(roll)];
+  const on = (u, v) => add(hc, mul(unit(add(FW, add(mul(SIDE, u), mul(UP, v)))), r * 1.01));
+  for (const s of [-1, 1]) out.push({ k: "ball", c: on(s * 0.33, 0.1), r: r * 0.13, col: "#2b2530", part: "face", plain: true });
+  out.push({ ...limb(on(-0.22, -0.32), on(0, -0.38), r * 0.06, "#b0504a"), part: "face", plain: true }, { ...limb(on(0, -0.38), on(0.22, -0.32), r * 0.06, "#b0504a"), part: "face", plain: true });
   if (shadow) out.unshift(shade(W([0.1, 0], 0), roll ? 0.9 : 0.35, 0.22, 0, 0.18));
   return over ? out.map((it) => ({ ...it, over })) : out;
 }

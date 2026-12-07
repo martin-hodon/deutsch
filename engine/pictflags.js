@@ -1,6 +1,6 @@
 // pictflags.js -- the COUNTRIES and their people for the dictionary's pictures (engine/pictscenes.js takes them into its
 // registry): a country is its FLAG waving on a pole (`flag DE`), its man or woman a figure holding that flag up (`nation
-// DE`, `nation DE f`). The flags are the MAP's (../map: flags.js and its language, data/flags.txt) -- copied here by
+// DE`, `nation DE f`). The flags are the MAP's (../map: flags.js and its language, data/flags/*.txt) -- copied here by
 // tools/syncflags.py as engine/flaglib.js and concepts/flags.txt, only those the pictures wave -- drawn once onto a canvas
 // and laid on a wavy cloth: a strip of faces across, bent by a travelling wave, the flag's image on each (pictkit's `tex`).
 // The codes are the map's: ISO 3166 (DE, GB-SCT), EU.

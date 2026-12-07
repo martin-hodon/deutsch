@@ -18,6 +18,7 @@
 //     young cow+ox f         a FAMILY, mother, father and young, the one meant lit (y the young, f, m), the others grey
 //     herd wolf 5            a GROUP of one kind, small (a pack, a herd; fish a shoal in the water; dragonflies in the air)
 //     herd lion+wolf+bear    one each of several kinds (a class of animals: mammals, rodents, beasts of prey)
+//     group africa zebra     ANIMALS THAT GO TOGETHER (a habitat, a kin: GROUPS), the word's one lit, the others grey
 //     taxa genus             the RANKS of a living thing, the highest to the lowest -- Regnum Animalia down to the
 //                            species Panthera leo, in Latin (every language's names for them), the word's rank lit
 //   BEAST_SPECS            its arguments' words (filled by useBeasts)
@@ -34,17 +35,17 @@ export function useBeasts(json) {
 // ---- one animal's items, its size, where its head is --------------------------------------------------------------
 function body(name) {
   const B = LIB[name]; if (!B) return null;
-  const items = [], lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9], see = (p) => p.forEach((v, i) => { lo[i] = Math.min(lo[i], v); hi[i] = Math.max(hi[i], v); });
+  const one = evenColours(B.parts), items = [], lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9], see = (p) => p.forEach((v, i) => { lo[i] = Math.min(lo[i], v); hi[i] = Math.max(hi[i], v); });
   for (const q of B.parts) {                                   // (concepts/beasts.json: tools/syncbeasts.mjs has the format)
     const g = q.g, extra = { ...(q.pat ? { pat: q.pat } : {}), ...(q.t ? { t: q.t } : {}) };
     if (q.k === "e") {
       const c = g.slice(0, 3), ax = [g.slice(3, 6), g.slice(6, 9), g.slice(9, 12)], R = Math.max(...ax.map((a) => Math.hypot(...a)));
       if (q.paint && c[2] < -0.3 * R) continue;                 // (paint on the far side: not seen)
       if (!q.paint && !q.eye) ax.forEach((a) => { see(c.map((v, i) => v + a[i])); see(c.map((v, i) => v - a[i])); });
-      items.push({ k: "ell", c, ax, col: q.c, dim: c[2] < -0.02 && !q.paint && !q.eye, paint: !!q.paint, flat: !!q.eye, over: q.eye ? R * 3 : q.paint ? R * 1.2 : 0, ...extra, ...(q.eye ? { t: "eye" } : {}) });
+      items.push({ k: "ell", c, ax, col: one(q), even: true, dim: c[2] < -0.45 * R && !q.paint && !q.eye, paint: !!q.paint, flat: !!q.eye, over: q.eye ? R * 3 : q.paint ? R * 1.2 : 0, ...extra, ...(q.eye ? { t: "eye" } : {}) });
     } else if (q.k === "p") {
       const a = g.slice(0, 3), b = g.slice(3, 6); if (!q.paint) { see(a); see(b); }
-      items.push({ k: "pill", a, b, r1: g[6], r2: g[7], col: q.c, dim: (a[2] + b[2]) / 2 < -0.02, over: q.paint ? Math.max(g[6], g[7]) * 1.2 : 0, ...extra });
+      items.push({ k: "pill", a, b, r1: g[6], r2: g[7], col: one(q), dim: (a[2] + b[2]) / 2 < -0.8 * Math.max(g[6], g[7]) && !q.paint, over: q.paint ? Math.max(g[6], g[7]) * 1.2 : 0, ...extra });
     } else if (q.k === "f") {
       const pts = []; for (let i = 0; i + 2 < g.length; i += 3) pts.push(g.slice(i, i + 3)); pts.forEach(see);
       items.push({ k: "face", n: unit(cross(sub(pts[1], pts[0]), sub(pts[2], pts[0]))), col: q.c, two: true, smooth: true, soft: true, p: pts, ...extra });
@@ -55,6 +56,19 @@ function body(name) {
   if (up) { lo[1] -= up; hi[1] -= up; }
   if (SNAKE.has(name)) return { ...coil(up ? place(items, { d: [0, -up, 0] }) : items), swim: false, air: false, snake: true };
   return { items: up ? place(items, { d: [0, -up, 0] }) : items, lo, hi, swim: !!B.swim, air: AIR.has(name), bug: !!B.bug };
+}
+// ONE COLOUR A PART (2026-12-04): the bake gives a body's shapes shades a little apart (a horse's #8a5a33, #7a4a28,
+// #a0703f) -- drawn flat they read as a set of balls; each shade near a commoner one (summed channels within 60) takes
+// its colour. A coat's paint and the eyes keep theirs
+function evenColours(parts) {
+  const n = new Map(), rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  for (const q of parts) if (!q.paint && !q.eye && /^#[0-9a-f]{6}$/i.test(q.c)) n.set(q.c, (n.get(q.c) ?? 0) + 1);
+  const by = [...n.keys()].sort((a, b) => n.get(b) - n.get(a)), to = new Map();
+  for (const c of by) {
+    const x = rgb(c), home = by.find((d) => to.get(d) === d && n.get(d) >= n.get(c) && rgb(d).reduce((t, v, i) => t + Math.abs(v - x[i]), 0) < 60);
+    to.set(c, home ?? c);
+  }
+  return (q) => (q.paint || q.eye ? q.c : to.get(q.c) ?? q.c);
 }
 // (a snake the game lays out straight: on the ground in an S, each piece turned along the curve -- seen from higher up)
 const SNAKE = new Set(["snake", "anaconda", "python", "boa", "cobra", "grass-snake", "viper", "rattlesnake", "slowworm"]);
@@ -186,6 +200,62 @@ function herd(kinds, n) {
   return still(() => [free ? [] : floor(cam.span * 1.6, cam.span * 1.1, [cam.at[0], 0, cam.at[2]]), shadows, out], cam);
 }
 
+// ---- ANIMALS THAT GO TOGETHER: one SET -- a habitat's, a kin's -- each word lighting its own animal (in its colours, on a
+// lit patch of floor; the others grey), so the words of a set are one scene (pictures.js sceneKey: `group africa`):
+//   group africa elephant     the big African mammals, the elephant lit (Elefant); `group africa zebra` the zebra (Zebra)
+// (more than five: two rows, the bigger ones behind; sizes softened -- a meerkat seen beside an elephant)
+const GROUPS = {
+  africa: ["elephant", "giraffe", "rhinoceros", "hippo", "lion", "zebra", "wildebeest"],
+  savanna: ["cheetah", "leopard", "hyena", "jackal", "impala", "baboon", "ostrich", "meerkat", "aardvark"],
+  farm: ["cow", "ox", "horse", "donkey", "pig", "sheep", "ram", "goat", "llama"],
+  poultry: ["turkey", "goose", "duck", "rooster", "chicken", "guineafowl", "quail", "pigeon"],
+  forest: ["moose", "bear", "deer", "boar", "wolf", "lynx", "fox", "badger"],
+  woodland: ["hare", "squirrel", "hedgehog", "marmot", "weasel", "polecat", "mole", "shrew", "vole", "dormouse"],
+  polar: ["walrus", "polar-bear", "muskox", "reindeer", "seal", "penguin", "puffin"],
+  apes: ["gorilla", "orangutan", "chimpanzee", "baboon", "gibbon", "macaque", "guenon"],
+  australia: ["kangaroo", "emu", "cassowary", "koala", "platypus", "echidna"],
+  americas: ["bison", "puma", "tapir", "llama", "capybara", "anteater", "sloth", "armadillo", "raccoon", "opossum", "skunk"],
+  asia: ["tiger", "bactrian", "water-buffalo", "giantpanda", "orangutan"],
+  pets: ["shepherd-dog", "dog", "cat", "guinea-pig", "hamster", "gerbil", "budgie", "canary"],
+  rodents: ["capybara", "beaver", "porcupine", "marmot", "muskrat", "squirrel", "rat", "hamster", "guinea-pig", "jerboa"],
+  reptiles: ["crocodile", "monitor", "green-iguana", "turtle", "chameleon", "gecko", "wall-lizard", "skink"],
+  raptors: ["condor", "vulture", "eagle", "osprey", "buzzard", "falcon", "harrier", "tawny-owl", "little-owl"],
+  waterbirds: ["pelican", "swan", "flamingo", "heron", "stork", "crane", "goose", "duck", "cormorant", "coot"],
+  songbirds: ["raven", "crow", "magpie", "jay", "starling", "blackbird", "thrush", "sparrow", "robin", "chaffinch", "tit", "wren"],
+  sea: ["sperm-whale", "humpback", "orca", "shark", "dolphin", "swordfish", "ray", "octopus", "sea-turtle"],
+  fish: ["sturgeon", "catfish", "pike", "carp", "zander", "trout", "perch", "eel"],
+};
+const GROUP_BG = { sea: WATER, fish: WATER, waterbirds: SHORE };
+function group(set, name) {
+  const kinds = GROUPS[set]; if (!kinds || !kinds.includes(name) || !kinds.every((x) => LIB[x])) return null;
+  const bodies = kinds.map(body), swim = bodies.every((A) => A.swim);
+  const sizeOf = (A) => Math.max(A.hi[0] - A.lo[0], A.hi[1] - Math.min(0, A.lo[1]));
+  const big = Math.max(...bodies.map(sizeOf)), ks = bodies.map((A) => Math.pow(sizeOf(A) / big, 0.32) / sizeOf(A));
+  // (the rows: in the set's order -- biggest first -- the first half behind)
+  const two = kinds.length > 5, nBack = two ? Math.ceil(kinds.length / 2) : kinds.length, out = [], spots = [];
+  const rows = two ? [[...kinds.keys()].slice(0, nBack), [...kinds.keys()].slice(nBack)] : [[...kinds.keys()]];
+  rows.forEach((row, ri) => {
+    const ws = row.map((i) => (bodies[i].hi[0] - bodies[i].lo[0]) * ks[i]), gap = 0.12, all = ws.reduce((a, b) => a + b, 0) + gap * (row.length - 1);
+    let x = -all / 2 + (two && ri ? 0.25 : 0);
+    const z = two ? (ri ? 0.55 : -0.55) : 0;
+    row.forEach((i, j) => {
+      const A = bodies[i], k = ks[i], cx = x + ws[j] / 2; x += ws[j] + gap;
+      const y = swim ? (ri ? -0.25 : 0.25) + (j % 2 ? 0.08 : -0.08) : 0;
+      const base = [-(A.lo[0] + A.hi[0]) / 2 * k, swim ? -(A.lo[1] + A.hi[1]) / 2 * k : -A.lo[1] * k, -(A.lo[2] + A.hi[2]) / 2 * k];
+      const items = kinds[i] === name ? A.items : A.items.map(grey);
+      out.push(place(items, { k, yaw: 0.12 * (j % 2 ? 1 : -1), d: add(base, [cx, y, z]) }));
+      spots.push([cx, z, ws[j] * 0.55]);
+    });
+  });
+  const B = bounds(out.flat()), w = B.hi[0] - B.lo[0], h = B.hi[1] - (swim ? B.lo[1] : 0);
+  const me = kinds.indexOf(name), sp = spots[me];
+  const cam = { at: [(B.lo[0] + B.hi[0]) / 2, swim ? (B.lo[1] + B.hi[1]) / 2 : h * 0.45, (B.lo[2] + B.hi[2]) / 2], span: Math.max(w * 1.08, h / 0.5), yaw: 0.1, pitch: swim ? 0.18 : 0.3,
+    ...(GROUP_BG[set] && { bg: GROUP_BG[set] }) };
+  const lit = swim ? [] : { k: "flat", col: "hi", a: 0.35, p: Array.from({ length: 24 }, (_, i) => [sp[0] + Math.cos(i / 24 * TAU) * sp[2], 0.003, sp[1] + Math.sin(i / 24 * TAU) * sp[2] * 0.5]) };
+  const shadows = swim ? [] : out.map((it) => { const b = bounds(it); return shade([b.c[0], 0, b.c[2]], (b.hi[0] - b.lo[0]) * 0.42, (b.hi[2] - b.lo[2]) * 0.55, 0, 0.14); });
+  return still(() => [swim ? [] : floor(cam.span * 1.6, cam.span * 1.2, [cam.at[0], 0, cam.at[2]]), lit, shadows, out], cam);
+}
+
 // ---- A FAMILY: the mother, the father and the young one small in front of them -- ONE scene per species, each of its
 // words lighting its own member (in its colours, on a lit patch of floor; the other two grey, their sign grey):
 //   young dog            a puppy: a bitch and a dog, the pup between them in front -- the pup lit (Welpe)
@@ -247,5 +317,5 @@ function taxa(rank = "all") {
   return { draw: () => [], cam: {}, flat };
 }
 
-export const BEASTS = { beast, cry, herd, young, taxa };
-export const BEAST_SPECS = { beast: NAMES, cry: [...Object.keys(SAY)], herd: ["NAME n", "NAME+NAME+..."], young: ["NAME", "MOTHER+FATHER", "NAME f", "NAME m"], taxa: ["all", ...TAXA.map((x) => x[0])] };
+export const BEASTS = { beast, cry, herd, young, taxa, group };
+export const BEAST_SPECS = { beast: NAMES, cry: [...Object.keys(SAY)], herd: ["NAME n", "NAME+NAME+..."], young: ["NAME", "MOTHER+FATHER", "NAME f", "NAME m"], taxa: ["all", ...TAXA.map((x) => x[0])], group: Object.entries(GROUPS).map(([g, k]) => `${g} ${k.join("|")}`) };
