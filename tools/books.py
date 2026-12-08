@@ -1,17 +1,17 @@
 # THE BOOKS (2026-12-06): public-domain novels in each language, a source of example sentences for the dictionary
 # (engine/books.js). Reads ../language/books/LANG/*.txt (README.md there: where each comes from) and writes
-# LANG/books.txt.gz -- the whole books, cleaned, ONE SENTENCE A LINE, each book opened by a line "#<TAB>title<TAB>author"
-# -- gzip (the browser's DecompressionStream reads it). No index: the page searches the text for a word's forms.
+# LANG/books/STEM.txt, a plain text file a book (its volumes joined) -- cleaned, ONE SENTENCE A LINE, opened by a line
+# "#<TAB>title<TAB>author" -- and LANG/books/list.txt, the stems in order. No index: the page searches the text for a word's forms.
 #
 #   python3 -I tools/books.py [LANG ...]          (all of BOOKS by default; then tools/offline.py)
-import glob, gzip, os, re, sys
+import glob, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOP = os.path.join(HERE, "..")
 SRC = os.path.join(TOP, "..", "language", "books")
 # per language, the files in order: file stem (volumes: stem-1, stem-2 ...) -> title, author
 BOOKS = {
-    "de": [("grimm-maerchen", "Kinder- und Hausmärchen", "Brüder Grimm"), ("winnetou", "Winnetou I–III", "Karl May")],
+    "de": [("grimm-maerchen", "Kinder- und Hausmärchen", "Brüder Grimm"), ("winnetou-1", "Winnetou I", "Karl May")],
     "en": [("treasure-island", "Treasure Island", "R. L. Stevenson"), ("jungle-book", "The Jungle Book", "Rudyard Kipling"),
            ("wizard-of-oz", "The Wonderful Wizard of Oz", "L. Frank Baum"), ("peter-pan", "Peter Pan", "J. M. Barrie"),
            ("time-machine", "The Time Machine", "H. G. Wells"), ("lost-world", "The Lost World", "Arthur Conan Doyle"),
@@ -21,7 +21,7 @@ BOOKS = {
     "es": [("don-quijote", "Don Quijote de la Mancha", "Miguel de Cervantes")],
     "it": [("pinocchio", "Le avventure di Pinocchio", "Carlo Collodi")],
     "ru": [("prestuplenie-i-nakazanie", "Преступление и наказание", "Ф. М. Достоевский"), ("bratya-karamazovy", "Братья Карамазовы", "Ф. М. Достоевский"),
-           ("voyna-i-mir", "Война и мир", "Л. Н. Толстой")],
+           ("evgeniy-onegin", "Евгений Онегин", "А. С. Пушкин")],
 }
 # words before a full stop that end no sentence (lower-cased, the stop left off)
 ABBR = {"mr", "mrs", "dr", "st", "mt", "messrs", "capt", "col", "gen", "lieut", "sr", "jr", "vs", "etc", "no", "m", "mm", "mme", "mlle",
@@ -98,27 +98,32 @@ def foreign(lang, s):
     return False
 
 
+def write(path, text):
+    with open(path + ".new", "w", encoding="utf-8") as f: f.write(text)
+    os.replace(path + ".new", path)
+
+
 def build(lang):
-    lines, total = [], 0
+    out = os.path.join(TOP, lang, "books")
+    os.makedirs(out, exist_ok=True)
+    stems, total, size = [], 0, 0
     for stem, title, author in BOOKS[lang]:
         files = sorted(glob.glob(os.path.join(SRC, lang, f"{stem}.txt")) + glob.glob(os.path.join(SRC, lang, f"{stem}-[0-9].txt")))
         if not files: print(f"{lang}: {stem} missing"); continue
-        lines.append(f"#\t{title}\t{author}")
-        n = 0
+        lines = [f"#\t{title}\t{author}"]
         for f in files:
             for p in paragraphs(open(f, encoding="utf-8").read()):
                 p = clean(p)
                 if not p or heading(p): continue
                 for s in sentences(p):
-                    if re.search(r"\w", s) and not foreign(lang, s): lines.append(s.replace("\t", " ")); n += 1
-        total += n
-        print(f"  {lang} {title}: {n:,} sentences")
-    data = ("\n".join(lines) + "\n").encode()
-    out = os.path.join(TOP, lang, "books.txt.gz")
-    with open(out + ".new", "wb") as f: f.write(gzip.compress(data, 9, mtime=0))
-    os.replace(out + ".new", out)
-    print(f"{lang}/books.txt.gz: {total:,} sentences, {len(data) / 1e6:.1f} MB -> {os.path.getsize(out) / 1e6:.2f} MB")
-
+                    if re.search(r"\w", s) and not foreign(lang, s): lines.append(s.replace("\t", " "))
+        write(os.path.join(out, f"{stem}.txt"), "\n".join(lines) + "\n")
+        stems.append(stem); total += len(lines) - 1; size += os.path.getsize(os.path.join(out, f"{stem}.txt"))
+        print(f"  {lang}/books/{stem}.txt: {len(lines) - 1:,} sentences")
+    for f in glob.glob(os.path.join(out, "*.txt")):   # (a book no longer in BOOKS: gone)
+        if os.path.basename(f)[:-4] not in stems + ["list"]: os.remove(f)
+    write(os.path.join(out, "list.txt"), "".join(s + "\n" for s in stems))
+    print(f"{lang}/books: {len(stems)} books, {total:,} sentences, {size / 1e6:.1f} MB")
 
 for lang in sys.argv[1:] or BOOKS:
     build(lang)

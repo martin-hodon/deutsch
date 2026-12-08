@@ -1,20 +1,24 @@
-// THE BOOKS (2026-12-06): example sentences from public-domain novels -- LANG/books.txt.gz (tools/books.py: the whole
-// books, one sentence a line, each book opened by "#<TAB>title<TAB>author"), loaded the first time a word asks and kept.
+// THE BOOKS (2026-12-06): example sentences from public-domain novels -- LANG/books/STEM.txt, a plain text file a book
+// (tools/books.py: one sentence a line, opened by "#<TAB>title<TAB>author"; LANG/books/list.txt names them), all of a
+// language's loaded the first time a word asks, joined into one text and kept.
 // No index: a word's sentences are found by one search of the whole text for any of its forms (a regular expression,
 // whole words; a German noun by its capital) -- some 10-60 ms over a language's 3-10 MB. Of the sentences found the
 // best few are shown: of a readable length, their words mostly the dictionary's (no dialect, no page of names), the
 // books taken in turn.
-export const BOOK_LANGS = ["de", "en", "es", "fr", "it", "ru"];   // (the languages with LANG/books.txt.gz)
+export const BOOK_LANGS = ["de", "en", "es", "fr", "it", "ru"];   // (the languages with LANG/books/)
 const loaded = {};
 
 // a language's books: { text, books: [{ at, title, author }] } -- null where it has none
 export function loadBooks(lang) {
   return (loaded[lang] ??= (async () => {
-    const r = await fetch(`${lang}/books.txt.gz`);
+    const r = await fetch(`${lang}/books/list.txt`);
     if (!r.ok) return null;
-    const buf = new Uint8Array(await r.arrayBuffer());   // (gzip's own bytes -- unless a server sent it Content-Encoding: gzip, the browser unpacking it)
-    const raw = buf[0] === 0x1f && buf[1] === 0x8b ? new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip")) : new Blob([buf]).stream();
-    const text = await new Response(raw).text();
+    const stems = (await r.text()).split("\n").filter(Boolean);
+    const parts = await Promise.all(stems.map(async (stem) => {
+      const b = await fetch(`${lang}/books/${stem}.txt`);
+      return b.ok ? b.text() : "";   // (a book missing: the others still)
+    }));
+    const text = parts.map((p) => (p && !p.endsWith("\n") ? p + "\n" : p)).join("");
     const books = [...text.matchAll(/^#\t([^\t\n]*)\t([^\n]*)$/gm)].map((m) => ({ at: m.index, title: m[1], author: m[2] }));
     return { text, books };
   })().catch(() => null));

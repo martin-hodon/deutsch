@@ -473,8 +473,9 @@ meaning lines of its component view, the search's component row.
 ## Example sentences from books (engine/books.js, tools/books.py)
 
 Below the made sentences a dictionary entry shows sentences of PUBLIC-DOMAIN NOVELS with the word (2026-12-06, de en es
-fr it ru): `LANG/books.txt.gz`, the whole books, one sentence a line, each book opened by `#<TAB>title<TAB>author`
-(7 MB in all, gzip; the page unpacks it with DecompressionStream the first time a word asks). NO INDEX: one regular
+fr it ru): `LANG/books/STEM.txt`, a plain text file a book (the user's wish, 2026-12-08: single files, no gzip), one
+sentence a line, opened by `#<TAB>title<TAB>author`; `LANG/books/list.txt` names them in order (the page loads a
+language's all the first time a word asks and joins them). NO INDEX: one regular
 expression of every form of the word (the paradigm's, plurals, `forms`; a German noun by its capital, a split verb not)
 over the whole text, 5-40 ms. Of the sentences found (a common word's: an even sample of 800) those of 4-28 words whose
 words the dictionary mostly knows (80 %, a name inside no fault: no dialect, no page of names), the best length 6-16,
